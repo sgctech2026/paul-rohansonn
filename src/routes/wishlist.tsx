@@ -4,6 +4,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
 import { useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
+import { MISC } from "@/content/misc";
 
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
@@ -33,7 +34,7 @@ function Page() {
         <p className="text-caption text-silver">Home / Wishlist</p>
 
         <div className="mt-6 flex flex-wrap items-baseline gap-4">
-          <h1 className="text-h1 text-pure-white">Wishlist</h1>
+          <h1 className="text-h1 pr-heading text-pure-white">{MISC.wishlist.heading}</h1>
           <span className="text-caption text-silver">{count} saved</span>
         </div>
 
@@ -42,10 +43,10 @@ function Page() {
             <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
               <X size={24} className="text-ash" />
             </div>
-            <h3 className="text-h3 mt-8 text-platinum">Your wishlist is empty</h3>
-            <p className="text-body mt-3 text-silver">Save watches while you browse.</p>
+            <h3 className="text-h3 pr-heading mt-8 text-platinum">{MISC.wishlist.empty.heading}</h3>
+            <p className="text-body mt-3 text-silver">{MISC.wishlist.empty.body}</p>
             <Link to="/shop" className="pr-btn pr-btn-primary mt-8">
-              Shop watches
+              {MISC.wishlist.empty.button}
             </Link>
           </div>
         ) : (
@@ -69,7 +70,7 @@ function Page() {
                   }}
                   className="pr-btn pr-btn-secondary mt-4 w-full"
                 >
-                  Move to cart
+                  {MISC.wishlist.moveToCart}
                 </button>
               </div>
             ))}

@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireHeading, WireText, WireImage } from "@/components/wire";
 import { FaqAccordionItem } from "@/components/FaqAccordion";
+import { SUPPORT } from "@/content/support";
+
+const C = SUPPORT.contact;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -25,48 +28,9 @@ export const Route = createFileRoute("/contact")({
   component: Page,
 });
 
-const CATEGORIES = [
-  "Orders and shipping",
-  "Returns and exchanges",
-  "Warranty and service",
-  "Product and sizing",
-  "Account and payment",
-] as const;
+const CATEGORIES = C.faq.categories.map((c) => c.name);
 
-type Category = (typeof CATEGORIES)[number];
-
-const FAQ_KEYWORDS: Record<Category, string[][]> = {
-  "Orders and shipping": [
-    ["delivery", "shipping", "time", "order"],
-    ["tracking", "order", "shipping"],
-    ["international", "shipping", "duties"],
-    ["change", "order", "address"],
-  ],
-  "Returns and exchanges": [
-    ["return", "window", "policy"],
-    ["exchange", "size", "strap"],
-    ["refund", "payment", "time"],
-    ["return", "shipping", "cost"],
-  ],
-  "Warranty and service": [
-    ["warranty", "coverage", "years"],
-    ["service", "interval", "movement"],
-    ["repair", "water", "damage"],
-    ["register", "watch", "serial"],
-  ],
-  "Product and sizing": [
-    ["case", "size", "wrist"],
-    ["strap", "material", "options"],
-    ["water", "resistance", "swimming"],
-    ["movement", "accuracy", "automatic"],
-  ],
-  "Account and payment": [
-    ["account", "password", "login"],
-    ["payment", "methods", "card"],
-    ["invoice", "receipt", "vat"],
-    ["installments", "payment", "plan"],
-  ],
-};
+type Category = string;
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -95,15 +59,22 @@ function Page() {
 
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CATEGORIES.map((cat) => {
-      const rows = FAQ_KEYWORDS[cat].map((kw, i) => ({
-        id: `${slugify(cat)}-${i}`,
-        keywords: kw,
-        match: q.length > 0 && (kw.some((k) => k.includes(q)) || cat.toLowerCase().includes(q)),
-      }));
-      const visible = q.length === 0 ? rows : rows.filter((r) => r.match);
-      return { cat, rows: visible };
-    }).filter((g) => g.rows.length > 0);
+    return C.faq.categories
+      .map((category) => {
+        const rows = category.entries.map((entry, i) => ({
+          id: `${slugify(category.name)}-${i}`,
+          question: entry.question,
+          answer: entry.answer,
+          match:
+            q.length > 0 &&
+            (entry.question.toLowerCase().includes(q) ||
+              entry.answer.toLowerCase().includes(q) ||
+              category.name.toLowerCase().includes(q)),
+        }));
+        const visible = q.length === 0 ? rows : rows.filter((r) => r.match);
+        return { cat: category.name, rows: visible };
+      })
+      .filter((g) => g.rows.length > 0);
   }, [query]);
 
   return (
@@ -128,8 +99,8 @@ function Intro({ query, setQuery }: { query: string; setQuery: (v: string) => vo
             <span className="px-2">/</span>
             <span>Contact</span>
           </nav>
-          <WireHeading lines={1} width="40%" />
-          <WireText lines={2} className="mt-8" />
+          <h1 className="text-h1 pr-heading">{C.intro.heading}</h1>
+          <p className="text-body-l mt-8 max-w-[60ch] text-silver">{C.intro.body}</p>
 
           <div className="relative mt-10">
             <label htmlFor="faq-search" className="sr-only">
@@ -154,11 +125,11 @@ function Intro({ query, setQuery }: { query: string; setQuery: (v: string) => vo
   );
 }
 
-type Group = { cat: Category; rows: { id: string; match: boolean }[] };
+type Group = { cat: Category; rows: { id: string; question: string; answer: string; match: boolean }[] };
 
 function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void; searching: boolean }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [active, setActive] = useState<string>(slugify(CATEGORIES[0]));
+  const [active, setActive] = useState<string>(slugify(CATEGORIES[0]!));
 
   useEffect(() => {
     const ids = groups.map((g) => slugify(g.cat));
@@ -237,19 +208,19 @@ function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void;
             <div className="lg:col-span-9">
               {groups.length === 0 ? (
                 <div className="py-24 text-center">
-                  <p className="text-body text-platinum">No questions match that search</p>
+                  <p className="text-body text-platinum">{C.faq.empty.heading}</p>
                   <button
                     type="button"
                     onClick={clear}
                     className="mt-4 text-caption text-silver underline underline-offset-4 hover:text-pure-white"
                   >
-                    Clear search
+                    {C.faq.empty.link}
                   </button>
                 </div>
               ) : (
                 groups.map((g) => (
                   <div key={g.cat} id={`faq-${slugify(g.cat)}`} className="mb-16 scroll-mt-[160px]">
-                    <h3 className="text-h3 text-pure-white">{g.cat}</h3>
+                    <h3 className="text-h3 pr-heading text-pure-white">{g.cat}</h3>
                     <div className="mt-6">
                       {g.rows.map((row) => {
                         const isOpen = Boolean(open[row.id]);
@@ -259,6 +230,8 @@ function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void;
                             id={row.id}
                             open={isOpen}
                             onToggle={() => setOpen((o) => ({ ...o, [row.id]: !o[row.id] }))}
+                            question={row.question}
+                            answer={row.answer}
                             highlighted={searching && row.match}
                           />
                         );
@@ -286,7 +259,7 @@ const SUBJECTS = [
   "Partnerships",
 ];
 
-const CLIENT_CARE = ["Hours", "Telephone", "Email", "Response time"];
+const CLIENT_CARE = Object.keys(C.clientCare.values);
 
 function ContactSection() {
   return (
@@ -299,19 +272,19 @@ function ContactSection() {
             </div>
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-[160px]">
-                <h3 className="text-h3 text-pure-white">Client care</h3>
+                <h3 className="text-h3 pr-heading text-pure-white">{C.clientCare.heading}</h3>
                 <div className="mt-8">
                   {CLIENT_CARE.map((k) => (
                     <div key={k} className="flex items-center gap-6 border-b border-hairline py-4">
                       <span className="w-32 shrink-0 text-caption text-silver">{k}</span>
-                      <WireText lines={1} className="flex-1" />
+                      <span className="text-body flex-1 text-platinum">{C.clientCare.values[k]}</span>
                     </div>
                   ))}
                 </div>
                 <div className="my-10 h-px w-full bg-hairline" />
-                <h3 className="text-h3 text-pure-white">Boutique</h3>
-                <WireText lines={3} className="mt-6" />
-                <WireImage ratio="3:2" label="Map — boutique location" className="mt-8" />
+                <h3 className="text-h3 pr-heading text-pure-white">{C.boutique.heading}</h3>
+                <p className="text-body mt-6 text-silver">{C.boutique.address}</p>
+                <WireImage ratio="3:2" label={C.boutique.mapLabel} className="mt-8" />
               </div>
             </div>
           </div>
@@ -370,16 +343,16 @@ function ContactForm() {
       <div>
         <div className="flex items-center gap-3">
           <Check />
-          <h3 className="text-h3 text-pure-white">Message sent</h3>
+          <h3 className="text-h3 pr-heading text-pure-white">{C.form.success.heading}</h3>
         </div>
-        <p className="mt-4 text-body text-silver">We reply within one business day.</p>
+        <p className="mt-4 text-body text-silver">{C.form.success.body}</p>
       </div>
     );
   }
 
   return (
     <>
-      <h2 className="text-h2">Send a message</h2>
+      <h2 className="text-h2 pr-heading">{C.form.heading}</h2>
       <form ref={formRef} noValidate onSubmit={submit} className="mt-10 flex flex-col gap-8">
         <div className="grid gap-8 sm:grid-cols-2">
           <Field
@@ -488,7 +461,7 @@ function ContactForm() {
           type="submit"
           className="h-14 w-full rounded-[2px] bg-deep-purple px-8 text-[14px] text-pure-white sm:w-auto"
         >
-          Send message
+          {C.form.button}
         </button>
       </form>
     </>
@@ -539,19 +512,17 @@ function Field({
   );
 }
 
-const SOCIALS = [
-  { label: "Social 01", name: "Instagram" },
-  { label: "Social 02", name: "YouTube" },
-  { label: "Social 03", name: "Facebook" },
-  { label: "Social 04", name: "X" },
-];
+const SOCIALS = ["Instagram", "YouTube", "Facebook", "X"].map((name, i) => ({
+  name,
+  label: C.social.imageLabels[i]!,
+}));
 
 function Social() {
   return (
     <section aria-label="Follow" className="mt-24 border-t border-hairline py-24">
       <div className="pr-shell">
         <div className="pr-container">
-          <h2 className="text-h2">Follow</h2>
+          <h2 className="text-h2 pr-heading">{C.social.heading}</h2>
           <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
             {SOCIALS.map((s) => (
               <div key={s.name}>

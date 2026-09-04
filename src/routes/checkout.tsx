@@ -4,6 +4,9 @@ import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage, WireText } from "@/components/wire";
 import { formatPHP, useCart, type CartItem } from "@/context/cart";
 import { shippingFor } from "./cart";
+import { CHECKOUT_FLOW } from "@/content/checkout";
+
+const CO = CHECKOUT_FLOW.checkout;
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -34,6 +37,17 @@ const PROVINCES = [
 
 type Fields = Record<string, string>;
 
+const SPECIFIC_ERRORS: Record<string, string> = {
+  email: CO.errors.email,
+  mobile: CO.errors.mobile,
+  street: CO.errors.street,
+  bStreet: CO.errors.street,
+  province: CO.errors.province,
+  bProvince: CO.errors.province,
+  postal: CO.errors.postal,
+  bPostal: CO.errors.postal,
+};
+
 const REQUIRED: { name: string; label: string }[] = [
   { name: "email", label: "Email address" },
   { name: "mobile", label: "Mobile number" },
@@ -46,13 +60,16 @@ const REQUIRED: { name: string; label: string }[] = [
   { name: "postal", label: "Postal code" },
 ];
 
-function SectionHeading({ n, title }: { n: number; title: string }) {
+function SectionHeading({ n, title, helper }: { n: number; title: string; helper: string }) {
   return (
-    <div className="flex items-center gap-4">
-      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gunmetal text-[13px] text-silver">
-        {n}
-      </span>
-      <h2 className="text-[18px] leading-7 text-pure-white">{title}</h2>
+    <div>
+      <div className="flex items-center gap-4">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gunmetal text-[13px] text-silver">
+          {n}
+        </span>
+        <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{title}</h2>
+      </div>
+      <p className="mt-3 text-[13px] leading-5 text-silver">{helper}</p>
     </div>
   );
 }
@@ -204,13 +221,15 @@ function Page() {
     e.preventDefault();
     const next: Fields = {};
     for (const f of requiredList) {
-      if (!(values[f.name] ?? "").trim()) next[f.name] = `Enter your ${f.label.toLowerCase()}`;
+      if (!(values[f.name] ?? "").trim()) {
+        next[f.name] = SPECIFIC_ERRORS[f.name] ?? `Enter your ${f.label.toLowerCase()}`;
+      }
     }
     if (values["email"] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values["email"])) {
-      next["email"] = "Enter a valid email address";
+      next["email"] = CO.errors.emailInvalid;
     }
     if (values["mobile"] && values["mobile"].replace(/\D/g, "").length < 10) {
-      next["mobile"] = "Enter a valid mobile number";
+      next["mobile"] = CO.errors.mobileInvalid;
     }
     if (payment === "card") {
       for (const f of [
@@ -413,11 +432,11 @@ function Page() {
               {summaryOpen ? <div className="mt-4">{summaryCard}</div> : null}
             </div>
 
-            <h1 className="text-[32px] leading-10 text-pure-white">Checkout</h1>
+            <h1 className="text-[32px] leading-10 text-pure-white pr-heading">{CO.heading}</h1>
 
             <form ref={formRef} onSubmit={submit} noValidate className="mt-8">
               <section className="border-b border-hairline pb-12">
-                <SectionHeading n={1} title="Contact" />
+                <SectionHeading n={1} title={CO.sections.contact} helper={CO.helpers.contact} />
                 <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
                   <Field name="email" label="Email address" error={errors["email"]}>
                     {(p) => (
@@ -455,7 +474,7 @@ function Page() {
               </section>
 
               <section className="border-b border-hairline py-12">
-                <SectionHeading n={2} title="Shipping address" />
+                <SectionHeading n={2} title={CO.sections.shipping} helper={CO.helpers.shipping} />
                 {addressBlock("")}
                 <div className="mt-8">
                   <label htmlFor="f-notes" className="block text-[13px] leading-5 text-silver">
@@ -488,7 +507,7 @@ function Page() {
               </section>
 
               <section className="border-b border-hairline py-12">
-                <SectionHeading n={3} title="Delivery method" />
+                <SectionHeading n={3} title={CO.sections.delivery} helper={CO.helpers.delivery} />
                 <div className="mt-8 space-y-4">
                   <RadioRow
                     name="delivery"
@@ -510,20 +529,21 @@ function Page() {
               </section>
 
               <section className="py-12">
-                <SectionHeading n={4} title="Payment" />
+                <SectionHeading n={4} title={CO.sections.payment} helper={CO.helpers.payment} />
                 <div className="mt-8 space-y-4">
                   <RadioRow
                     name="payment"
                     checked={payment === "cod"}
                     onSelect={() => setPayment("cod")}
                     title="Cash on delivery"
-                    subtext="Pay the courier on arrival. ₱500 handling fee applies."
+                    subtext={CO.paymentSubtexts.cod}
                   />
                   <RadioRow
                     name="payment"
                     checked={payment === "card"}
                     onSelect={() => setPayment("card")}
                     title="Credit or debit card"
+                    subtext={CO.paymentSubtexts.card}
                   >
                     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                       <div className="sm:col-span-2">
@@ -594,35 +614,31 @@ function Page() {
                     checked={payment === "gcash"}
                     onSelect={() => setPayment("gcash")}
                     title="GCash"
+                    subtext={CO.paymentSubtexts.gcash}
                   >
                     <WireText lines={2} />
-                    <p className="mt-4 text-[13px] leading-5 text-silver">
-                      You will receive payment instructions after placing the order.
-                    </p>
                   </RadioRow>
                   <RadioRow
                     name="payment"
                     checked={payment === "bank"}
                     onSelect={() => setPayment("bank")}
                     title="Bank transfer"
+                    subtext={CO.paymentSubtexts.bank}
                   >
                     <WireText lines={2} />
-                    <p className="mt-4 text-[13px] leading-5 text-silver">
-                      You will receive payment instructions after placing the order.
-                    </p>
                   </RadioRow>
                 </div>
               </section>
 
               <button type="submit" className="pr-btn pr-btn-primary flex h-14 w-full items-center justify-center">
-                Place order
+                {CO.placeOrder}
               </button>
               <p className="mt-4 text-[13px] leading-5 text-ash">
-                By placing this order you agree to the{" "}
+                {CO.terms.before}
                 <Link to="/warranty-service" className="text-electric-purple underline underline-offset-4">
-                  terms of sale
+                  {CO.terms.link}
                 </Link>
-                .
+                {CO.terms.after}
               </p>
             </form>
           </div>

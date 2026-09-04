@@ -3,8 +3,9 @@ import { useEffect, useRef } from "react";
 import { Search as SearchIcon, X } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
+import { MISC } from "@/content/misc";
 
-const SUGGESTIONS = ["Apex", "Chronograph", "Titanium", "Skeleton"];
+const SUGGESTIONS = MISC.search.suggestions;
 
 export const Route = createFileRoute("/search")({
   validateSearch: (search: Record<string, unknown>): { q?: string | undefined } => ({
@@ -54,7 +55,7 @@ function Page() {
     <div className="pr-shell">
       <div className="pr-container pt-24">
         <label htmlFor="search-input" className="sr-only">
-          Search watches
+          {MISC.search.placeholder}
         </label>
         <div className="relative">
           <SearchIcon
@@ -69,14 +70,14 @@ function Page() {
             autoComplete="off"
             value={q}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search watches"
+            placeholder={MISC.search.placeholder}
             className="h-14 w-full rounded-[2px] border border-gunmetal bg-transparent pl-12 pr-4 text-body text-pure-white placeholder:text-ash focus:border-electric-purple focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-purple"
           />
         </div>
 
         {!term ? (
           <div className="py-24">
-            <p className="text-body text-ash">Start typing to search</p>
+            <p className="text-body text-ash">{MISC.search.prompt}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               {SUGGESTIONS.map((s) => (
                 <button
@@ -95,16 +96,14 @@ function Page() {
             <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
               <X size={24} className="text-ash" />
             </div>
-            <h3 className="text-h3 mt-8 text-platinum">No watches match that search</h3>
-            <p className="text-body mt-3 text-silver">
-              Try a different term or browse the collection.
-            </p>
+            <h3 className="text-h3 pr-heading mt-8 text-platinum">{MISC.search.empty.heading}</h3>
+            <p className="text-body mt-3 text-silver">{MISC.search.empty.body}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <button type="button" onClick={() => setQuery("")} className="pr-btn pr-btn-secondary">
-                Clear search
+                {MISC.search.empty.clear}
               </button>
               <Link to="/shop" className="pr-btn pr-btn-primary">
-                Shop watches
+                {MISC.search.empty.shop}
               </Link>
             </div>
           </div>

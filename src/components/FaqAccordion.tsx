@@ -21,6 +21,8 @@ export function FaqAccordionItem({
   id,
   open,
   onToggle,
+  question,
+  answer,
   questionWidth = "70%",
   paddingClass = "py-6",
   highlighted = false,
@@ -29,6 +31,8 @@ export function FaqAccordionItem({
   id: string;
   open: boolean;
   onToggle: () => void;
+  question?: string;
+  answer?: string;
   questionWidth?: string;
   paddingClass?: string;
   highlighted?: boolean;
@@ -49,7 +53,11 @@ export function FaqAccordionItem({
           onClick={onToggle}
           className={`flex w-full items-center justify-between gap-6 ${paddingClass} text-left`}
         >
-          <WireHeading lines={1} width={questionWidth} className="flex-1" />
+          {question ? (
+            <span className="text-body flex-1 text-platinum">{question}</span>
+          ) : (
+            <WireHeading lines={1} width={questionWidth} className="flex-1" />
+          )}
           <FaqChevron open={open} />
         </button>
       </HeadingTag>
@@ -60,8 +68,9 @@ export function FaqAccordionItem({
         hidden={!open}
         className="pb-6"
       >
-        <WireText lines={3} />
+        {answer ? <p className="text-body max-w-[70ch] text-silver">{answer}</p> : <WireText lines={3} />}
       </div>
     </div>
   );
 }
+

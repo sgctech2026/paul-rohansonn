@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { WireHeading, WireText } from "@/components/wire";
+import { SUPPORT as SUPPORT_CONTENT } from "@/content/support";
+
+const W = SUPPORT_CONTENT.warranty;
 
 export const Route = createFileRoute("/warranty-service")({
   head: () => ({
@@ -89,12 +91,12 @@ function Intro() {
             <span className="text-silver">Warranty and service</span>
           </nav>
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <WireHeading lines={1} width="45%" className="w-full md:max-w-[640px]" />
+            <h1 className="text-h1 pr-heading w-full md:max-w-[640px]">{W.intro.heading}</h1>
             <a href="#register" className="text-caption text-silver underline underline-offset-4 hover:text-pure-white">
-              Register a watch
+              {W.intro.link}
             </a>
           </div>
-          <WireText lines={3} className="mt-8" />
+          <p className="text-body-l mt-8 max-w-[60ch] text-silver">{W.intro.body}</p>
         </div>
       </div>
     </section>
@@ -106,8 +108,8 @@ function Coverage() {
     <section aria-label="Coverage" className="pr-section">
       <div className="pr-shell">
         <div className="pr-container">
-          <h2 className="text-h2">What is covered</h2>
-          <p className="mt-3 text-body-l text-silver">Two years from the date of purchase</p>
+          <h2 className="text-h2 pr-heading">{W.coverage.heading}</h2>
+          <p className="mt-3 text-body-l text-silver">{W.coverage.subheading}</p>
 
           {/* Desktop / tablet table */}
           <div className="mt-10 hidden md:block">
@@ -147,7 +149,7 @@ function Process() {
     <section aria-label="Service process" className="pr-section pt-0">
       <div className="pr-shell">
         <div className="pr-container">
-          <h2 className="text-h2">How servicing works</h2>
+          <h2 className="text-h2 pr-heading">{W.process.heading}</h2>
 
           {/* Desktop horizontal spine */}
           <ol className="mt-12 hidden gap-6 md:grid md:grid-cols-5">
@@ -168,7 +170,7 @@ function Process() {
                   </span>
                 </div>
                 <p className="text-body text-platinum">{s.label}</p>
-                <WireText lines={2} className="mt-4" />
+                <p className="text-body mt-4 text-silver">{W.process.bodies[s.label]}</p>
                 <p className="mt-4 text-caption text-ash">{s.duration}</p>
               </li>
             ))}
@@ -190,7 +192,7 @@ function Process() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-body text-platinum">{s.label}</p>
-                  <WireText lines={2} className="mt-3" />
+                  <p className="text-body mt-3 text-silver">{W.process.bodies[s.label]}</p>
                   <p className="mt-3 text-caption text-ash">{s.duration}</p>
                 </div>
               </li>
@@ -207,16 +209,16 @@ function Options() {
     <section aria-label="Service options" className="pr-section pt-0">
       <div className="pr-shell">
         <div className="pr-container">
-          <h2 className="text-h2">Service options</h2>
+          <h2 className="text-h2 pr-heading">{W.options.heading}</h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
             {OPTIONS.map((o) => (
               <div key={o.tier} className="border-t border-hairline pt-8">
                 <h3 className="text-h3 text-pure-white">{o.tier}</h3>
                 <p className="mt-2 text-caption text-ash">{o.frequency}</p>
-                <WireText lines={3} className="mt-6" />
+                <p className="text-body mt-6 text-silver">{W.options.bodies[o.tier]}</p>
                 <p className="mt-6 text-body-l text-platinum">{o.price}</p>
                 <button type="button" className="pr-btn pr-btn-secondary mt-6">
-                  Book a service
+                  {W.options.button}
                 </button>
               </div>
             ))}
@@ -253,13 +255,13 @@ function Register() {
     <section id="register" aria-label="Register your watch" className="border-y border-hairline bg-rich-black py-24">
       <div className="pr-shell">
         <div className="pr-container">
-          <h2 className="text-h2">Register your watch</h2>
-          <WireText lines={2} className="mt-6" />
+          <h2 className="text-h2 pr-heading">{W.register.heading}</h2>
+          <p className="text-body-l mt-6 max-w-[60ch] text-silver">{W.register.body}</p>
 
           {done ? (
             <p className="mt-10 flex items-center gap-3 text-body text-platinum">
               <Check />
-              Watch registered
+              {W.register.success}
             </p>
           ) : (
             <form noValidate onSubmit={submit} className="mt-10">
@@ -293,7 +295,7 @@ function Register() {
                 })}
               </div>
               <button type="submit" className="pr-btn pr-btn-primary mt-8">
-                Register watch
+                {W.register.button}
               </button>
             </form>
           )}
@@ -308,7 +310,7 @@ function Support() {
     <section aria-label="Support" className="pr-section">
       <div className="pr-shell">
         <div className="pr-container">
-          <h2 className="text-h2">Support</h2>
+          <h2 className="text-h2 pr-heading">{W.support.heading}</h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
             {SUPPORT.map((s) => (
               <div key={s.name}>
@@ -319,7 +321,7 @@ function Support() {
                   </svg>
                 </div>
                 <p className="mt-6 text-body text-platinum">{s.name}</p>
-                <WireText lines={2} className="mt-4" />
+                <p className="text-body mt-4 text-silver">{W.support.bodies[s.name]}</p>
                 {s.to ? (
                   <Link to="/contact" className="mt-6 inline-block text-caption text-silver underline underline-offset-4 hover:text-pure-white">
                     {s.link}

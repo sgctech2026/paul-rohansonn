@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ComingSoon } from "@/components/ComingSoon";
 import { WireHeading, WireImage, WireText } from "@/components/wire";
+import { MISC } from "@/content/misc";
 
 const NAV = ["Orders", "Addresses", "Wishlist", "Details", "Sign out"];
+
 
 export const Route = createFileRoute("/account")({
   head: () => ({
@@ -51,7 +53,7 @@ function Page() {
           </div>
         </div>
 
-        <ComingSoon name="Account" />
+        <ComingSoon name={MISC.account.heading} body={MISC.account.body} button={MISC.account.button} />
       </div>
     </div>
   );
