@@ -271,6 +271,42 @@
   .pr-input:focus {
     border-bottom-color: var(--color-electric-purple);
   }
+  .pr-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+    height: 24px;
+    margin: 0;
+  }
+  .pr-range::-webkit-slider-runnable-track {
+    background: transparent;
+    height: 24px;
+  }
+  .pr-range::-moz-range-track {
+    background: transparent;
+    height: 24px;
+  }
+  .pr-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--color-platinum);
+    border: 0;
+    margin-top: 5px;
+  }
+  .pr-range::-moz-range-thumb {
+    pointer-events: auto;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--color-platinum);
+    border: 0;
+  }
+
   .pr-icon-btn {
     display: inline-flex;
     align-items: center;
