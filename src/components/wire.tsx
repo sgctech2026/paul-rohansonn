@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type WireRatio = "1:1" | "4:5" | "3:2" | "16:9" | "21:9" | "9:16";
+export type WireRatio = "1:1" | "4:5" | "4:3" | "3:2" | "16:9" | "21:9" | "9:16";
 
 const RATIO_MAP: Record<WireRatio, string> = {
   "1:1": "1 / 1",
   "4:5": "4 / 5",
+  "4:3": "4 / 3",
   "3:2": "3 / 2",
   "16:9": "16 / 9",
   "21:9": "21 / 9",
