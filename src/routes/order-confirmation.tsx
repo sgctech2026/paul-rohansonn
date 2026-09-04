@@ -2,6 +2,9 @@ import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage, WireText } from "@/components/wire";
 import { formatPHP, type CartItem } from "@/context/cart";
+import { CHECKOUT_FLOW } from "@/content/checkout";
+
+const CONFIRMATION = CHECKOUT_FLOW.confirmation;
 
 export const Route = createFileRoute("/order-confirmation")({
   head: () => ({
@@ -64,17 +67,16 @@ function Page() {
           <span className="flex h-16 w-16 items-center justify-center rounded-full ring-2 ring-success">
             <Check className="h-7 w-7 text-success" />
           </span>
-          <h1 className="mt-8 text-[32px] leading-10 text-pure-white">Order confirmed</h1>
+          <h1 className="mt-8 text-[32px] leading-10 text-pure-white pr-heading">{CONFIRMATION.heading}</h1>
           <p className="mt-3 text-[16px] leading-6 text-platinum">Order #PR-000000</p>
           <div className="mt-4 flex items-center gap-3">
-            <span className="text-[14px] leading-6 text-silver">A confirmation was sent to</span>
-            <WireText lines={1} width="180px" className="w-[180px]" />
+            <span className="text-[14px] leading-6 text-silver">{CONFIRMATION.body}</span>
           </div>
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-12 border-t border-hairline pt-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-[18px] leading-7 text-pure-white">Items</h2>
+            <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.items}</h2>
             <ul className="mt-6 space-y-4">
               {items.length === 0 ? (
                 <li className="flex items-start gap-4">
@@ -118,7 +120,7 @@ function Page() {
           </div>
 
           <div>
-            <h2 className="text-[18px] leading-7 text-pure-white">Shipping</h2>
+            <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.shipping}</h2>
             <div className="mt-6 space-y-3">
               <WireText lines={1} width="60%" />
               <WireText lines={1} width="75%" />
@@ -135,7 +137,7 @@ function Page() {
                 <dd className="text-platinum">{paymentLabel}</dd>
               </div>
             </dl>
-            <h3 className="mt-8 text-[16px] leading-6 text-pure-white">Estimated delivery</h3>
+            <h3 className="mt-8 text-[16px] leading-6 text-pure-white pr-heading">{CONFIRMATION.sections.estimatedDelivery}</h3>
             <p className="mt-2 text-[14px] leading-6 text-silver">12 – 16 September</p>
           </div>
         </div>
@@ -163,20 +165,21 @@ function Page() {
               </li>
             ))}
           </ol>
+          <p className="mt-6 text-[13px] leading-5 text-silver">{CONFIRMATION.statusHelper}</p>
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <button type="button" className="pr-btn pr-btn-primary">
-            Track order
+            {CONFIRMATION.trackOrder}
           </button>
           <Link to="/shop" className="pr-btn pr-btn-secondary">
-            Continue shopping
+            {CONFIRMATION.continueShopping}
           </Link>
         </div>
         <p className="mt-6 text-center text-[13px] leading-5 text-ash">
-          Questions about your order?{" "}
+          {CONFIRMATION.support.before}
           <Link to="/contact" className="text-electric-purple underline underline-offset-4">
-            Contact us
+            {CONFIRMATION.support.link}
           </Link>
         </p>
       </div>
