@@ -1,0 +1,82 @@
+export type FooterLink = { label: string; href: string };
+
+export type FooterContent = {
+  newsletter: {
+    heading: string;
+    body: string;
+    placeholder: string;
+    button: string;
+    success: string;
+    error: string;
+    consent: string;
+  };
+  columns: { heading: string; links: FooterLink[] }[];
+  social: { label: string; href: string }[];
+  copyright: string;
+  payments: string[];
+  announcement: string;
+};
+
+// Stand-in destinations pending their own routes: Terms of sale, Privacy policy,
+// Cookie policy, Accessibility, Size guide, Shipping and delivery, and Returns
+// all point at /contact until dedicated pages exist.
+export const FOOTER: FooterContent = {
+  newsletter: {
+    heading: "Join the list",
+    body: "New releases, limited runs, and nothing else.",
+    placeholder: "Email address",
+    button: "Join",
+    success: "You are on the list.",
+    error: "Enter a valid email address",
+    consent: "We do not share your details.",
+  },
+  columns: [
+    {
+      heading: "Shop",
+      links: [
+        { label: "All watches", href: "/shop" },
+        { label: "Apex Series", href: "/collection/apex-series" },
+        { label: "Velocity Series", href: "/collection/velocity-series" },
+        { label: "Racing Chronograph", href: "/collection/racing-chronograph" },
+        { label: "Skeleton Series", href: "/collection/skeleton-series" },
+      ],
+    },
+    {
+      heading: "About",
+      links: [
+        { label: "Our story", href: "/about" },
+        { label: "Heritage", href: "/heritage" },
+        { label: "Craftsmanship", href: "/about" },
+        { label: "Journal", href: "/journal" },
+      ],
+    },
+    {
+      heading: "Customer Care",
+      links: [
+        { label: "Contact us", href: "/contact" },
+        { label: "Shipping and delivery", href: "/contact" },
+        { label: "Returns", href: "/contact" },
+        { label: "Warranty and service", href: "/warranty-service" },
+        { label: "Size guide", href: "/contact" },
+      ],
+    },
+    {
+      heading: "Legal",
+      links: [
+        { label: "Terms of sale", href: "/contact" },
+        { label: "Privacy policy", href: "/contact" },
+        { label: "Cookie policy", href: "/contact" },
+        { label: "Accessibility", href: "/contact" },
+      ],
+    },
+  ],
+  social: [
+    { label: "Instagram", href: "#" },
+    { label: "YouTube", href: "#" },
+    { label: "Facebook", href: "#" },
+    { label: "X", href: "#" },
+  ],
+  copyright: "© 2026 Paul Rohanson. All rights reserved.",
+  payments: ["Visa", "Mastercard", "GCash", "Cash on delivery"],
+  announcement: "Free insured shipping on orders over ₱200,000.",
+};
