@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireHeading, WireText, WireImage } from "@/components/wire";
+import { FaqAccordionItem } from "@/components/FaqAccordion";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
