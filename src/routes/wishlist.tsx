@@ -1,5 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { WireLabel } from "@/components/wire";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { X } from "lucide-react";
+import { ProductCard } from "@/components/ProductCard";
+import { PRODUCTS } from "@/data/products";
+import { useCart } from "@/context/cart";
+import { useWishlist } from "@/context/wishlist";
 
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
@@ -7,7 +11,10 @@ export const Route = createFileRoute("/wishlist")({
       { title: "Wishlist — Paul Rohanson" },
       { name: "description", content: "Timepieces saved to your Paul Rohanson wishlist." },
       { property: "og:title", content: "Wishlist — Paul Rohanson" },
-      { property: "og:description", content: "Timepieces saved to your Paul Rohanson wishlist." },
+      {
+        property: "og:description",
+        content: "Timepieces saved to your Paul Rohanson wishlist.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -16,9 +23,59 @@ export const Route = createFileRoute("/wishlist")({
 });
 
 function Page() {
+  const { slugs, remove, count } = useWishlist();
+  const { addItem } = useCart();
+  const items = PRODUCTS.filter((p) => slugs.includes(p.slug));
+
   return (
-    <div className="pr-shell flex min-h-[60vh] items-center justify-center">
-      <WireLabel>Wishlist page</WireLabel>
+    <div className="pr-shell">
+      <div className="pr-container pt-24">
+        <p className="text-caption text-silver">Home / Wishlist</p>
+
+        <div className="mt-6 flex flex-wrap items-baseline gap-4">
+          <h1 className="text-h1 text-pure-white">Wishlist</h1>
+          <span className="text-caption text-silver">{count} saved</span>
+        </div>
+
+        {items.length === 0 ? (
+          <div className="flex flex-col items-center py-40 text-center">
+            <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
+              <X size={24} className="text-ash" />
+            </div>
+            <h3 className="text-h3 mt-8 text-platinum">Your wishlist is empty</h3>
+            <p className="text-body mt-3 text-silver">Save watches while you browse.</p>
+            <Link to="/shop" className="pr-btn pr-btn-primary mt-8">
+              Shop watches
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3">
+            {items.map((p) => (
+              <div key={p.slug}>
+                <ProductCard product={p} />
+                <button
+                  type="button"
+                  onClick={() => {
+                    addItem({
+                      id: p.slug,
+                      name: p.name,
+                      ref: p.ref,
+                      variant: p.strap,
+                      price: p.price,
+                      qty: 1,
+                      image: p.images[0]!,
+                    });
+                    remove(p.slug);
+                  }}
+                  className="pr-btn pr-btn-secondary mt-4 w-full"
+                >
+                  Move to cart
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
