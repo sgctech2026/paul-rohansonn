@@ -12,6 +12,7 @@ export type Product = {
   strap: string;
   limited: boolean;
   inStock: boolean;
+  description: string;
   images: string[];
 };
 
@@ -26,7 +27,12 @@ export const CASE_SIZES = [38, 40, 41, 42, 44];
 export const MOVEMENTS = ["Automatic", "Automatic chronograph", "Hand-wound skeleton"];
 export const MATERIALS = ["Steel", "Titanium", "Carbon", "Ceramic"];
 
-const IMAGES = ["Front", "Three-quarter", "Caseback", "On the wrist"];
+const IMAGES = [
+  "Front — dead-on, black background, even soft light, crown at 3 o'clock",
+  "Three-quarter — 30° left, single hard key light raking across the dial",
+  "Caseback — movement visible, macro, shallow depth of field",
+  "On the wrist — cropped forearm, natural light, dark sleeve, no face",
+];
 
 function make(p: Omit<Product, "images" | "collectionSlug" | "slug"> & { slug: string }): Product {
   return {
@@ -50,6 +56,7 @@ export const PRODUCTS: Product[] = [
     strap: "Steel bracelet",
     limited: false,
     inStock: true,
+    description: "A clean three-hand dial built around a single unbroken line.",
   }),
   make({
     slug: "apex-02",
@@ -64,6 +71,7 @@ export const PRODUCTS: Product[] = [
     strap: "Titanium bracelet",
     limited: false,
     inStock: true,
+    description: "The same geometry in a smaller case, sized for a slimmer wrist.",
   }),
   make({
     slug: "apex-03",
@@ -78,6 +86,7 @@ export const PRODUCTS: Product[] = [
     strap: "Rubber strap",
     limited: false,
     inStock: false,
+    description: "A brushed titanium execution with a matte anthracite dial.",
   }),
   make({
     slug: "velocity-01",
@@ -92,6 +101,7 @@ export const PRODUCTS: Product[] = [
     strap: "Leather strap",
     limited: false,
     inStock: true,
+    description: "A tachymeter bezel and a dial laid out for reading speed.",
   }),
   make({
     slug: "velocity-02",
@@ -106,6 +116,7 @@ export const PRODUCTS: Product[] = [
     strap: "Rubber strap",
     limited: true,
     inStock: true,
+    description: "Contrasting subdials on a vertically brushed surface.",
   }),
   make({
     slug: "velocity-03",
@@ -120,6 +131,7 @@ export const PRODUCTS: Product[] = [
     strap: "Rubber strap",
     limited: false,
     inStock: true,
+    description: "A lightweight carbon case built for weight above all else.",
   }),
   make({
     slug: "racing-01",
@@ -134,6 +146,7 @@ export const PRODUCTS: Product[] = [
     strap: "Leather strap",
     limited: false,
     inStock: true,
+    description: "A two-register chronograph with a pulsation scale.",
   }),
   make({
     slug: "racing-02",
@@ -148,6 +161,7 @@ export const PRODUCTS: Product[] = [
     strap: "Rubber strap",
     limited: false,
     inStock: true,
+    description: "Column-wheel timing under a domed sapphire crystal.",
   }),
   make({
     slug: "racing-03",
@@ -162,6 +176,7 @@ export const PRODUCTS: Product[] = [
     strap: "Steel bracelet",
     limited: true,
     inStock: true,
+    description: "A ceramic bezel and a lume-filled minute track.",
   }),
   make({
     slug: "skeleton-01",
@@ -176,6 +191,7 @@ export const PRODUCTS: Product[] = [
     strap: "Leather strap",
     limited: false,
     inStock: true,
+    description: "The movement left exposed on both sides of the case.",
   }),
   make({
     slug: "skeleton-02",
@@ -190,6 +206,7 @@ export const PRODUCTS: Product[] = [
     strap: "Leather strap",
     limited: false,
     inStock: true,
+    description: "An openworked bridge structure finished by hand.",
   }),
   make({
     slug: "skeleton-03",
@@ -204,6 +221,7 @@ export const PRODUCTS: Product[] = [
     strap: "Rubber strap",
     limited: false,
     inStock: true,
+    description: "A hand-wound skeleton in a 38mm case.",
   }),
 ];
 
