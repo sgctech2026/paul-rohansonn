@@ -93,7 +93,7 @@ function HeroFeatureStrip() {
 
 function Hero() {
   const content = (
-    <div className="pr-hero-content max-w-[400px] lg:max-w-[460px]">
+    <div className="pr-hero-content max-w-[400px] xl:max-w-[460px]">
       <p
         className="text-caption font-500 text-electric-purple"
         style={{ letterSpacing: "0.14em" }}
@@ -139,7 +139,7 @@ function Hero() {
           <WireImage
             ratio="3:4"
             label={HOME.hero.productLabel}
-            className="pr-hero-product w-[88vw] max-w-[78vw] self-center border-0 bg-transparent sm:w-[78vw]"
+            className="pr-hero-product w-[88vw] self-center border-0 bg-transparent md:w-[78vw]"
           />
           {content}
         </div>
