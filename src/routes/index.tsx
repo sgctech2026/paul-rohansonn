@@ -139,7 +139,7 @@ function SpecChip({ label }: { label: string }) {
 }
 
 function FeaturedWatch() {
-  const product = PRODUCTS.find((p) => p.slug === HOME.featured.sku) ?? PRODUCTS[0];
+  const product = (PRODUCTS.find((p) => p.slug === HOME.featured.sku) ?? PRODUCTS[0])!;
   const specs = [
     `${product.movement} movement`,
     `Water resistant ${product.waterResistance}`,
