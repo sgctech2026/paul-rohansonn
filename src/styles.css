@@ -354,3 +354,25 @@
 @media (prefers-reduced-motion: reduce) {
   .pr-reveal { animation: none; }
 }
+
+/* ---- Home hero entrance (one orchestrated load animation) ---- */
+@keyframes pr-hero-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pr-hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.pr-hero-content {
+  animation: pr-hero-rise 500ms ease-out both;
+}
+.pr-hero-product {
+  animation: pr-hero-fade 700ms ease-out 150ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-hero-content,
+  .pr-hero-product {
+    animation: none;
+  }
+}
