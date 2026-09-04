@@ -12,7 +12,7 @@ import {
   Star,
   X,
 } from "lucide-react";
-import { WireHeading, WireImage, WireText } from "@/components/wire";
+import { WireImage, WireText } from "@/components/wire";
 import { ProductCard } from "@/components/ProductCard";
 import { cn } from "@/lib/utils";
 import { formatPHP, useCart } from "@/context/cart";
