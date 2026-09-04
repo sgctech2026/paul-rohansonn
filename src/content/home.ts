@@ -4,7 +4,15 @@
  */
 
 export type HomeContent = {
-  hero: { heading: string; body: string; primaryCta: string; secondaryCta: string };
+  hero: {
+    eyebrow: string;
+    headingLine1: string;
+    headingLine2: string;
+    body: string;
+    primaryCta: string;
+    backgroundLabel: string;
+    productLabel: string;
+  };
   brandPromise: { heading: string; items: { heading: string; body: string }[] };
   featured: { label: string; heading: string; body: string; price: string; cta: string };
   craftsmanship: { heading: string; body: string; stats: string[] };
