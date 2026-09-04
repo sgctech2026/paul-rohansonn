@@ -1,14 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { Heart } from "lucide-react";
 import { WireImage } from "@/components/wire";
 import { cn } from "@/lib/utils";
 import { formatPHP, useCart } from "@/context/cart";
+import { useWishlist } from "@/context/wishlist";
 import type { Product } from "@/data/products";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
-  const [wished, setWished] = useState(false);
+  const { has, toggle } = useWishlist();
+  const wished = has(product.slug);
 
   return (
     <article className="group">
@@ -36,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
           type="button"
           aria-label={`Add ${product.name} to wishlist`}
           aria-pressed={wished}
-          onClick={() => setWished((v) => !v)}
+          onClick={() => toggle(product.slug)}
           className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[2px] border border-gunmetal bg-obsidian/60"
         >
           <Heart
