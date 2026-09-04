@@ -15,25 +15,26 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CartProvider } from "@/context/cart";
 import { WishlistProvider } from "@/context/wishlist";
+import { MISC } from "@/content/misc";
+
 
 function NotFoundComponent() {
   return (
     <div className="pr-shell">
       <div className="pr-container flex flex-col items-center py-[200px] text-center">
         <p className="text-display-xl text-gunmetal">404</p>
-        <h2 className="text-h2 mt-6 text-pure-white">Page not found</h2>
-        <p className="text-body mt-3 text-silver">
-          The page you are looking for does not exist or has moved.
-        </p>
+        <h2 className="text-h2 pr-heading mt-6 text-pure-white">{MISC.notFound.heading}</h2>
+        <p className="text-body mt-3 text-silver">{MISC.notFound.body}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link to="/" className="pr-btn pr-btn-primary">
-            Back to home
+            {MISC.notFound.home}
           </Link>
           <Link to="/shop" className="pr-btn pr-btn-secondary">
-            Shop watches
+            {MISC.notFound.shop}
           </Link>
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-6 text-caption text-silver">
+
           <Link to="/shop" className="hover:text-platinum">
             Shop
           </Link>
