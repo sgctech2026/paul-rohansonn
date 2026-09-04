@@ -7,7 +7,7 @@ import { PRODUCTS } from "@/data/products";
 const SUGGESTIONS = ["Apex", "Chronograph", "Titanium", "Skeleton"];
 
 export const Route = createFileRoute("/search")({
-  validateSearch: (search: Record<string, unknown>): { q?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { q?: string | undefined } => ({
     q: typeof search["q"] === "string" ? (search["q"] as string) : undefined,
   }),
 
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/search")({
 });
 
 function Page() {
-  const { q } = Route.useSearch();
+  const { q = "" } = Route.useSearch();
   const navigate = useNavigate({ from: "/search" });
   const inputRef = useRef<HTMLInputElement>(null);
 
