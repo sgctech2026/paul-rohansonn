@@ -5,7 +5,7 @@
 
 export type HomeContent = {
   hero: { heading: string; body: string; primaryCta: string; secondaryCta: string };
-  brandPromise: { heading: string; items: string[] };
+  brandPromise: { heading: string; items: { heading: string; body: string }[] };
   featured: { label: string; heading: string; body: string; price: string; cta: string };
   craftsmanship: { heading: string; body: string; stats: string[] };
   collection: {
@@ -32,7 +32,20 @@ export const HOME: HomeContent = {
   },
   brandPromise: {
     heading: "Built for the moment",
-    items: ["Precision Engineering", "Premium Materials", "Designed for Performance"],
+    items: [
+      {
+        heading: "Precision Engineering",
+        body: "Mechanical movements, regulated by hand and timed before dispatch. Nothing leaves until it keeps time.",
+      },
+      {
+        heading: "Premium Materials",
+        body: "Sapphire crystal, surgical-grade steel, and titanium. Chosen for how they wear over years, not how they photograph.",
+      },
+      {
+        heading: "Designed for Performance",
+        body: "Built to be worn daily. Sealed, tested, and sized to sit flat under a cuff.",
+      },
+    ],
   },
   featured: {
     label: "Featured",
