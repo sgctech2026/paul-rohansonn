@@ -19,7 +19,7 @@ export const Route = createFileRoute("/cart")({
 });
 
 export function slugForRef(ref: string) {
-  return PRODUCTS.find((p) => p.ref === ref)?.slug ?? PRODUCTS[0].slug;
+  return PRODUCTS.find((p) => p.ref === ref)?.slug ?? PRODUCTS[0]!.slug;
 }
 
 export function shippingFor(subtotal: number) {
