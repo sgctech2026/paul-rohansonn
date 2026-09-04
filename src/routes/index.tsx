@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
+import { FaqAccordionItem } from "@/components/FaqAccordion";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -349,6 +350,8 @@ function Index() {
           Warranty and service
         </Link>
       </WireSection>
+
+      <HomeFaq />
 
       {/* 12 */}
       <section
