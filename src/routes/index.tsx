@@ -65,7 +65,7 @@ function Hero() {
   );
 
   return (
-    <section id="hero" aria-label="Hero" className="relative w-full overflow-hidden">
+    <section id="hero" aria-label="Hero" className="relative w-full overflow-x-clip">
       {/* Mobile: stacked */}
       <div className="relative min-h-[78vh] w-full md:hidden">
         <WireImage
@@ -109,7 +109,7 @@ function Hero() {
         <WireImage
           ratio="1:1"
           label={HOME.hero.productLabel}
-          className="pr-hero-product absolute left-[56%] top-1/2 w-[52vw] max-w-[52vw] -translate-y-1/2 translate-y-[calc(-50%+40px)] border-0 bg-transparent"
+          className="pr-hero-product absolute left-[56%] top-1/2 w-[52vw] max-w-[52vw] translate-y-[calc(-50%+40px)] border-0 bg-transparent"
         />
         <div className="pr-shell absolute inset-0 flex items-center">
           <div className="pr-container">{content}</div>
