@@ -71,22 +71,6 @@ function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-function Chevron({ open }: { open: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={`shrink-0 text-silver transition-transform duration-200 motion-reduce:transition-none ${
-        open ? "rotate-180" : ""
-      }`}
-    >
-      <path d="M3 6L8 11L13 6" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
 
 function Magnifier() {
   return (
@@ -269,35 +253,13 @@ function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void;
                       {g.rows.map((row) => {
                         const isOpen = Boolean(open[row.id]);
                         return (
-                          <div
+                          <FaqAccordionItem
                             key={row.id}
-                            className={`border-b border-hairline ${
-                              searching && row.match ? "border-l border-l-electric-purple pl-4" : ""
-                            }`}
-                          >
-                            <h4>
-                              <button
-                                type="button"
-                                id={`${row.id}-button`}
-                                aria-expanded={isOpen}
-                                aria-controls={`${row.id}-panel`}
-                                onClick={() => setOpen((o) => ({ ...o, [row.id]: !o[row.id] }))}
-                                className="flex w-full items-center justify-between gap-6 py-6 text-left"
-                              >
-                                <WireHeading lines={1} width="70%" className="flex-1" />
-                                <Chevron open={isOpen} />
-                              </button>
-                            </h4>
-                            <div
-                              id={`${row.id}-panel`}
-                              role="region"
-                              aria-labelledby={`${row.id}-button`}
-                              hidden={!isOpen}
-                              className="pb-6"
-                            >
-                              <WireText lines={3} />
-                            </div>
-                          </div>
+                            id={row.id}
+                            open={isOpen}
+                            onToggle={() => setOpen((o) => ({ ...o, [row.id]: !o[row.id] }))}
+                            highlighted={searching && row.match}
+                          />
                         );
                       })}
                     </div>
