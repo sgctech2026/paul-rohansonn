@@ -234,27 +234,7 @@ function Index() {
       </WireSection>
 
       {/* 03 */}
-      <WireSection id="featured-watch" label="Featured watch">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="order-2 lg:order-1 lg:col-span-5">
-            <div className="lg:sticky lg:top-[120px]">
-              <WireLabel>{HOME.featured.label}</WireLabel>
-              <h2 className="text-h1 pr-heading mt-6 lg:text-display-l">{HOME.featured.heading}</h2>
-              <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HOME.featured.body}</p>
-              <p className="text-body-l mt-8 text-platinum">{HOME.featured.price}</p>
-              <Link
-                to="/shop"
-                className="text-body mt-6 inline-block border-b border-electric-purple pb-1 text-platinum"
-              >
-                {HOME.featured.cta}
-              </Link>
-            </div>
-          </div>
-          <div className="order-1 lg:order-2 lg:col-span-7">
-            <WireImage ratio="4:5" label="Featured watch — three-quarter" />
-          </div>
-        </div>
-      </WireSection>
+      <FeaturedWatch />
 
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship">
