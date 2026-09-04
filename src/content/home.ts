@@ -60,43 +60,6 @@ export const HOME: HomeContent = {
       { title: "BUILT TO ENDURE", body: "Engineered to perform, designed to last generations." },
     ],
   },
-  brandPromise: { heading: string; items: { heading: string; body: string }[] };
-  featured: {
-    eyebrow: string;
-    sku: string;
-    crystal: string;
-    cta: string;
-    backdropLabel: string;
-    productLabel: string;
-  };
-  craftsmanship: { heading: string; body: string; stats: string[] };
-  collection: {
-    heading: string;
-    link: string;
-    exploreLabel: string;
-    tiles: { name: string; slug: string; description: string }[];
-  };
-  heritage: { heading: string; body: string; cta: string };
-  materials: { heading: string; captions: string[] };
-  onTheWrist: { heading: string; body: string; cta: string };
-  testimonials: { heading: string; items: { quote: string; attribution: string }[] };
-  limited: { heading: string; body: string; availability: string; cta: string };
-  warranty: { heading: string; items: string[] };
-  finalCta: { heading: string; body: string; cta: string };
-};
-
-export const HOME: HomeContent = {
-  hero: {
-    eyebrow: "ENGINEERED FOR EXCELLENCE.",
-    headingLine1: "TIMEPIECES",
-    headingLine2: "BEYOND TIME.",
-    body: "Where motorsport engineering meets horological mastery. Built for those who drive beyond limits.",
-    primaryCta: "EXPLORE COLLECTION",
-    backgroundLabel:
-      "Hero environment — dark violet silk drapery, motion streaks, deep shadow, no product, no vehicles",
-    productLabel:
-      "Hero product — tonneau case, three-quarter angle, exposed skeleton movement, hard key light from upper left, drop shadow on dark ground, soft radial darkening behind the case",
-  },
   brandPromise: {
     heading: "Built for the moment",
     items: [
