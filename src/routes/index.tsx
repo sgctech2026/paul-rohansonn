@@ -152,12 +152,13 @@ function Hero() {
           label={HOME.hero.backgroundLabel}
           className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
         />
-        <WireImage
-          ratio="16:9"
-          label={HOME.hero.midLabel}
-          aria-hidden="true"
-          className="absolute bottom-[22%] left-[8%] w-[36%] border-0 bg-transparent opacity-85"
-        />
+        <div aria-hidden="true" className="absolute bottom-[22%] left-[8%] w-[36%] opacity-85">
+          <WireImage
+            ratio="16:9"
+            label={HOME.hero.midLabel}
+            className="border-0 bg-transparent"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0"

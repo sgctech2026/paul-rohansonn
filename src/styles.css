@@ -368,11 +368,15 @@
   animation: pr-hero-rise 500ms ease-out both;
 }
 .pr-hero-product {
-  animation: pr-hero-fade 700ms ease-out 150ms both;
+  animation: pr-hero-fade 800ms ease-out 200ms both;
+}
+.pr-hero-strip {
+  animation: pr-hero-fade 400ms ease-out 500ms both;
 }
 @media (prefers-reduced-motion: reduce) {
   .pr-hero-content,
-  .pr-hero-product {
+  .pr-hero-product,
+  .pr-hero-strip {
     animation: none;
   }
 }
