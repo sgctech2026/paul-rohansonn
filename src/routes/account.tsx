@@ -54,8 +54,6 @@ function Page() {
             </div>
           </div>
         </div>
-
-        <ComingSoon name={MISC.account.heading} body={MISC.account.body} button={MISC.account.button} />
       </div>
     </div>
   );
