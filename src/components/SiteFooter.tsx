@@ -73,7 +73,7 @@ export function SiteFooter() {
               {joined ? (
                 <p className="mt-6 text-body text-platinum">{FOOTER.newsletter.success}</p>
               ) : (
-                <form className="mt-6 flex items-end gap-4" onSubmit={onSubmit} aria-label="Newsletter signup">
+                <form className="mt-6 flex items-end gap-4" onSubmit={onSubmit} noValidate aria-label="Newsletter signup">
                   <div className="flex-1">
                     <label htmlFor="footer-email" className="sr-only">
                       {FOOTER.newsletter.placeholder}
