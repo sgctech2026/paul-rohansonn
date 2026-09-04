@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
+import { WireImage, WireLabel, WireSection } from "@/components/wire";
+import { HERITAGE } from "@/content/heritage";
 
 export const Route = createFileRoute("/heritage")({
   head: () => ({
@@ -15,24 +16,6 @@ export const Route = createFileRoute("/heritage")({
   }),
   component: Page,
 });
-
-const DISPLAY_XL = "[&>div]:h-14 lg:[&>div]:h-16";
-const DISPLAY_L = "[&>div]:h-12 lg:[&>div]:h-14";
-const H1 = "[&>div]:h-9 lg:[&>div]:h-11";
-const H3 = "[&>div]:h-6 lg:[&>div]:h-8";
-const BODY_L = "[&>div]:h-4";
-
-const TIMELINE = [
-  { year: "1971", image: true },
-  { year: "1984", image: false },
-  { year: "1996", image: true },
-  { year: "2005", image: false },
-  { year: "2016", image: true },
-  { year: "2024", image: false },
-];
-
-const ERAS = ["1970s", "1980s", "1990s", "2010s", "2020s"];
-const DETAILS = ["Bezel", "Crown", "Lug", "Dial"];
 
 function Rail() {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,7 +36,7 @@ function Rail() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h2 className="text-h2">Design evolution</h2>
+        <h2 className="text-h2 pr-heading">{HERITAGE.evolution.heading}</h2>
         <div className="flex gap-3">
           <button
             type="button"
@@ -88,11 +71,11 @@ function Rail() {
         aria-label="Design evolution eras"
         className="mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-4"
       >
-        {ERAS.map((era, i) => (
-          <div key={era} className="w-[280px] shrink-0 snap-start lg:w-[400px]">
-            <WireImage ratio="4:5" label={`Era 0${i + 1}`} />
-            <p className="mt-4 text-caption text-silver">{era}</p>
-            <WireText lines={2} className="mt-3" />
+        {HERITAGE.evolution.items.map((era) => (
+          <div key={era.phase} className="w-[280px] shrink-0 snap-start lg:w-[400px]">
+            <WireImage ratio="4:5" label={era.imageLabel} />
+            <p className="mt-4 text-caption text-silver">{era.phase}</p>
+            <p className="text-body mt-3 text-silver">{era.body}</p>
           </div>
         ))}
       </div>
@@ -108,21 +91,21 @@ function Page() {
           <WireLabel className="pt-8">01 Hero</WireLabel>
         </div>
         <div className="relative mt-6 h-[60vh] w-full overflow-hidden lg:h-[80vh]">
-          <WireImage ratio="21:9" label="Heritage — archive photograph" className="h-full" />
+          <WireImage ratio="21:9" label={HERITAGE.hero.imageLabel} className="h-full" />
           <div className="absolute bottom-10 left-10 right-10 max-w-[600px]">
-            <WireHeading lines={2} width="50%" className={DISPLAY_XL} />
-            <WireText lines={2} className="mt-6" />
+            <h1 className="text-display-l pr-heading lg:text-display-xl">{HERITAGE.hero.heading}</h1>
+            <p className="text-body-l mt-6 text-silver">{HERITAGE.hero.body}</p>
           </div>
         </div>
       </section>
 
       <WireSection id="heritage-origin" label="02 Origin">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <WireImage ratio="4:5" label="Origin — founder's bench" />
+          <WireImage ratio="4:5" label={HERITAGE.origin.imageLabel} />
           <div>
-            <p className="text-h3 !text-ash">1971</p>
-            <WireHeading lines={2} className={`${H1} mt-6`} />
-            <WireText lines={5} className="mt-8" />
+            <p className="text-h3 !text-ash">{HERITAGE.origin.marker}</p>
+            <h2 className="text-h1 pr-heading mt-6">{HERITAGE.origin.heading}</h2>
+            <p className="text-body-l mt-8 text-silver">{HERITAGE.origin.body}</p>
           </div>
         </div>
       </WireSection>
@@ -131,28 +114,28 @@ function Page() {
         <div className="pr-shell">
           <WireLabel className="mb-6">03 Motorsport inspiration</WireLabel>
           <div className="mx-auto w-full lg:w-10/12">
-            <WireImage ratio="16:9" label="Motorsport — circuit archive" />
+            <WireImage ratio="16:9" label={HERITAGE.motorsport.imageLabel} />
             <div className="mt-12 flex flex-col items-center text-center">
-              <WireHeading lines={2} width="45%" className={`${H1} w-full [&>div]:mx-auto`} />
-              <WireText lines={3} className="mt-6 w-full max-w-[60ch] [&>div]:mx-auto" />
+              <h2 className="text-h1 pr-heading">{HERITAGE.motorsport.heading}</h2>
+              <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HERITAGE.motorsport.body}</p>
             </div>
           </div>
         </div>
       </section>
 
       <WireSection id="heritage-timeline" label="04 Timeline">
-        <h2 className="text-h2">Timeline</h2>
+        <h2 className="text-h2 pr-heading">{HERITAGE.timeline.heading}</h2>
         <div className="relative mt-12">
           <span
             aria-hidden="true"
             className="absolute bottom-0 left-[5px] top-0 w-px bg-gunmetal lg:left-1/2 lg:-translate-x-1/2"
           />
           <ol className="space-y-12">
-            {TIMELINE.map((node, i) => {
-              const filled = i === 0 || i === TIMELINE.length - 1;
+            {HERITAGE.timeline.items.map((node, i) => {
+              const filled = i === 0 || i === HERITAGE.timeline.items.length - 1;
               const rightSide = i % 2 === 1;
               return (
-                <li key={node.year} className="relative pl-10 lg:grid lg:grid-cols-2 lg:gap-16 lg:pl-0">
+                <li key={node.stage} className="relative pl-10 lg:grid lg:grid-cols-2 lg:gap-16 lg:pl-0">
                   <span
                     aria-hidden="true"
                     className={`absolute left-0 top-2 h-3 w-3 rounded-full border border-gunmetal lg:left-1/2 lg:-translate-x-1/2 ${
@@ -160,12 +143,12 @@ function Page() {
                     }`}
                   />
                   <div className={rightSide ? "lg:col-start-2 lg:pl-12" : "lg:col-start-1 lg:pr-12 lg:text-left"}>
-                    <p className="text-h3">{node.year}</p>
-                    <WireHeading lines={1} width="70%" className={`${BODY_L} mt-4`} />
-                    <WireText lines={3} className="mt-4" />
-                    {node.image ? (
+                    <p className="text-h3">{node.stage}</p>
+                    <h3 className="text-body-l mt-4 text-pure-white">{node.title}</h3>
+                    <p className="text-body mt-4 text-silver">{node.body}</p>
+                    {node.imageLabel ? (
                       <div className="mt-6">
-                        <WireImage ratio="3:2" label={`Timeline — ${node.year}`} />
+                        <WireImage ratio="3:2" label={node.imageLabel} />
                       </div>
                     ) : null}
                   </div>
@@ -183,16 +166,16 @@ function Page() {
       <WireSection id="heritage-engineering" label="06 Engineering">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label="Engineering — movement schematic" />
+            <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} />
           </div>
           <div className="lg:col-span-6">
-            <WireHeading lines={2} className={H1} />
-            <WireText lines={4} className="mt-8" />
+            <h2 className="text-h1 pr-heading">{HERITAGE.engineering.heading}</h2>
+            <p className="text-body-l mt-8 text-silver">{HERITAGE.engineering.body}</p>
             <div className="mt-10 border-t border-hairline">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="border-b border-hairline py-6">
-                  <WireHeading lines={1} width="40%" className={H3} />
-                  <WireText lines={1} className="mt-3" />
+              {HERITAGE.engineering.stats.map((stat) => (
+                <div key={stat.title} className="border-b border-hairline py-6">
+                  <h3 className="text-h3">{stat.title}</h3>
+                  <p className="text-body mt-3 text-silver">{stat.body}</p>
                 </div>
               ))}
             </div>
@@ -201,13 +184,13 @@ function Page() {
       </WireSection>
 
       <WireSection id="heritage-signature" label="07 Signature elements">
-        <h2 className="text-h2">Signature elements</h2>
+        <h2 className="text-h2 pr-heading">{HERITAGE.signature.heading}</h2>
         <div className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-4">
-          {DETAILS.map((d) => (
-            <div key={d}>
-              <WireImage ratio="1:1" label={`Detail — ${d.toLowerCase()}`} />
-              <p className="mt-4 text-body text-pure-white">{d}</p>
-              <WireText lines={2} className="mt-3" />
+          {HERITAGE.signature.items.map((d) => (
+            <div key={d.caption}>
+              <WireImage ratio="1:1" label={d.imageLabel} />
+              <p className="mt-4 text-body text-pure-white">{d.caption}</p>
+              <p className="text-body mt-3 text-silver">{d.body}</p>
             </div>
           ))}
         </div>
@@ -217,10 +200,10 @@ function Page() {
         <div className="pr-shell py-24 lg:py-40">
           <div className="flex flex-col items-center text-center">
             <WireLabel className="mb-6">08 Future vision</WireLabel>
-            <WireHeading lines={2} width="50%" className={`${DISPLAY_L} w-full [&>div]:mx-auto`} />
-            <WireText lines={3} className="mt-8 w-full max-w-[60ch] [&>div]:mx-auto" />
+            <h2 className="text-display-l pr-heading">{HERITAGE.future.heading}</h2>
+            <p className="text-body-l mt-8 max-w-[60ch] text-silver">{HERITAGE.future.body}</p>
             <Link to="/collection" className="pr-btn pr-btn-primary mt-10">
-              View the collections
+              {HERITAGE.future.button}
             </Link>
           </div>
         </div>
