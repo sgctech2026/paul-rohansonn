@@ -364,7 +364,7 @@ function ProductView({ product }: { product: Product }) {
               <ul className="flex flex-col gap-4">
                 {[
                   "Free insured shipping nationwide",
-                  "5-year international warranty",
+                  "2-year international warranty",
                   "14-day returns",
                 ].map((t) => (
                   <li key={t} className="flex items-center gap-3 text-caption text-silver">

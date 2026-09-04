@@ -3,6 +3,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
 import { FaqAccordionItem } from "@/components/FaqAccordion";
+import { HOME } from "@/content/home";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -46,20 +47,6 @@ function FullBleedSection({
   );
 }
 
-const COLLECTIONS = [
-  { name: "Apex Series", slug: "apex-series" },
-  { name: "Velocity Series", slug: "velocity-series" },
-  { name: "Racing Chronograph", slug: "racing-chronograph" },
-  { name: "Skeleton Series", slug: "skeleton-series" },
-];
-
-const MATERIALS = [
-  { label: "Material 01", caption: "Case" },
-  { label: "Material 02", caption: "Crystal" },
-  { label: "Material 03", caption: "Strap" },
-  { label: "Material 04", caption: "Movement" },
-];
-
 function Hero() {
   return (
     <section id="hero" aria-label="Hero" className="relative w-full">
@@ -68,14 +55,14 @@ function Hero() {
         <div className="pointer-events-none absolute inset-0">
           <div className="pr-shell h-full">
             <div className="pointer-events-auto absolute bottom-10 left-5 right-5 md:left-8 md:right-auto md:max-w-[720px] lg:left-10">
-              <WireHeading lines={2} width="55%" className="[&>div]:h-[44px] lg:[&>div]:h-[72px]" />
-              <WireText lines={2} className="mt-6 max-w-[60ch]" />
+              <h1 className="text-display-l pr-heading lg:text-display-xl">{HOME.hero.heading}</h1>
+              <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HOME.hero.body}</p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                 <Link to="/shop" className="pr-btn pr-btn-primary w-full sm:w-auto">
-                  Shop the collection
+                  {HOME.hero.primaryCta}
                 </Link>
-                <Link to="/heritage" className="pr-btn pr-btn-secondary w-full sm:w-auto">
-                  Explore heritage
+                <Link to="/about" className="pr-btn pr-btn-secondary w-full sm:w-auto">
+                  {HOME.hero.secondaryCta}
                 </Link>
               </div>
             </div>
@@ -97,32 +84,35 @@ function MaterialsRail() {
   };
   return (
     <WireSection id="materials" label="Materials">
-      <div className="mb-8 flex justify-end gap-3">
-        <button
-          type="button"
-          aria-label="Previous materials"
-          onClick={() => scrollBy(-1)}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
-        >
-          <ChevronLeft size={16} />
-        </button>
-        <button
-          type="button"
-          aria-label="Next materials"
-          onClick={() => scrollBy(1)}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
-        >
-          <ChevronRight size={16} />
-        </button>
+      <div className="mb-8 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="text-h2 pr-heading">{HOME.materials.heading}</h2>
+        <div className="flex gap-3">
+          <button
+            type="button"
+            aria-label="Previous materials"
+            onClick={() => scrollBy(-1)}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next materials"
+            onClick={() => scrollBy(1)}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
       </div>
       <div
         ref={railRef}
         className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {MATERIALS.map((m) => (
-          <div key={m.label} className="w-[240px] shrink-0 snap-start md:w-[320px]">
-            <WireImage ratio="1:1" label={m.label} />
-            <p className="text-caption mt-4 text-silver">{m.caption}</p>
+        {HOME.materials.captions.map((caption, i) => (
+          <div key={caption} className="w-[240px] shrink-0 snap-start md:w-[320px]">
+            <WireImage ratio="1:1" label={`Material 0${i + 1}`} />
+            <p className="text-caption mt-4 text-silver">{caption}</p>
             <WireText lines={2} className="mt-3" />
           </div>
         ))}
@@ -133,9 +123,12 @@ function MaterialsRail() {
 
 function Testimonials() {
   const [active, setActive] = useState(0);
-  const total = 4;
+  const items = HOME.testimonials.items;
+  const total = items.length;
+  const current = items[active]!;
   return (
     <WireSection id="testimonials" label="Testimonials">
+      <h2 className="text-h2 pr-heading mb-10 text-center">{HOME.testimonials.heading}</h2>
       <div className="relative mx-auto max-w-[800px] text-center">
         <button
           type="button"
@@ -155,15 +148,15 @@ function Testimonials() {
         </button>
 
         <div className="px-10">
-          <WireHeading lines={3} width="90%" className="items-center [&>div]:mx-auto [&>div]:h-6" />
+          <p className="text-h3 mx-auto max-w-[60ch] font-normal">“{current.quote}”</p>
           <span aria-hidden="true" className="mx-auto my-8 block h-px w-10 bg-hairline" />
-          <WireText lines={1} width="30%" className="mx-auto [&>div]:mx-auto" />
+          <p className="text-caption text-silver">{current.attribution}</p>
         </div>
 
         <div className="mt-10 flex justify-center gap-3">
-          {Array.from({ length: total }).map((_, i) => (
+          {items.map((t, i) => (
             <button
-              key={i}
+              key={t.attribution}
               type="button"
               aria-label={`Go to testimonial ${i + 1}`}
               aria-current={i === active}
@@ -187,10 +180,11 @@ function Index() {
 
       {/* 02 */}
       <WireSection id="brand-promise" label="Brand promise">
+        <h2 className="text-h2 pr-heading mb-10">{HOME.brandPromise.heading}</h2>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="border-t border-hairline pt-6">
-              <WireHeading lines={1} width="70%" className="[&>div]:h-6" />
+          {HOME.brandPromise.items.map((item) => (
+            <div key={item} className="border-t border-hairline pt-6">
+              <h3 className="text-h3">{item}</h3>
               <WireText lines={3} className="mt-6" />
             </div>
           ))}
@@ -202,15 +196,15 @@ function Index() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="order-2 lg:order-1 lg:col-span-5">
             <div className="lg:sticky lg:top-[120px]">
-              <WireLabel>Featured</WireLabel>
-              <WireHeading lines={2} width="80%" className="mt-6 [&>div]:h-9 lg:[&>div]:h-14" />
-              <WireText lines={3} className="mt-6" />
-              <p className="text-body-l mt-8 text-platinum">₱000,000</p>
+              <WireLabel>{HOME.featured.label}</WireLabel>
+              <h2 className="text-h1 pr-heading mt-6 lg:text-display-l">{HOME.featured.heading}</h2>
+              <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HOME.featured.body}</p>
+              <p className="text-body-l mt-8 text-platinum">{HOME.featured.price}</p>
               <Link
                 to="/shop"
                 className="text-body mt-6 inline-block border-b border-electric-purple pb-1 text-platinum"
               >
-                View watch
+                {HOME.featured.cta}
               </Link>
             </div>
           </div>
@@ -227,12 +221,12 @@ function Index() {
             <WireImage ratio="3:2" label="Craftsmanship — movement assembly" />
           </div>
           <div className="lg:col-span-5 lg:pt-24">
-            <WireHeading lines={2} width="85%" className="[&>div]:h-8 lg:[&>div]:h-10" />
-            <WireText lines={4} className="mt-6" />
+            <h2 className="text-h2 pr-heading">{HOME.craftsmanship.heading}</h2>
+            <p className="text-body-l mt-6 text-silver">{HOME.craftsmanship.body}</p>
             <div className="mt-10 grid grid-cols-2 gap-6">
-              {[0, 1].map((i) => (
-                <div key={i}>
-                  <WireHeading lines={1} width="50%" className="[&>div]:h-6" />
+              {HOME.craftsmanship.stats.map((stat) => (
+                <div key={stat}>
+                  <h3 className="text-h3">{stat}</h3>
                   <WireText lines={1} className="mt-3" />
                 </div>
               ))}
@@ -244,16 +238,16 @@ function Index() {
       {/* 05 */}
       <WireSection id="collection" label="Collection">
         <div className="mb-10 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <WireHeading lines={1} width="240px" className="[&>div]:h-8 lg:[&>div]:h-10" />
+          <h2 className="text-h2 pr-heading">{HOME.collection.heading}</h2>
           <Link
             to="/collection"
             className="text-body border-b border-electric-purple pb-1 text-platinum"
           >
-            View all collections
+            {HOME.collection.link}
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-4 md:gap-6">
-          {COLLECTIONS.map((c) => (
+          {HOME.collection.tiles.map((c) => (
             <Link
               key={c.slug}
               to="/collection/$slug"
@@ -266,7 +260,10 @@ function Index() {
                 className="transition-colors duration-150 ease-out group-hover:border-electric-purple"
               />
               <p className="text-body-l mt-4 text-pure-white">{c.name}</p>
-              <WireText lines={1} width="40%" className="mt-3" />
+              <p className="text-body mt-3 text-silver">{c.description}</p>
+              <span className="text-caption mt-3 inline-block border-b border-electric-purple pb-1 text-platinum">
+                {HOME.collection.exploreLabel}
+              </span>
             </Link>
           ))}
         </div>
@@ -276,14 +273,10 @@ function Index() {
       <FullBleedSection id="heritage" label="Heritage" className="bg-rich-black">
         <WireImage ratio="16:9" label="Heritage — motorsport archive" />
         <div className="pr-shell mt-14 text-center">
-          <WireHeading
-            lines={2}
-            width="50%"
-            className="items-center [&>div]:mx-auto [&>div]:h-8 lg:[&>div]:h-10"
-          />
-          <WireText lines={3} className="mx-auto mt-6 max-w-[60ch] [&>div]:mx-auto" />
+          <h2 className="text-h2 pr-heading">{HOME.heritage.heading}</h2>
+          <p className="text-body-l mx-auto mt-6 max-w-[60ch] text-silver">{HOME.heritage.body}</p>
           <Link to="/heritage" className="pr-btn pr-btn-secondary mt-10">
-            Read our heritage
+            {HOME.heritage.cta}
           </Link>
         </div>
       </FullBleedSection>
@@ -293,7 +286,13 @@ function Index() {
 
       {/* 08 */}
       <WireSection id="on-the-wrist" label="On the wrist">
-        <WireHeading lines={1} width="200px" className="mb-10 [&>div]:h-7 lg:[&>div]:h-8" />
+        <h2 className="text-h2 pr-heading">{HOME.onTheWrist.heading}</h2>
+        <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HOME.onTheWrist.body}</p>
+        <div className="mb-10 mt-8">
+          <Link to="/shop" className="pr-btn pr-btn-secondary">
+            {HOME.onTheWrist.cta}
+          </Link>
+        </div>
         <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
           <WireImage ratio="4:5" label="On the wrist 01" />
           <WireImage ratio="9:16" label="On the wrist 02" className="lg:mt-14" />
@@ -313,35 +312,29 @@ function Index() {
         <div className="relative">
           <WireImage ratio="21:9" label="Limited edition — hero" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-            <WireHeading
-              lines={1}
-              width="320px"
-              className="items-center [&>div]:mx-auto [&>div]:h-9 lg:[&>div]:h-14"
-            />
-            <WireText lines={2} className="mx-auto mt-6 max-w-[48ch] [&>div]:mx-auto" />
-            <p className="text-body mt-6 text-silver">000 / 100 pieces</p>
-            <button type="button" className="pr-btn pr-btn-primary mt-8">
-              Join the waitlist
-            </button>
+            <h2 className="text-h1 pr-heading lg:text-display-l">{HOME.limited.heading}</h2>
+            <p className="text-body-l mx-auto mt-6 max-w-[48ch] text-silver">{HOME.limited.body}</p>
+            <p className="text-body mt-6 text-silver">{HOME.limited.availability}</p>
+            <Link to="/shop" className="pr-btn pr-btn-primary mt-8">
+              {HOME.limited.cta}
+            </Link>
           </div>
         </div>
       </FullBleedSection>
 
       {/* 11 */}
       <WireSection id="warranty-service" label="Warranty and service">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-          {["5-year warranty", "Certified servicing", "Lifetime support"].map((title) => (
+        <h2 className="text-h2 pr-heading mb-10">{HOME.warranty.heading}</h2>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {HOME.warranty.items.map((title) => (
             <div key={title}>
-              <span
-                aria-hidden="true"
-                className="relative block h-12 w-12 border border-gunmetal"
-              >
+              <span aria-hidden="true" className="relative block h-12 w-12 border border-gunmetal">
                 <svg className="h-full w-full" viewBox="0 0 48 48" aria-hidden="true">
                   <line x1="0" y1="0" x2="48" y2="48" stroke="#303030" strokeWidth="1" />
                   <line x1="48" y1="0" x2="0" y2="48" stroke="#303030" strokeWidth="1" />
                 </svg>
               </span>
-              <h2 className="text-h3 mt-6">{title}</h2>
+              <h3 className="text-h3 mt-6">{title}</h3>
               <WireText lines={2} className="mt-4" />
             </div>
           ))}
@@ -353,7 +346,7 @@ function Index() {
 
       <HomeFaq />
 
-      {/* 12 */}
+      {/* 13 */}
       <section
         id="final-cta"
         aria-label="Final call to action"
@@ -362,15 +355,11 @@ function Index() {
         <div className="pr-shell">
           <div className="pr-container text-center">
             <WireLabel className="mb-10">Final CTA</WireLabel>
-            <WireHeading
-              lines={2}
-              width="45%"
-              className="items-center [&>div]:mx-auto [&>div]:h-9 lg:[&>div]:h-14"
-            />
-            <WireText lines={2} className="mx-auto mt-6 max-w-[52ch] [&>div]:mx-auto" />
+            <h2 className="text-h1 pr-heading lg:text-display-l">{HOME.finalCta.heading}</h2>
+            <p className="text-body-l mx-auto mt-6 max-w-[52ch] text-silver">{HOME.finalCta.body}</p>
             <div className="mt-10">
               <Link to="/shop" className="pr-btn pr-btn-primary">
-                Shop all watches
+                {HOME.finalCta.cta}
               </Link>
             </div>
           </div>
