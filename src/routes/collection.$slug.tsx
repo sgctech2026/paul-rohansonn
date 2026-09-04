@@ -1,5 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { WireLabel } from "@/components/wire";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ProductCard } from "@/components/ProductCard";
+import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
+import { formatPHP } from "@/context/cart";
+import { COLLECTIONS, PRODUCTS } from "@/data/products";
+import { CollectionTile } from "./collection.index";
 
 export const Route = createFileRoute("/collection/$slug")({
   head: () => ({
@@ -15,10 +19,138 @@ export const Route = createFileRoute("/collection/$slug")({
   component: Page,
 });
 
+const DISPLAY_XL = "[&>div]:h-14 lg:[&>div]:h-16";
+const H1 = "[&>div]:h-9 lg:[&>div]:h-11";
+const H2 = "[&>div]:h-8 lg:[&>div]:h-10";
+const H3 = "[&>div]:h-6 lg:[&>div]:h-8";
+
 function Page() {
+  const { slug } = Route.useParams();
+  const collection = COLLECTIONS.find((c) => c.slug === slug);
+
+  if (!collection) {
+    return (
+      <div className="pr-shell flex min-h-[60vh] flex-col items-center justify-center text-center">
+        <h1 className="text-h2">Collection not found</h1>
+        <Link to="/collection" className="pr-btn pr-btn-primary mt-8">
+          View all collections
+        </Link>
+      </div>
+    );
+  }
+
+  const items = PRODUCTS.filter((p) => p.collectionSlug === collection.slug);
+  const featured = [...items].sort((a, b) => b.price - a.price)[0]!;
+  const others = COLLECTIONS.filter((c) => c.slug !== collection.slug);
+
   return (
-    <div className="pr-shell flex min-h-[60vh] items-center justify-center">
-      <WireLabel>Collection detail page</WireLabel>
-    </div>
+    <>
+      <section aria-label="01 Collection hero" className="relative">
+        <div className="pr-shell">
+          <WireLabel className="pt-8">01 Collection hero</WireLabel>
+        </div>
+        <div className="relative mt-6 h-[70vh] w-full overflow-hidden">
+          <WireImage ratio="21:9" label={`${collection.name} — hero`} className="h-full" />
+          <div className="absolute bottom-10 left-10 right-10 max-w-[720px]">
+            <nav aria-label="Breadcrumb" className="text-caption text-silver">
+              <Link to="/" className="hover:text-platinum">
+                Home
+              </Link>
+              <span className="px-2 text-ash">/</span>
+              <Link to="/collection" className="hover:text-platinum">
+                Collection
+              </Link>
+              <span className="px-2 text-ash">/</span>
+              <span className="text-ash">{collection.name}</span>
+            </nav>
+            <h1 className="mt-4 text-display-xl">{collection.name}</h1>
+            <WireText lines={2} className="mt-6" />
+          </div>
+        </div>
+      </section>
+
+      <WireSection id="collection-featured" label="02 Featured watch">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-caption text-ash">Featured</p>
+            <h2 className="mt-4 text-display-l">{featured.name}</h2>
+            <WireText lines={3} className="mt-8" />
+            <p className="mt-8 text-body-l text-platinum">{formatPHP(featured.price)}</p>
+            <Link
+              to="/product/$slug"
+              params={{ slug: featured.slug }}
+              className="mt-6 inline-block border-b border-electric-purple pb-1 text-body text-platinum"
+            >
+              View watch
+            </Link>
+          </div>
+          <div className="lg:col-span-7">
+            <WireImage ratio="4:5" label={`Featured — ${collection.name}`} />
+          </div>
+        </div>
+      </WireSection>
+
+      <WireSection id="collection-grid" label="03 Product grid">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-h2">The collection</h2>
+          <span className="text-caption text-ash">
+            {items.length} {items.length === 1 ? "watch" : "watches"}
+          </span>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-3">
+          {items.map((p) => (
+            <ProductCard key={p.slug} product={p} />
+          ))}
+        </div>
+      </WireSection>
+
+      <WireSection id="collection-story" label="04 Collection story">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <WireImage ratio="3:2" label={`${collection.name} — story`} />
+          </div>
+          <div className="lg:col-span-5 lg:mt-24">
+            <WireHeading lines={2} className={H1} />
+            <WireText lines={5} className="mt-8" />
+          </div>
+        </div>
+      </WireSection>
+
+      <WireSection id="collection-details" label="05 Design details">
+        <h2 className="text-h2">Design details</h2>
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
+          {["01", "02", "03"].map((n) => (
+            <div key={n}>
+              <WireImage ratio="1:1" label={`Detail ${n}`} />
+              <WireHeading lines={1} width="60%" className={`${H3} mt-6`} />
+              <WireText lines={2} className="mt-4" />
+            </div>
+          ))}
+        </div>
+      </WireSection>
+
+      <WireSection id="collection-related" label="06 Other collections">
+        <h2 className="text-h2">Other collections</h2>
+        <div className="mt-12 flex gap-8 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible">
+          {others.map((c) => (
+            <div key={c.slug} className="w-[280px] shrink-0 lg:w-auto">
+              <CollectionTile name={c.name} slug={c.slug} ratio="3:2" />
+            </div>
+          ))}
+        </div>
+      </WireSection>
+
+      <section aria-label="07 CTA" className="border-t border-hairline">
+        <div className="pr-shell py-24 lg:py-32">
+          <div className="flex flex-col items-center text-center">
+            <WireLabel className="mb-6">07 CTA</WireLabel>
+            <WireHeading lines={1} width="40%" className={`${H2} w-full [&>div]:mx-auto`} />
+            <Link to="/shop" className="pr-btn pr-btn-primary mt-10">
+              Shop all watches
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
