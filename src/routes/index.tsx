@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
+import { FaqAccordionItem } from "@/components/FaqAccordion";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -350,6 +351,8 @@ function Index() {
         </Link>
       </WireSection>
 
+      <HomeFaq />
+
       {/* 12 */}
       <section
         id="final-cta"
@@ -374,5 +377,53 @@ function Index() {
         </div>
       </section>
     </>
+  );
+}
+
+const HOME_FAQ_IDS = ["faq-1", "faq-2", "faq-3", "faq-4"];
+
+function HomeFaq() {
+  const [open, setOpen] = useState<Record<string, boolean>>({ "faq-1": true });
+
+  const allQuestionsLink = (className: string) => (
+    <Link
+      to="/contact"
+      className={cn(
+        "text-body inline-block border-b border-electric-purple pb-1 text-platinum hover:text-pure-white",
+        className
+      )}
+    >
+      All questions
+    </Link>
+  );
+
+  return (
+    <WireSection id="faq" label="FAQ">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-[160px]">
+            <h2>
+              <WireHeading lines={2} width="70%" />
+            </h2>
+            <WireText lines={2} className="mt-6 max-w-[60ch]" />
+            <div className="mt-8 hidden lg:block">{allQuestionsLink("")}</div>
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          {HOME_FAQ_IDS.map((id) => (
+            <FaqAccordionItem
+              key={id}
+              id={`home-${id}`}
+              open={Boolean(open[id])}
+              onToggle={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}
+              questionWidth="75%"
+              paddingClass="py-7"
+              headingLevel="h3"
+            />
+          ))}
+          <div className="mt-8 lg:hidden">{allQuestionsLink("w-full text-center")}</div>
+        </div>
+      </div>
+    </WireSection>
   );
 }
