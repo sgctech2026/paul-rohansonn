@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { WireLabel } from "@/components/wire";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
+import { CheckoutProgress } from "@/components/CheckoutProgress";
+import { WireImage, WireText } from "@/components/wire";
+import { formatPHP, type CartItem } from "@/context/cart";
 
 export const Route = createFileRoute("/order-confirmation")({
   head: () => ({
@@ -15,10 +17,169 @@ export const Route = createFileRoute("/order-confirmation")({
   component: Page,
 });
 
-function Page() {
+type Order = {
+  items: CartItem[];
+  subtotal: number;
+  shipping: number;
+  codFee: number;
+  total: number;
+  delivery: "standard" | "express";
+  payment: "cod" | "card" | "gcash" | "bank";
+  email: string;
+};
+
+const PAYMENT_LABEL: Record<Order["payment"], string> = {
+  cod: "Cash on delivery",
+  card: "Credit or debit card",
+  gcash: "GCash",
+  bank: "Bank transfer",
+};
+
+const STATUS = ["Placed", "Packed", "Shipped", "Delivered"];
+
+function Check({ className }: { className?: string }) {
   return (
-    <div className="pr-shell flex min-h-[60vh] items-center justify-center">
-      <WireLabel>Order confirmation page</WireLabel>
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M5 12.5 10 17.5 19 7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Page() {
+  const state = useRouterState({ select: (s) => s.location.state as { order?: Order } | undefined });
+  const order = state?.order;
+
+  const items = order?.items ?? [];
+  const subtotal = order?.subtotal ?? 0;
+  const shipping = order?.shipping ?? 0;
+  const total = order?.total ?? 0;
+  const deliveryLabel = order?.delivery === "express" ? "Express delivery" : "Standard delivery";
+  const paymentLabel = PAYMENT_LABEL[order?.payment ?? "cod"];
+
+  return (
+    <>
+      <CheckoutProgress current="confirmation" />
+      <div className="pr-shell pb-16">
+        <div className="flex flex-col items-center pt-24 text-center">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full ring-2 ring-success">
+            <Check className="h-7 w-7 text-success" />
+          </span>
+          <h1 className="mt-8 text-[32px] leading-10 text-pure-white">Order confirmed</h1>
+          <p className="mt-3 text-[16px] leading-6 text-platinum">Order #PR-000000</p>
+          <div className="mt-4 flex items-center gap-3">
+            <span className="text-[14px] leading-6 text-silver">A confirmation was sent to</span>
+            <WireText lines={1} width="180px" className="w-[180px]" />
+          </div>
+        </div>
+
+        <div className="mt-16 grid grid-cols-1 gap-12 border-t border-hairline pt-12 lg:grid-cols-2">
+          <div>
+            <h2 className="text-[18px] leading-7 text-pure-white">Items</h2>
+            <ul className="mt-6 space-y-4">
+              {items.length === 0 ? (
+                <li className="flex items-start gap-4">
+                  <div className="w-16 shrink-0">
+                    <WireImage ratio="1:1" label="Front" />
+                  </div>
+                  <div className="flex-1">
+                    <WireText lines={2} />
+                  </div>
+                </li>
+              ) : (
+                items.map((item) => (
+                  <li key={item.id} className="flex items-start gap-4">
+                    <div className="w-16 shrink-0">
+                      <WireImage ratio="1:1" label={item.image} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[14px] leading-6 text-platinum">{item.name}</p>
+                      <p className="text-[13px] leading-5 text-ash">{item.variant}</p>
+                      <p className="text-[13px] leading-5 text-silver">×{item.qty}</p>
+                    </div>
+                    <p className="text-[14px] leading-6 text-platinum">{formatPHP(item.price * item.qty)}</p>
+                  </li>
+                ))
+              )}
+            </ul>
+            <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
+              <div className="flex justify-between">
+                <dt className="text-silver">Subtotal</dt>
+                <dd className="text-platinum">{formatPHP(subtotal)}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-silver">Shipping</dt>
+                <dd className="text-platinum">{shipping === 0 ? "Free" : formatPHP(shipping)}</dd>
+              </div>
+              <div className="flex justify-between border-t border-hairline pt-4">
+                <dt className="text-[16px] text-pure-white">Total</dt>
+                <dd className="text-[16px] text-pure-white">{formatPHP(total)}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <h2 className="text-[18px] leading-7 text-pure-white">Shipping</h2>
+            <div className="mt-6 space-y-3">
+              <WireText lines={1} width="60%" />
+              <WireText lines={1} width="75%" />
+              <WireText lines={1} width="50%" />
+              <WireText lines={1} width="45%" />
+            </div>
+            <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
+              <div className="flex justify-between">
+                <dt className="text-silver">Method</dt>
+                <dd className="text-platinum">{deliveryLabel}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-silver">Payment</dt>
+                <dd className="text-platinum">{paymentLabel}</dd>
+              </div>
+            </dl>
+            <h3 className="mt-8 text-[16px] leading-6 text-pure-white">Estimated delivery</h3>
+            <p className="mt-2 text-[14px] leading-6 text-silver">12 – 16 September</p>
+          </div>
+        </div>
+
+        <div className="mt-16 border-t border-hairline pt-12">
+          <ol className="flex flex-col gap-6 sm:flex-row sm:items-center">
+            {STATUS.map((label, i) => (
+              <li key={label} className="flex items-center gap-3 sm:flex-1">
+                {i > 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className={`hidden h-px flex-1 sm:block ${i === 1 ? "bg-electric-purple" : "bg-gunmetal"}`}
+                  />
+                ) : null}
+                <span
+                  className={
+                    i === 0
+                      ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-deep-purple text-pure-white"
+                      : "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gunmetal"
+                  }
+                >
+                  {i === 0 ? <Check className="h-3 w-3" /> : null}
+                </span>
+                <span className={`text-[14px] leading-6 ${i === 0 ? "text-platinum" : "text-ash"}`}>{label}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <button type="button" className="pr-btn pr-btn-primary">
+            Track order
+          </button>
+          <Link to="/shop" className="pr-btn pr-btn-secondary">
+            Continue shopping
+          </Link>
+        </div>
+        <p className="mt-6 text-center text-[13px] leading-5 text-ash">
+          Questions about your order?{" "}
+          <Link to="/contact" className="text-electric-purple underline underline-offset-4">
+            Contact us
+          </Link>
+        </p>
+      </div>
+    </>
   );
 }
