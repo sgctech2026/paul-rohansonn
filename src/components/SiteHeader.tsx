@@ -38,7 +38,7 @@ export function SiteHeader() {
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 80);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -84,6 +84,10 @@ export function SiteHeader() {
     };
   }, [drawerOpen]);
 
+  const overHero =
+    !scrolled &&
+    (pathname === "/" || pathname === "/heritage" || /^\/collection\/[^/]+$/.test(pathname));
+
   const isActive = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
 
   return (
@@ -106,8 +110,12 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          "border-b border-hairline transition-[height,background-color] duration-200 ease-out",
-          scrolled ? "bg-obsidian/92 backdrop-blur" : "bg-obsidian",
+          "transition-[height,background-color] duration-200 ease-out",
+          overHero
+            ? "border-b border-transparent bg-transparent"
+            : scrolled
+              ? "border-b border-hairline bg-obsidian/92 backdrop-blur"
+              : "border-b border-hairline bg-obsidian",
         )}
       >
         {/* Desktop / tablet */}

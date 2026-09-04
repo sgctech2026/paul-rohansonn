@@ -11,7 +11,9 @@ export type HomeContent = {
     body: string;
     primaryCta: string;
     backgroundLabel: string;
+    midLabel: string;
     productLabel: string;
+    features: { title: string; body: string }[];
   };
   brandPromise: { heading: string; items: { heading: string; body: string }[] };
   featured: {
@@ -46,9 +48,17 @@ export const HOME: HomeContent = {
     body: "Where motorsport engineering meets horological mastery. Built for those who drive beyond limits.",
     primaryCta: "EXPLORE COLLECTION",
     backgroundLabel:
-      "Hero environment — dark violet silk drapery, motion streaks, deep shadow, no product, no vehicles",
+      "Hero environment — violet and slate sky at dusk, horizontal motion streaks sweeping right to left, wet asphalt reflection at the base, deep shadow in the upper left corner, no vehicles, no product",
+    midLabel:
+      "Hero mid-ground — low silhouette of a generic sports car in motion, three-quarter front, heavy motion blur on the wheels and background, no visible badge, grille, or number plate, lit from the left",
     productLabel:
-      "Hero product — tonneau case, three-quarter angle, exposed skeleton movement, hard key light from upper left, drop shadow on dark ground, soft radial darkening behind the case",
+      "Hero product — tonneau case, three-quarter angle tilted 15\u00b0 left, exposed skeleton movement with violet bridges, brushed steel case, black rubber strap curving away, hard key light from upper left, soft fill from the right, cut out on transparent ground with a grounded shadow beneath",
+    features: [
+      { title: "PRECISION ENGINEERED", body: "Built with uncompromising accuracy and performance." },
+      { title: "BOLD & DISTINCTIVE", body: "Striking design inspired by performance and power." },
+      { title: "PREMIUM QUALITY", body: "The finest materials crafted for lasting excellence." },
+      { title: "BUILT TO ENDURE", body: "Engineered to perform, designed to last generations." },
+    ],
   },
   brandPromise: {
     heading: "Built for the moment",
