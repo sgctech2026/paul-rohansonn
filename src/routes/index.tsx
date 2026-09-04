@@ -125,7 +125,7 @@ function Hero() {
         <WireImage
           ratio="21:9"
           label={HOME.hero.backgroundLabel}
-          className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
+          className="absolute inset-0 h-full border-0 ![aspect-ratio:auto]"
         />
         <div
           aria-hidden="true"
@@ -150,7 +150,7 @@ function Hero() {
         <WireImage
           ratio="21:9"
           label={HOME.hero.backgroundLabel}
-          className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
+          className="absolute inset-0 h-full border-0 ![aspect-ratio:auto]"
         />
         <div aria-hidden="true" className="absolute bottom-[22%] left-[8%] w-[36%] opacity-85">
           <WireImage
@@ -169,7 +169,7 @@ function Hero() {
         <WireImage
           ratio="3:4"
           label={HOME.hero.productLabel}
-          className="pr-hero-product absolute bottom-[8%] left-[50%] top-[8%] w-[52%] border-0 bg-transparent [aspect-ratio:auto] lg:left-[54%] lg:w-[46%]"
+          className="pr-hero-product absolute bottom-[8%] left-[50%] top-[8%] w-[52%] border-0 bg-transparent ![aspect-ratio:auto] lg:left-[54%] lg:w-[46%]"
         />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
