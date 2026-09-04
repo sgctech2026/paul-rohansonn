@@ -205,7 +205,7 @@ function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void;
       <div className="pr-shell">
         <div className="pr-container">
           {/* Mobile chip row */}
-          <div className="-mx-6 mb-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 lg:hidden">
+          <div className="mb-10 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:hidden">
             {CATEGORIES.map((c) => {
               const id = slugify(c);
               const isActive = active === id;
