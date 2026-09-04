@@ -328,3 +328,14 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+@keyframes pr-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.pr-reveal {
+  animation: pr-reveal 200ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-reveal { animation: none; }
+}
