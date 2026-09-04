@@ -132,7 +132,7 @@ function Coverage() {
             {COVERAGE.map((row) => (
               <div key={row.key} className="flex items-center justify-between gap-4 border-b border-hairline py-5">
                 <span className="text-body text-platinum">{row.key}</span>
-                <span className={`text-caption ${row.covered ? "text-success" : "text-ash"}`}>
+                <span className={`text-caption ${row.covered ? "text-platinum" : "text-ash"}`}>
                   {row.covered ? "Covered" : "Not covered"}
                 </span>
               </div>

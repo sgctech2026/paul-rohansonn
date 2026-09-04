@@ -21,9 +21,12 @@ function Page() {
   return (
     <div className="pr-shell">
       <div className="pr-container pt-24">
+        <ComingSoon name={MISC.journal.heading} body={MISC.journal.body} button={MISC.journal.button} />
+
         <div
           aria-hidden="true"
-          className="grid grid-cols-1 gap-x-6 gap-y-12 opacity-40 sm:grid-cols-2 lg:grid-cols-3"
+          tabIndex={-1}
+          className="mt-24 grid grid-cols-1 gap-x-6 gap-y-12 opacity-25 sm:grid-cols-2 lg:grid-cols-3"
         >
           {MISC.journal.imageLabels.map((label) => (
             <div key={label}>
@@ -34,8 +37,6 @@ function Page() {
             </div>
           ))}
         </div>
-
-        <ComingSoon name={MISC.journal.heading} body={MISC.journal.body} button={MISC.journal.button} />
       </div>
     </div>
   );

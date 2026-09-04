@@ -178,7 +178,7 @@ function Page() {
         </div>
         <p className="mt-6 text-center text-[13px] leading-5 text-ash">
           {CONFIRMATION.support.before}
-          <Link to="/contact" className="text-electric-purple underline underline-offset-4">
+          <Link to="/contact" className="text-platinum underline underline-offset-4">
             {CONFIRMATION.support.link}
           </Link>
         </p>

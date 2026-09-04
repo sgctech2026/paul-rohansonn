@@ -24,7 +24,9 @@ function Page() {
   return (
     <div className="pr-shell">
       <div className="pr-container pt-24">
-        <div aria-hidden="true" className="grid grid-cols-1 gap-10 opacity-40 lg:grid-cols-12">
+        <ComingSoon name={MISC.account.heading} body={MISC.account.body} button={MISC.account.button} />
+
+        <div aria-hidden="true" tabIndex={-1} className="mt-24 grid grid-cols-1 gap-10 opacity-25 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <ul className="flex flex-col">
               {NAV.map((label) => (
@@ -52,8 +54,6 @@ function Page() {
             </div>
           </div>
         </div>
-
-        <ComingSoon name={MISC.account.heading} body={MISC.account.body} button={MISC.account.button} />
       </div>
     </div>
   );
