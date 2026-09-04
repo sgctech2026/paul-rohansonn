@@ -109,7 +109,7 @@ function Hero() {
         <WireImage
           ratio="1:1"
           label={HOME.hero.productLabel}
-          className="pr-hero-product absolute left-[56%] top-1/2 w-[52vw] max-w-[52vw] translate-y-[calc(-50%+40px)] border-0 bg-transparent"
+          className="pr-hero-product absolute left-[46%] top-1/2 w-[52vw] max-w-[52vw] translate-y-[calc(-50%+40px)] border-0 bg-transparent"
         />
         <div className="pr-shell absolute inset-0 flex items-center">
           <div className="pr-container">{content}</div>
