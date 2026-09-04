@@ -48,30 +48,72 @@ function FullBleedSection({
 }
 
 function Hero() {
+  const content = (
+    <div className="pr-hero-content max-w-[520px]">
+      <p className="text-caption text-electric-purple" style={{ letterSpacing: "0.12em" }}>
+        {HOME.hero.eyebrow}
+      </p>
+      <h1 className="text-display-l lg:text-display-xl mt-4">
+        <span className="block text-white">{HOME.hero.headingLine1}</span>
+        <span className="block text-platinum">{HOME.hero.headingLine2}</span>
+      </h1>
+      <p className="text-body-l mt-6 max-w-[52ch] text-silver">{HOME.hero.body}</p>
+      <Link to="/shop" className="pr-btn pr-btn-primary mt-8 w-full md:w-auto">
+        {HOME.hero.primaryCta}
+      </Link>
+    </div>
+  );
+
   return (
-    <section id="hero" aria-label="Hero" className="relative w-full">
-      <div className="relative h-[70vh] w-full overflow-hidden md:h-[88vh]">
-        <WireImage ratio="21:9" label="Hero — watch macro" className="h-full [aspect-ratio:auto]" />
-        <div className="pointer-events-none absolute inset-0">
-          <div className="pr-shell h-full">
-            <div className="pointer-events-auto absolute bottom-10 left-5 right-5 md:left-8 md:right-auto md:max-w-[720px] lg:left-10">
-              <h1 className="text-display-l pr-heading lg:text-display-xl">{HOME.hero.heading}</h1>
-              <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HOME.hero.body}</p>
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <Link to="/shop" className="pr-btn pr-btn-primary w-full sm:w-auto">
-                  {HOME.hero.primaryCta}
-                </Link>
-                <Link to="/about" className="pr-btn pr-btn-secondary w-full sm:w-auto">
-                  {HOME.hero.secondaryCta}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-        <span
-          aria-hidden="true"
-          className="absolute bottom-6 left-1/2 h-10 w-px -translate-x-1/2 bg-gunmetal"
+    <section id="hero" aria-label="Hero" className="relative w-full overflow-x-clip">
+      {/* Mobile: stacked */}
+      <div className="relative min-h-[78vh] w-full md:hidden">
+        <WireImage
+          ratio="21:9"
+          label={HOME.hero.backgroundLabel}
+          className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
         />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.95) 40%, rgba(8,8,8,0) 100%)",
+          }}
+        />
+        <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
+          <WireImage
+            ratio="1:1"
+            label={HOME.hero.productLabel}
+            className="pr-hero-product w-[88vw] max-w-full self-center border-0 bg-transparent"
+          />
+          {content}
+        </div>
+      </div>
+
+      {/* Desktop / tablet: overlapping layers */}
+      <div className="relative hidden h-[92vh] w-full md:block">
+        <WireImage
+          ratio="21:9"
+          label={HOME.hero.backgroundLabel}
+          className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.95) 20%, rgba(8,8,8,0) 60%)",
+          }}
+        />
+        <WireImage
+          ratio="1:1"
+          label={HOME.hero.productLabel}
+          className="pr-hero-product absolute left-[46%] top-1/2 w-[52vw] max-w-[52vw] translate-y-[calc(-50%+40px)] border-0 bg-transparent"
+        />
+        <div className="pr-shell absolute inset-0 flex items-center">
+          <div className="pr-container">{content}</div>
+        </div>
       </div>
     </section>
   );

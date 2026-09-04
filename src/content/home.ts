@@ -4,7 +4,15 @@
  */
 
 export type HomeContent = {
-  hero: { heading: string; body: string; primaryCta: string; secondaryCta: string };
+  hero: {
+    eyebrow: string;
+    headingLine1: string;
+    headingLine2: string;
+    body: string;
+    primaryCta: string;
+    backgroundLabel: string;
+    productLabel: string;
+  };
   brandPromise: { heading: string; items: { heading: string; body: string }[] };
   featured: { label: string; heading: string; body: string; price: string; cta: string };
   craftsmanship: { heading: string; body: string; stats: string[] };
@@ -25,10 +33,15 @@ export type HomeContent = {
 
 export const HOME: HomeContent = {
   hero: {
-    heading: "Timepieces beyond time",
-    body: "Precision-crafted watches designed for those who move with purpose.",
-    primaryCta: "Explore the collection",
-    secondaryCta: "Discover our story",
+    eyebrow: "ENGINEERED FOR EXCELLENCE.",
+    headingLine1: "TIMEPIECES",
+    headingLine2: "BEYOND TIME.",
+    body: "Where motorsport engineering meets horological mastery. Built for those who drive beyond limits.",
+    primaryCta: "EXPLORE COLLECTION",
+    backgroundLabel:
+      "Hero environment — dark violet silk drapery, motion streaks, deep shadow, no product, no vehicles",
+    productLabel:
+      "Hero product — tonneau case, three-quarter angle, exposed skeleton movement, hard key light from upper left, drop shadow on dark ground, soft radial darkening behind the case",
   },
   brandPromise: {
     heading: "Built for the moment",
