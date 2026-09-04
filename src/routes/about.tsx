@@ -97,21 +97,19 @@ function Page() {
       <WireSection id="about-identity" label="06 Brand identity">
         <h2 className="text-h2 pr-heading">{ABOUT.identity.heading}</h2>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
-          {[
-            { caption: ABOUT.identity.logos[0]!, ratio: "1:1" as const },
-            { caption: ABOUT.identity.logos[1]!, ratio: "3:2" as const },
-            { caption: ABOUT.identity.logos[2]!, ratio: "3:2" as const },
-          ].map((l) => (
-            <div key={l.caption}>
-              <WireImage ratio={l.ratio} label={l.caption} />
-              <p className="mt-3 text-caption text-ash">{l.caption}</p>
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 sm:grid-cols-3">
+          {ABOUT.identity.logos.map((caption) => (
+            <div key={caption} className="flex flex-col">
+              <WireImage ratio="3:2" label={caption} />
+              <p className="mt-3 text-caption text-ash">{caption}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 border-t border-hairline pt-12 lg:grid-cols-2">
-          <div />
+        <div className="mt-12 grid grid-cols-1 items-start gap-10 border-t border-hairline pt-12 lg:grid-cols-2">
+          <div>
+            <WireHeading lines={1} width="30%" className="[&>div]:h-14" />
+          </div>
           <div className="space-y-6">
             {ABOUT.identity.typography.map((row) => (
               <div key={row} className="flex items-center gap-6">
