@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { WireHeading, WireImage, WireText } from "@/components/wire";
+import { WireImage } from "@/components/wire";
 import { COLLECTIONS, PRODUCTS } from "@/data/products";
+import { COLLECTIONS_CONTENT } from "@/content/collections";
 
 export const Route = createFileRoute("/collection/")({
   head: () => ({
@@ -30,14 +31,19 @@ export function CollectionTile({
   ratio?: "16:9" | "3:2";
 }) {
   const count = collectionCount(slug);
+  const copy = COLLECTIONS_CONTENT.index.tiles[slug];
   return (
     <Link to="/collection/$slug" params={{ slug }} className="group block">
-      <WireImage ratio={ratio} label={name} className="transition-colors duration-200 group-hover:border-electric-purple" />
-      <h3 className="mt-6 text-h3">{name}</h3>
+      <WireImage
+        ratio={ratio}
+        label={copy?.imageLabel ?? name}
+        className="transition-colors duration-200 group-hover:border-electric-purple"
+      />
+      <h3 className="mt-6 text-h3 pr-heading">{name}</h3>
       <p className="mt-1 text-caption text-ash">
         {count} {count === 1 ? "watch" : "watches"}
       </p>
-      <WireText lines={2} className="mt-4" />
+      <p className="text-body mt-4 text-silver">{copy?.description}</p>
     </Link>
   );
 }
@@ -54,8 +60,8 @@ function Page() {
       </nav>
 
       <div className="mt-8">
-        <WireHeading lines={1} width="35%" className="[&>div]:h-9 lg:[&>div]:h-11" />
-        <WireText lines={2} className="mt-6" />
+        <h1 className="text-h1 pr-heading">{COLLECTIONS_CONTENT.index.heading}</h1>
+        <p className="text-body-l mt-6 max-w-[60ch] text-silver">{COLLECTIONS_CONTENT.index.body}</p>
       </div>
 
       <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-2">
