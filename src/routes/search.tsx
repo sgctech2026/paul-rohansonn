@@ -7,9 +7,10 @@ import { PRODUCTS } from "@/data/products";
 const SUGGESTIONS = ["Apex", "Chronograph", "Titanium", "Skeleton"];
 
 export const Route = createFileRoute("/search")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    q: typeof search["q"] === "string" ? (search["q"] as string) : "",
+  validateSearch: (search: Record<string, unknown>): { q?: string } => ({
+    q: typeof search["q"] === "string" ? (search["q"] as string) : undefined,
   }),
+
   head: () => ({
     meta: [
       { title: "Search — Paul Rohanson" },
