@@ -547,7 +547,7 @@ function Field({
   type?: string;
   autoComplete?: string;
   value: string;
-  error?: string;
+  error?: string | undefined;
   onChange: (name: FieldName, v: string) => void;
   fieldClass: (err?: string) => string;
 }) {
