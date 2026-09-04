@@ -62,18 +62,18 @@ function FeatureIcon() {
 
 function HeroFeatureStrip() {
   return (
-    <div className="pr-hero-strip relative border-t border-hairline bg-obsidian/88 backdrop-blur md:absolute md:inset-x-0 md:bottom-0 md:h-[88px]">
+    <div className="pr-hero-strip relative border-t border-hairline bg-obsidian/88 py-4 backdrop-blur lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[88px] lg:py-0">
       <div className="pr-shell h-full">
-        <ul className="grid h-full grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid h-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {HOME.hero.features.map((f, i) => (
             <li
               key={f.title}
               className={cn(
-                "relative flex items-center gap-3 py-4 md:py-0",
+                "relative flex items-center gap-3",
                 i > 0 &&
-                  "md:before:absolute md:before:left-0 md:before:top-6 md:before:bottom-6 md:before:w-px md:before:bg-hairline",
-                i > 0 && "md:pl-6",
-                i < 3 && "md:pr-6",
+                  "lg:before:absolute lg:before:bottom-6 lg:before:left-0 lg:before:top-6 lg:before:w-px lg:before:bg-hairline",
+                i > 0 && "lg:pl-6",
+                i < 3 && "lg:pr-6",
               )}
             >
               <FeatureIcon />
@@ -121,7 +121,7 @@ function Hero() {
   return (
     <section id="hero" aria-label="Hero" className="relative w-full overflow-x-clip">
       {/* Mobile / small tablet: stacked */}
-      <div className="relative min-h-[70vh] w-full md:hidden">
+      <div className="relative min-h-[70vh] w-full lg:hidden">
         <WireImage
           ratio="21:9"
           label={HOME.hero.backgroundLabel}
@@ -146,7 +146,7 @@ function Hero() {
       </div>
 
       {/* Desktop / tablet: layered */}
-      <div className="relative hidden h-[78vh] max-h-[860px] min-h-[640px] w-full md:block">
+      <div className="relative hidden h-[78vh] max-h-[860px] min-h-[640px] w-full lg:block">
         <WireImage
           ratio="21:9"
           label={HOME.hero.backgroundLabel}
@@ -177,7 +177,7 @@ function Hero() {
         <HeroFeatureStrip />
       </div>
 
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <HeroFeatureStrip />
       </div>
     </section>
