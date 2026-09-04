@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SUPPORT } from "@/content/support";
+import { SUPPORT as SUPPORT_CONTENT } from "@/content/support";
 
-const W = SUPPORT.warranty;
+const W = SUPPORT_CONTENT.warranty;
 
 export const Route = createFileRoute("/warranty-service")({
   head: () => ({
