@@ -3,6 +3,9 @@ import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage } from "@/components/wire";
 import { formatPHP, useCart } from "@/context/cart";
 import { PRODUCTS } from "@/data/products";
+import { CHECKOUT_FLOW } from "@/content/checkout";
+
+const CART = CHECKOUT_FLOW.cart;
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -42,10 +45,10 @@ function Page() {
                 <path d="M5 5 19 19M19 5 5 19" />
               </svg>
             </div>
-            <h1 className="mt-8 text-[24px] leading-8 text-platinum">Your cart is empty</h1>
-            <p className="mt-3 text-[14px] leading-6 text-silver">Browse the collection to add a watch.</p>
+            <h1 className="mt-8 text-[24px] leading-8 text-platinum pr-heading">{CART.empty.heading}</h1>
+            <p className="mt-3 text-[14px] leading-6 text-silver">{CART.empty.body}</p>
             <Link to="/shop" className="pr-btn pr-btn-primary mt-8">
-              Shop watches
+              {CART.empty.button}
             </Link>
           </div>
         </div>
@@ -66,7 +69,7 @@ function Page() {
         </nav>
 
         <div className="mt-4 flex items-baseline gap-4">
-          <h1 className="text-[32px] leading-10 text-pure-white">Cart</h1>
+          <h1 className="text-[32px] leading-10 text-pure-white pr-heading">{CART.heading}</h1>
           <span className="text-[14px] leading-6 text-silver">
             {itemCount} {itemCount === 1 ? "item" : "items"}
           </span>
@@ -154,7 +157,7 @@ function Page() {
               to="/shop"
               className="mt-8 inline-flex items-center gap-2 text-[14px] leading-6 text-silver hover:text-electric-purple"
             >
-              <span aria-hidden="true">‹</span> Continue shopping
+              <span aria-hidden="true">‹</span> {CART.continueShopping}
             </Link>
           </div>
 
@@ -171,6 +174,9 @@ function Page() {
                     <dt className="text-silver">Shipping</dt>
                     <dd className="text-platinum">{shipping === 0 ? "Free" : formatPHP(shipping)}</dd>
                   </div>
+                  <p className="text-[13px] leading-5 text-silver">
+                    {shipping === 0 ? CART.freeShippingApplied : CART.freeShippingThreshold}
+                  </p>
                   <div className="flex justify-between border-t border-hairline pt-4">
                     <dt className="text-[16px] text-pure-white">Estimated total</dt>
                     <dd className="text-[16px] text-pure-white">{formatPHP(total)}</dd>
@@ -178,11 +184,11 @@ function Page() {
                 </dl>
 
                 <Link to="/checkout" className="pr-btn pr-btn-primary mt-8 flex h-14 w-full items-center justify-center">
-                  Checkout
+                  {CART.checkout}
                 </Link>
 
                 <ul className="mt-6 space-y-3 text-[13px] leading-5 text-silver">
-                  {["Secure checkout", "Insured shipping", "14-day returns"].map((t) => (
+                  {CART.assurances.map((t) => (
                     <li key={t} className="flex items-center gap-3">
                       <span aria-hidden="true" className="h-4 w-4 shrink-0 border border-gunmetal" />
                       {t}
@@ -208,7 +214,7 @@ function Page() {
             <p className="text-[16px] leading-6 text-pure-white">{formatPHP(total)}</p>
           </div>
           <Link to="/checkout" className="pr-btn pr-btn-primary flex h-12 items-center justify-center px-8">
-            Checkout
+            {CART.checkout}
           </Link>
         </div>
       </div>
