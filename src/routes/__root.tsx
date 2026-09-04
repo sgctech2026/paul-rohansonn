@@ -18,24 +18,39 @@ import { WishlistProvider } from "@/context/wishlist";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <div className="pr-shell">
+      <div className="pr-container flex flex-col items-center py-[200px] text-center">
+        <p className="text-display-xl text-gunmetal">404</p>
+        <h2 className="text-h2 mt-6 text-pure-white">Page not found</h2>
+        <p className="text-body mt-3 text-silver">
+          The page you are looking for does not exist or has moved.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Link to="/" className="pr-btn pr-btn-primary">
+            Back to home
+          </Link>
+          <Link to="/shop" className="pr-btn pr-btn-secondary">
+            Shop watches
+          </Link>
+        </div>
+        <div className="mt-10 flex flex-wrap justify-center gap-6 text-caption text-silver">
+          <Link to="/shop" className="hover:text-platinum">
+            Shop
+          </Link>
+          <Link to="/collection" className="hover:text-platinum">
+            Collection
+          </Link>
+          <Link to="/heritage" className="hover:text-platinum">
+            Heritage
+          </Link>
+          <Link to="/contact" className="hover:text-platinum">
+            Contact
           </Link>
         </div>
       </div>
     </div>
   );
+
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
