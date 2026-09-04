@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { formatPHP, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
+import { PRODUCT } from "@/content/product";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -54,12 +55,10 @@ function ProductPage() {
 function NotFound() {
   return (
     <div className="pr-shell flex min-h-[60vh] flex-col items-center justify-center py-40 text-center">
-      <h1 className="text-h2 text-platinum">Watch not found</h1>
-      <p className="text-body mt-3 text-silver">
-        This reference is no longer available or the link is incorrect.
-      </p>
+      <h1 className="pr-heading text-h2 text-platinum">{PRODUCT.notFound.heading}</h1>
+      <p className="text-body mt-3 text-silver">{PRODUCT.notFound.body}</p>
       <Link to="/shop" className="pr-btn pr-btn-primary mt-8">
-        Back to shop
+        {PRODUCT.notFound.button}
       </Link>
     </div>
   );
@@ -252,7 +251,10 @@ function ProductView({ product }: { product: Product }) {
               )}
 
               <div className="my-8 h-px bg-hairline" />
-              <WireText lines={3} className="max-w-[60ch]" />
+              <div className="max-w-[60ch]">
+                <p className="text-body text-silver">{product.description}</p>
+                <p className="text-body mt-4 text-silver">{PRODUCT.description.shared}</p>
+              </div>
 
               {/* VARIANTS */}
               <div className="mt-10">
@@ -283,6 +285,16 @@ function ProductView({ product }: { product: Product }) {
                     />
                   ))}
                 </div>
+                <p className="text-caption mt-3 text-ash">
+                  {PRODUCT.variants.sizeHelperPrefix}
+                  <button
+                    type="button"
+                    className="underline underline-offset-4 hover:text-platinum"
+                  >
+                    {PRODUCT.variants.sizeHelperLink}
+                  </button>
+                  .
+                </p>
               </div>
 
               {/* QUANTITY */}
@@ -362,11 +374,7 @@ function ProductView({ product }: { product: Product }) {
 
               <div className="my-8 h-px bg-hairline" />
               <ul className="flex flex-col gap-4">
-                {[
-                  "Free insured shipping nationwide",
-                  "2-year international warranty",
-                  "14-day returns",
-                ].map((t) => (
+                {PRODUCT.assurance.map((t) => (
                   <li key={t} className="flex items-center gap-3 text-caption text-silver">
                     <Check size={16} className="text-ash" aria-hidden />
                     {t}
@@ -400,11 +408,11 @@ function ProductView({ product }: { product: Product }) {
       <section className="pr-shell py-24">
         <div className="pr-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label="Movement — caseback" />
+            <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} />
           </div>
           <div className="lg:col-span-6">
-            <h2 className="text-h2">The movement</h2>
-            <WireText lines={4} className="mt-6" />
+            <h2 className="pr-heading text-h2">{PRODUCT.movement.heading}</h2>
+            <p className="text-body mt-6 text-silver">{PRODUCT.movement.body}</p>
             <dl className="mt-8">
               {[
                 ["Calibre", "PR-01"],
@@ -424,13 +432,13 @@ function ProductView({ product }: { product: Product }) {
       {/* 06 MATERIALS */}
       <section className="pr-shell pb-24">
         <div className="pr-container">
-          <h2 className="text-h2">Materials</h2>
+          <h2 className="pr-heading text-h2">{PRODUCT.materials.heading}</h2>
           <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
-            {["Case", "Crystal", "Strap"].map((m) => (
-              <div key={m}>
-                <WireImage ratio="1:1" label={`Material — ${m.toLowerCase()}`} />
-                <p className="text-body-l mt-5 text-pure-white">{m}</p>
-                <WireText lines={2} className="mt-3" />
+            {PRODUCT.materials.items.map((m) => (
+              <div key={m.caption}>
+                <WireImage ratio="1:1" label={m.imageLabel} />
+                <p className="text-body-l mt-5 text-pure-white">{m.caption}</p>
+                <p className="text-body mt-3 text-silver">{m.body}</p>
               </div>
             ))}
           </div>
@@ -440,10 +448,10 @@ function ProductView({ product }: { product: Product }) {
       {/* 07 DIMENSIONS */}
       <section className="pr-shell pb-24">
         <div className="pr-container">
-          <h2 className="text-h2">Dimensions</h2>
+          <h2 className="pr-heading text-h2">{PRODUCT.dimensions.heading}</h2>
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <WireImage ratio="16:9" label="Technical drawing — case profile" />
+              <WireImage ratio="16:9" label={PRODUCT.dimensions.imageLabel} />
             </div>
             <div className="lg:col-span-4">
               <dl>
@@ -468,11 +476,11 @@ function ProductView({ product }: { product: Product }) {
       {/* 08 SHIPPING & WARRANTY */}
       <section className="pr-shell pb-24">
         <div className="pr-container border-t border-hairline">
-          <Accordion title="Shipping and delivery" defaultOpen>
-            <WireText lines={4} />
+          <Accordion title={PRODUCT.accordions[0]!.title} defaultOpen>
+            <p className="text-body text-silver">{PRODUCT.accordions[0]!.body}</p>
           </Accordion>
-          <Accordion title="Warranty and service">
-            <WireText lines={4} />
+          <Accordion title={PRODUCT.accordions[1]!.title}>
+            <p className="text-body text-silver">{PRODUCT.accordions[1]!.body}</p>
             <Link
               to="/warranty-service"
               className="mt-5 inline-block text-caption text-silver underline underline-offset-4 hover:text-platinum"
@@ -486,12 +494,12 @@ function ProductView({ product }: { product: Product }) {
       {/* 09 REVIEWS */}
       <section className="pr-shell pb-24">
         <div className="pr-container">
-          <h2 className="text-h2">Reviews</h2>
+          <h2 className="pr-heading text-h2">{PRODUCT.reviews.heading}</h2>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <Stars value={5} />
             <span className="text-h3 text-platinum">4.8</span>
-            <span className="text-caption text-silver">Based on 24 reviews</span>
+            <span className="text-caption text-silver">{PRODUCT.reviews.summary}</span>
             <button type="button" className="pr-btn pr-btn-secondary ml-auto h-10">
               Write a review
             </button>
@@ -519,11 +527,11 @@ function ProductView({ product }: { product: Product }) {
           </div>
 
           <div className="mt-10 border-t border-hairline">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="border-b border-hairline py-8">
+            {PRODUCT.reviews.items.map((r) => (
+              <div key={r.title} className="border-b border-hairline py-8">
                 <Stars value={5} />
-                <WireHeading lines={1} width="50%" className="mt-5" />
-                <WireText lines={3} className="mt-5" />
+                <p className="text-body-l mt-5 text-pure-white">{r.title}</p>
+                <p className="text-body mt-5 text-silver">{r.body}</p>
                 <div className="mt-6 flex items-center justify-between gap-6">
                   <WireText lines={1} width="20%" className="w-[140px]" />
                   <span className="text-caption text-ash">Verified purchase</span>
@@ -534,7 +542,7 @@ function ProductView({ product }: { product: Product }) {
 
           <div className="mt-8">
             <button type="button" className="pr-btn pr-btn-secondary">
-              Load more reviews
+              {PRODUCT.reviews.button}
             </button>
           </div>
         </div>
@@ -543,7 +551,7 @@ function ProductView({ product }: { product: Product }) {
       {/* 10 RELATED */}
       <section className="pr-shell pb-24">
         <div className="pr-container">
-          <h2 className="text-h2">You may also like</h2>
+          <h2 className="pr-heading text-h2">{PRODUCT.related.heading}</h2>
           <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-10">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} />

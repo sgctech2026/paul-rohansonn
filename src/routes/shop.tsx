@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
-import { WireHeading, WireText } from "@/components/wire";
+import { SHOP } from "@/content/shop";
 import { ProductCard } from "@/components/ProductCard";
 import { cn } from "@/lib/utils";
 import { formatPHP, useCart } from "@/context/cart";
@@ -213,12 +213,12 @@ function ShopPage() {
           </nav>
 
           <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
-            <WireHeading lines={1} width="40%" className="min-w-[220px] flex-1" />
+            <h1 className="pr-heading text-h1 min-w-[220px] flex-1">{SHOP.intro.heading}</h1>
             <p className="text-caption text-silver">
               {filtered.length} {filtered.length === 1 ? "watch" : "watches"}
             </p>
           </div>
-          <WireText lines={2} className="mt-6 max-w-[60ch]" />
+          <p className="text-body mt-6 max-w-[60ch] text-silver">{SHOP.intro.body}</p>
         </div>
       </section>
 
@@ -282,7 +282,7 @@ function ShopPage() {
                   {/* 06 PAGINATION */}
                   <div className="mt-[72px] flex flex-col items-center gap-6">
                     <p className="text-caption text-silver">
-                      Showing {visible.length} of {filtered.length}
+                      {SHOP.pagination.progress(visible.length, filtered.length)}
                     </p>
                     <div className="h-[2px] w-[240px] bg-hairline">
                       <div
@@ -304,11 +304,11 @@ function ShopPage() {
                         }
                         className="pr-btn pr-btn-secondary w-full sm:w-auto"
                       >
-                        Load more
+                        {SHOP.pagination.button}
                       </button>
                     ) : (
                       <p className="text-caption text-ash">
-                        You have seen all {filtered.length} watches
+                        {SHOP.pagination.end(filtered.length)}
                       </p>
                     )}
                   </div>
@@ -422,6 +422,7 @@ function FilterGroups({
       </Group>
 
       <Group title="Price">
+        <p className="mb-4 text-caption text-ash">{SHOP.filters.priceHelper}</p>
         <div className="relative h-6">
           <div className="absolute top-1/2 h-[2px] w-full -translate-y-1/2 bg-gunmetal" />
           <div
@@ -687,10 +688,10 @@ function EmptyState({ onClear }: { onClear: () => void }) {
       <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
         <X size={24} className="text-ash" />
       </div>
-      <h2 className="text-h3 mt-8 text-platinum">No watches match these filters</h2>
-      <p className="text-body mt-3 text-silver">Try removing a filter or clearing them all.</p>
+      <h2 className="pr-heading text-h3 mt-8 text-platinum">{SHOP.empty.heading}</h2>
+      <p className="text-body mt-3 text-silver">{SHOP.empty.body}</p>
       <button type="button" onClick={onClear} className="pr-btn pr-btn-primary mt-8">
-        Clear all filters
+        {SHOP.empty.button}
       </button>
     </div>
   );
