@@ -1,9 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { WireText } from "@/components/wire";
 import { useCart } from "@/context/cart";
 import { cn } from "@/lib/utils";
+import { FOOTER } from "@/content/footer";
+
+const ANNOUNCEMENT_KEY = "pr_announcement_dismissed";
 
 const NAV = [
   { label: "Shop", to: "/shop" },
@@ -31,7 +33,7 @@ export function SiteHeader() {
   const { itemCount } = useCart();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
-  const [announceOpen, setAnnounceOpen] = useState(true);
+  const [announceOpen, setAnnounceOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -41,6 +43,15 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (localStorage.getItem(ANNOUNCEMENT_KEY) !== "1") setAnnounceOpen(true);
+  }, []);
+
+  const dismissAnnouncement = () => {
+    setAnnounceOpen(false);
+    localStorage.setItem(ANNOUNCEMENT_KEY, "1");
+  };
 
   useEffect(() => setDrawerOpen(false), [pathname]);
 
@@ -80,11 +91,11 @@ export function SiteHeader() {
       {announceOpen && !scrolled && (
         <div className="h-9 bg-rich-black">
           <div className="pr-shell flex h-9 items-center justify-center">
-            <WireText lines={1} width="220px" className="mx-auto" />
+            <p className="text-caption mx-auto text-silver">{FOOTER.announcement}</p>
             <button
               type="button"
               aria-label="Dismiss announcement"
-              onClick={() => setAnnounceOpen(false)}
+              onClick={dismissAnnouncement}
               className="pr-icon-btn absolute right-5 md:right-8 lg:right-10"
             >
               <X size={16} />
