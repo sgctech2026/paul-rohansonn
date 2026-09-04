@@ -68,7 +68,11 @@
 
   --container-content: 1200px;
   --container-shell: 1440px;
+
+  /* Temporary home-page heading treatment — revert in one line */
+  --heading-transform: uppercase;
 }
+
 
 @layer base {
   * {
