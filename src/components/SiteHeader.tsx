@@ -1,0 +1,226 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { WireText } from "@/components/wire";
+import { useCart } from "@/context/cart";
+import { cn } from "@/lib/utils";
+
+const NAV = [
+  { label: "Shop", to: "/shop" },
+  { label: "Collection", to: "/collection" },
+  { label: "About", to: "/about" },
+  { label: "Heritage", to: "/heritage" },
+  { label: "Journal", to: "/journal" },
+] as const;
+
+function Logo({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex h-7 w-[140px] items-center justify-center border border-gunmetal font-display text-[11px] font-600 uppercase tracking-[0.08em] text-platinum",
+        className,
+      )}
+      style={{ fontFamily: "Archivo, sans-serif" }}
+    >
+      PAUL ROHANSON
+    </span>
+  );
+}
+
+export function SiteHeader() {
+  const { itemCount } = useCart();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [scrolled, setScrolled] = useState(false);
+  const [announceOpen, setAnnounceOpen] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setDrawerOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+      if (e.key === "Tab" && drawerRef.current) {
+        const nodes = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])',
+        );
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (!first || !last) return;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    drawerRef.current?.querySelector<HTMLElement>("button")?.focus();
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [drawerOpen]);
+
+  const isActive = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
+
+  return (
+    <header className="sticky top-0 z-50">
+      {announceOpen && !scrolled && (
+        <div className="h-9 bg-rich-black">
+          <div className="pr-shell flex h-9 items-center justify-center">
+            <WireText lines={1} width="220px" className="mx-auto" />
+            <button
+              type="button"
+              aria-label="Dismiss announcement"
+              onClick={() => setAnnounceOpen(false)}
+              className="pr-icon-btn absolute right-5 md:right-8 lg:right-10"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div
+        className={cn(
+          "border-b border-hairline transition-[height,background-color] duration-200 ease-out",
+          scrolled ? "bg-obsidian/92 backdrop-blur" : "bg-obsidian",
+        )}
+      >
+        {/* Desktop / tablet */}
+        <div
+          className={cn(
+            "pr-shell hidden items-center justify-between transition-[height] duration-200 ease-out md:flex",
+            scrolled ? "h-16" : "h-20",
+          )}
+        >
+          <Link to="/" aria-label="Paul Rohanson home">
+            <Logo />
+          </Link>
+
+          <nav aria-label="Main" className="flex items-center gap-8">
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={cn(
+                  "text-[14px] transition-colors duration-200 ease-out",
+                  isActive(item.to)
+                    ? "text-pure-white underline decoration-electric-purple decoration-1 underline-offset-[6px]"
+                    : "text-silver hover:text-platinum",
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-6">
+            <Link to="/search" aria-label="Search" className="pr-icon-btn">
+              <Search size={24} />
+            </Link>
+            <Link to="/wishlist" aria-label="Wishlist" className="pr-icon-btn">
+              <Heart size={24} />
+            </Link>
+            <Link to="/account" aria-label="Account" className="pr-icon-btn">
+              <User size={24} />
+            </Link>
+            <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
+              <ShoppingBag size={24} />
+              {itemCount > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white">
+                  {itemCount}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+
+        {/* Mobile */}
+        <div className="pr-shell flex h-14 items-center justify-between md:hidden">
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(true)}
+            className="pr-icon-btn"
+          >
+            <Menu size={24} />
+          </button>
+          <Link to="/" aria-label="Paul Rohanson home">
+            <Logo className="w-[120px]" />
+          </Link>
+          <div className="flex items-center gap-4">
+            <Link to="/search" aria-label="Search" className="pr-icon-btn">
+              <Search size={22} />
+            </Link>
+            <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
+              <ShoppingBag size={22} />
+              {itemCount > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white">
+                  {itemCount}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {drawerOpen && (
+        <div
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
+        >
+          <div className="flex items-center justify-between">
+            <Logo className="w-[120px]" />
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={() => setDrawerOpen(false)}
+              className="pr-icon-btn"
+            >
+              <X size={24} />
+            </button>
+          </div>
+          <nav aria-label="Mobile" className="mt-8 flex flex-col">
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={cn(
+                  "text-h3 border-b border-hairline py-4",
+                  isActive(item.to) ? "text-pure-white" : "text-silver",
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-6 flex flex-col border-t border-hairline pt-6">
+              <Link to="/account" className="py-3 text-body text-silver">
+                Account
+              </Link>
+              <Link to="/wishlist" className="py-3 text-body text-silver">
+                Wishlist
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
