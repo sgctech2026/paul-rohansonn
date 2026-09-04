@@ -107,7 +107,7 @@ function Coverage() {
       <div className="pr-shell">
         <div className="pr-container">
           <h2 className="text-h2">What is covered</h2>
-          <p className="mt-3 text-body-l text-silver">Five years from the date of purchase</p>
+          <p className="mt-3 text-body-l text-silver">Two years from the date of purchase</p>
 
           {/* Desktop / tablet table */}
           <div className="mt-10 hidden md:block">
