@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ComingSoon } from "@/components/ComingSoon";
 import { WireHeading, WireImage, WireText } from "@/components/wire";
+import { MISC } from "@/content/misc";
 
 export const Route = createFileRoute("/journal")({
   head: () => ({
@@ -24,9 +25,9 @@ function Page() {
           aria-hidden="true"
           className="grid grid-cols-1 gap-x-6 gap-y-12 opacity-40 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i}>
-              <WireImage ratio="3:2" label={`Article 0${i + 1}`} />
+          {MISC.journal.imageLabels.map((label) => (
+            <div key={label}>
+              <WireImage ratio="3:2" label={label} />
               <WireHeading lines={1} width="80%" className="mt-5" />
               <WireText lines={2} className="mt-4" />
               <WireText lines={1} width="30%" className="mt-4" />
@@ -34,7 +35,7 @@ function Page() {
           ))}
         </div>
 
-        <ComingSoon name="Journal" />
+        <ComingSoon name={MISC.journal.heading} body={MISC.journal.body} button={MISC.journal.button} />
       </div>
     </div>
   );
