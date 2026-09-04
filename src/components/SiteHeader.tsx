@@ -53,9 +53,9 @@ export function SiteHeader() {
         const nodes = drawerRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])',
         );
-        if (nodes.length === 0) return;
         const first = nodes[0];
         const last = nodes[nodes.length - 1];
+        if (!first || !last) return;
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus();
