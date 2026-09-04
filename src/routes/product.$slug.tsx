@@ -16,6 +16,7 @@ import { WireHeading, WireImage, WireText } from "@/components/wire";
 import { ProductCard } from "@/components/ProductCard";
 import { cn } from "@/lib/utils";
 import { formatPHP, useCart } from "@/context/cart";
+import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 
 export const Route = createFileRoute("/product/$slug")({
@@ -78,7 +79,8 @@ function ProductView({ product }: { product: Product }) {
   const [size, setSize] = useState(SIZES[0]!);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [wished, setWished] = useState(false);
+  const { has: wishHas, toggle: wishToggle } = useWishlist();
+  const wished = wishHas(product.slug);
   const [drawer, setDrawer] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const actionsRef = useRef<HTMLDivElement>(null);
@@ -347,7 +349,7 @@ function ProductView({ product }: { product: Product }) {
 
               <button
                 type="button"
-                onClick={() => setWished((v) => !v)}
+                onClick={() => wishToggle(product.slug)}
                 aria-pressed={wished}
                 className={cn(
                   "mt-6 flex items-center gap-2 text-caption",
