@@ -14,7 +14,14 @@ export type HomeContent = {
     productLabel: string;
   };
   brandPromise: { heading: string; items: { heading: string; body: string }[] };
-  featured: { label: string; heading: string; body: string; price: string; cta: string };
+  featured: {
+    eyebrow: string;
+    sku: string;
+    crystal: string;
+    cta: string;
+    backdropLabel: string;
+    productLabel: string;
+  };
   craftsmanship: { heading: string; body: string; stats: string[] };
   collection: {
     heading: string;
@@ -61,11 +68,14 @@ export const HOME: HomeContent = {
     ],
   },
   featured: {
-    label: "Featured",
-    heading: "PR Skeleton Series",
-    body: "A bold expression of mechanical precision, combining contemporary design with an exposed movement.",
-    price: "₱XX,XXX",
-    cta: "View timepiece",
+    eyebrow: "FEATURED TIMEPIECE",
+    sku: "apex-01",
+    crystal: "Sapphire crystal",
+    cta: "DISCOVER THIS MODEL",
+    backdropLabel:
+      "Featured backdrop — violet silk folds in deep shadow, heavily out of focus, no product",
+    productLabel:
+      "Featured product — tonneau case three-quarter, exposed movement, hard key light upper left, deep shadow beneath, cut out on dark ground",
   },
   craftsmanship: {
     heading: "Precision in every detail",
