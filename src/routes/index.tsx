@@ -49,27 +49,79 @@ function FullBleedSection({
   );
 }
 
+function FeatureIcon() {
+  return (
+    <span aria-hidden="true" className="relative block h-9 w-9 shrink-0 border border-gunmetal">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="0" y1="0" x2="100" y2="100" stroke="#303030" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1="100" y1="0" x2="0" y2="100" stroke="#303030" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </span>
+  );
+}
+
+function HeroFeatureStrip() {
+  return (
+    <div className="pr-hero-strip relative border-t border-hairline bg-obsidian/88 backdrop-blur md:absolute md:inset-x-0 md:bottom-0 md:h-[88px]">
+      <div className="pr-shell h-full">
+        <ul className="grid h-full grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+          {HOME.hero.features.map((f, i) => (
+            <li
+              key={f.title}
+              className={cn(
+                "relative flex items-center gap-3 py-4 md:py-0",
+                i > 0 &&
+                  "md:before:absolute md:before:left-0 md:before:top-6 md:before:bottom-6 md:before:w-px md:before:bg-hairline",
+                i > 0 && "md:pl-6",
+                i < 3 && "md:pr-6",
+              )}
+            >
+              <FeatureIcon />
+              <div>
+                <p className="text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
+                  {f.title}
+                </p>
+                <p className="text-[12px] leading-4 text-silver">{f.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   const content = (
-    <div className="pr-hero-content max-w-[520px]">
-      <p className="text-caption text-electric-purple" style={{ letterSpacing: "0.12em" }}>
+    <div className="pr-hero-content max-w-[400px] lg:max-w-[460px]">
+      <p
+        className="text-caption font-500 text-electric-purple"
+        style={{ letterSpacing: "0.14em" }}
+      >
         {HOME.hero.eyebrow}
       </p>
-      <h1 className="text-display-l lg:text-display-xl mt-4">
+      <h1
+        className="text-display-l lg:text-display-xl mt-4 font-600"
+        style={{ letterSpacing: "-0.02em" }}
+      >
         <span className="block text-white">{HOME.hero.headingLine1}</span>
-        <span className="block text-platinum">{HOME.hero.headingLine2}</span>
+        <span className="block text-electric-purple">{HOME.hero.headingLine2}</span>
       </h1>
-      <p className="text-body-l mt-6 max-w-[52ch] text-silver">{HOME.hero.body}</p>
-      <Link to="/shop" className="pr-btn pr-btn-primary mt-8 w-full md:w-auto">
+      <p className="text-body mt-6 max-w-[46ch] text-silver">{HOME.hero.body}</p>
+      <Link
+        to="/shop"
+        className="pr-btn pr-btn-secondary mt-8 inline-flex h-12 w-full items-center justify-center gap-2 md:w-auto"
+      >
         {HOME.hero.primaryCta}
+        <ChevronRight size={18} aria-hidden="true" />
       </Link>
     </div>
   );
 
   return (
     <section id="hero" aria-label="Hero" className="relative w-full overflow-x-clip">
-      {/* Mobile: stacked */}
-      <div className="relative min-h-[78vh] w-full md:hidden">
+      {/* Mobile / small tablet: stacked */}
+      <div className="relative min-h-[70vh] w-full md:hidden">
         <WireImage
           ratio="21:9"
           label={HOME.hero.backgroundLabel}
@@ -80,42 +132,52 @@ function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.95) 40%, rgba(8,8,8,0) 100%)",
+              "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
           }}
         />
         <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
           <WireImage
-            ratio="1:1"
+            ratio="3:4"
             label={HOME.hero.productLabel}
-            className="pr-hero-product w-[88vw] max-w-full self-center border-0 bg-transparent"
+            className="pr-hero-product w-[88vw] max-w-[78vw] self-center border-0 bg-transparent sm:w-[78vw]"
           />
           {content}
         </div>
       </div>
 
-      {/* Desktop / tablet: overlapping layers */}
-      <div className="relative hidden h-[92vh] w-full md:block">
+      {/* Desktop / tablet: layered */}
+      <div className="relative hidden h-[78vh] max-h-[860px] min-h-[640px] w-full md:block">
         <WireImage
           ratio="21:9"
           label={HOME.hero.backgroundLabel}
           className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
         />
+        <WireImage
+          ratio="16:9"
+          label={HOME.hero.midLabel}
+          aria-hidden="true"
+          className="absolute bottom-[22%] left-[8%] w-[36%] border-0 bg-transparent opacity-85"
+        />
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
-            background:
-              "linear-gradient(to right, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.95) 20%, rgba(8,8,8,0) 60%)",
+            background: "linear-gradient(to right, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0) 58%)",
           }}
         />
         <WireImage
-          ratio="1:1"
+          ratio="3:4"
           label={HOME.hero.productLabel}
-          className="pr-hero-product absolute left-[46%] top-1/2 w-[52vw] max-w-[52vw] translate-y-[calc(-50%+40px)] border-0 bg-transparent"
+          className="pr-hero-product absolute bottom-[8%] left-[50%] top-[8%] w-[52%] border-0 bg-transparent [aspect-ratio:auto] lg:left-[54%] lg:w-[46%]"
         />
-        <div className="pr-shell absolute inset-0 flex items-center">
+        <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>
+        <HeroFeatureStrip />
+      </div>
+
+      <div className="md:hidden">
+        <HeroFeatureStrip />
       </div>
     </section>
   );
