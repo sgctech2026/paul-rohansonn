@@ -177,6 +177,11 @@
   .pr-prose {
     max-width: 68ch;
   }
+  /* Home-page-only all-caps heading treatment */
+  .pr-heading {
+    text-transform: var(--heading-transform);
+  }
+
 
   @media (min-width: 768px) {
     .pr-shell {
