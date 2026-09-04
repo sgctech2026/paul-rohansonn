@@ -65,8 +65,8 @@ function Field({
 }: {
   name: string;
   label: string;
-  error?: string;
-  children: (props: { id: string; "aria-invalid": boolean; "aria-describedby"?: string }) => React.ReactNode;
+  error?: string | undefined;
+  children: (props: { id: string; "aria-invalid": boolean; "aria-describedby"?: string | undefined }) => React.ReactNode;
 }) {
   const id = `f-${name}`;
   return (
