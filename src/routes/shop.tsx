@@ -26,16 +26,16 @@ const SORTS: { key: SortKey; label: string }[] = [
 ];
 
 type ShopSearch = {
-  collection?: string;
-  collections?: string;
-  size?: string;
-  movement?: string;
-  material?: string;
-  availability?: string;
-  min?: number;
-  max?: number;
-  sort?: SortKey;
-  shown?: number;
+  collection?: string | undefined;
+  collections?: string | undefined;
+  size?: string | undefined;
+  movement?: string | undefined;
+  material?: string | undefined;
+  availability?: string | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  sort?: SortKey | undefined;
+  shown?: number | undefined;
 };
 
 const PAGE_SIZE = 9;
@@ -47,18 +47,18 @@ export const Route = createFileRoute("/shop")({
       const n = Number(v);
       return Number.isFinite(n) ? n : undefined;
     };
-    const sort = str(search.sort) as SortKey | undefined;
+    const sort = str(search['sort']) as SortKey | undefined;
     return {
-      collection: str(search.collection),
-      collections: str(search.collections),
-      size: str(search.size),
-      movement: str(search.movement),
-      material: str(search.material),
-      availability: str(search.availability),
-      min: num(search.min),
-      max: num(search.max),
+      collection: str(search['collection']),
+      collections: str(search['collections']),
+      size: str(search['size']),
+      movement: str(search['movement']),
+      material: str(search['material']),
+      availability: str(search['availability']),
+      min: num(search['min']),
+      max: num(search['max']),
       sort: SORTS.some((s) => s.key === sort) ? sort : undefined,
-      shown: num(search.shown),
+      shown: num(search['shown']),
     };
   },
   head: () => ({
@@ -98,11 +98,11 @@ function ShopPage() {
   };
 
   const activeCollection = search.collection ?? "all";
-  const collections = listOf(search.collections);
-  const sizes = listOf(search.size);
-  const movements = listOf(search.movement);
-  const materials = listOf(search.material);
-  const availability = listOf(search.availability);
+  const collections = listOf(search['collections']);
+  const sizes = listOf(search['size']);
+  const movements = listOf(search['movement']);
+  const materials = listOf(search['material']);
+  const availability = listOf(search['availability']);
   const min = search.min ?? PRICE_MIN;
   const max = search.max ?? PRICE_MAX;
   const sort: SortKey = search.sort ?? "featured";
@@ -547,8 +547,8 @@ function FilterSheet({
         node.querySelectorAll<HTMLElement>("button, [href], input:not([type=hidden])"),
       ).filter((el) => !el.hasAttribute("disabled"));
       if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
@@ -640,7 +640,7 @@ function SortMenu({ value, onChange }: { value: SortKey; onChange: (k: SortKey) 
               setIndex((i) => (i - 1 + SORTS.length) % SORTS.length);
             } else if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onChange(SORTS[index].key);
+              onChange(SORTS[index]!.key);
               setOpen(false);
             } else if (e.key === "Escape") {
               setOpen(false);
@@ -694,7 +694,7 @@ function ProductCard({ product }: { product: Product }) {
         >
           <WireImage
             ratio="4:5"
-            label={product.images[0]}
+            label={product.images[0]!}
             className="transition-colors duration-200 group-hover:border-electric-purple"
           />
         </Link>
@@ -729,7 +729,7 @@ function ProductCard({ product }: { product: Product }) {
                 variant: product.strap,
                 price: product.price,
                 qty: 1,
-                image: product.images[0],
+                image: product.images[0]!,
               })
             }
             className="absolute inset-x-0 bottom-0 h-14 border-t border-gunmetal bg-obsidian/92 text-[14px] text-pure-white opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
