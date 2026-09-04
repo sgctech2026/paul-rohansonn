@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { WireHeading, WireLabel, WireText } from "@/components/wire";
+import { WireHeading, WireText } from "@/components/wire";
 
 export const Route = createFileRoute("/warranty-service")({
   head: () => ({
@@ -332,7 +332,6 @@ function Support() {
               </div>
             ))}
           </div>
-          <WireLabel className="mt-16">06 Support</WireLabel>
         </div>
       </div>
     </section>
