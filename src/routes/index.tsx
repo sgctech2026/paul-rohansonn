@@ -119,6 +119,88 @@ function Hero() {
   );
 }
 
+function SpecChip({ label }: { label: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span
+        aria-hidden="true"
+        className="relative h-8 w-8 shrink-0 border border-gunmetal"
+      >
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 32 32" aria-hidden="true">
+          <line x1="0" y1="0" x2="32" y2="32" stroke="#303030" strokeWidth="1" />
+          <line x1="32" y1="0" x2="0" y2="32" stroke="#303030" strokeWidth="1" />
+        </svg>
+      </span>
+      <span className="text-caption text-platinum">{label}</span>
+    </div>
+  );
+}
+
+function FeaturedWatch() {
+  const product = PRODUCTS.find((p) => p.slug === HOME.featured.sku) ?? PRODUCTS[0];
+  const specs = [
+    `${product.movement} movement`,
+    `Water resistant ${product.waterResistance}`,
+    HOME.featured.crystal,
+    product.strap,
+  ];
+
+  return (
+    <section
+      id="featured-watch"
+      aria-label="Featured watch"
+      className="relative w-full overflow-x-clip bg-rich-black py-20 lg:py-32"
+    >
+      <WireImage
+        ratio="21:9"
+        label={HOME.featured.backdropLabel}
+        className="absolute inset-0 h-full border-0 opacity-40 [aspect-ratio:auto]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background: "linear-gradient(to right, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 55%)",
+        }}
+      />
+      <div className="pr-shell relative">
+        <div className="pr-container">
+          <WireLabel className="mb-6">Featured watch</WireLabel>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="order-1 lg:order-2 lg:col-span-7 lg:mr-[-24px] lg:w-[calc(100%+24px)]">
+              <WireImage
+                ratio="4:3"
+                label={HOME.featured.productLabel}
+                className="border-0 bg-transparent"
+              />
+            </div>
+            <div className="order-2 max-w-[480px] lg:order-1 lg:col-span-5">
+              <p className="text-caption text-electric-purple" style={{ letterSpacing: "0.12em" }}>
+                {HOME.featured.eyebrow}
+              </p>
+              <h2 className="text-h1 lg:text-display-l mt-4 text-white">{product.name}</h2>
+              <p className="text-body-l mt-6 max-w-[52ch] text-silver">{product.description}</p>
+              <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {specs.map((spec) => (
+                  <SpecChip key={spec} label={spec} />
+                ))}
+              </div>
+              <p className="text-h3 mt-6 text-platinum">{formatPHP(product.price)}</p>
+              <Link
+                to="/product/$slug"
+                params={{ slug: product.slug }}
+                className="pr-btn pr-btn-secondary mt-6 w-full lg:w-auto"
+              >
+                {HOME.featured.cta}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function MaterialsRail() {
   const railRef = useRef<HTMLDivElement>(null);
   const scrollBy = (dir: number) => {
