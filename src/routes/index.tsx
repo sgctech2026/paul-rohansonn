@@ -242,11 +242,11 @@ function Index() {
 
       {/* 05 */}
       <WireSection id="collection" label="Collection">
-        <div className="mb-10 flex items-end justify-between gap-6">
+        <div className="mb-10 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
           <WireHeading lines={1} width="240px" className="[&>div]:h-8 lg:[&>div]:h-10" />
           <Link
             to="/collection"
-            className="text-body shrink-0 border-b border-electric-purple pb-1 text-platinum"
+            className="text-body border-b border-electric-purple pb-1 text-platinum"
           >
             View all collections
           </Link>
