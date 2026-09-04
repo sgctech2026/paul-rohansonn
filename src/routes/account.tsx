@@ -24,7 +24,7 @@ function Page() {
   return (
     <div className="pr-shell">
       <div className="pr-container pt-24">
-        <div aria-hidden="true" className="grid grid-cols-1 gap-10 opacity-40 lg:grid-cols-12">
+        <div aria-hidden="true" tabIndex={-1} className="grid grid-cols-1 gap-10 opacity-25 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <ul className="flex flex-col">
               {NAV.map((label) => (

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
+import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
 import { ABOUT } from "@/content/about";
 
 export const Route = createFileRoute("/about")({
