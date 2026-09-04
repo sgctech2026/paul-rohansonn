@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
 import { FaqAccordionItem } from "@/components/FaqAccordion";
 import { HOME } from "@/content/home";
+import { PRODUCTS } from "@/data/products";
+import { formatPHP } from "@/context/cart";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
