@@ -686,7 +686,7 @@ function EmptyState({ onClear }: { onClear: () => void }) {
   return (
     <div className="flex flex-col items-center py-40 text-center">
       <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
-        <X size={24} className="text-ash" />
+        <SearchX size={32} strokeWidth={1.5} aria-hidden="true" className="text-ash" />
       </div>
       <h2 className="pr-heading text-h3 mt-8 text-platinum">{SHOP.empty.heading}</h2>
       <p className="text-body mt-3 text-silver">{SHOP.empty.body}</p>
