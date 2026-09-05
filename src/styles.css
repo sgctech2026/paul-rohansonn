@@ -480,7 +480,35 @@
 }
 .pr-hero-strip {
   animation: pr-hero-fade 400ms ease-out 500ms both;
+  background-color: color-mix(in srgb, var(--color-obsidian) 42%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
 }
+.pr-hero-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-obsidian) 55%, transparent) 0%,
+    transparent 100%
+  );
+}
+.pr-hero-strip > * {
+  position: relative;
+  z-index: 1;
+}
+.pr-hero-strip .pr-feat::before {
+  background-color: rgba(229, 229, 229, 0.14) !important;
+}
+@media (max-width: 768px) {
+  .pr-hero-strip {
+    background-color: color-mix(in srgb, var(--color-obsidian) 55%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pr-hero-content,
   .pr-hero-product,
