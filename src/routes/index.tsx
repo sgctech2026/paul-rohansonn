@@ -64,6 +64,8 @@ function FullBleedSection({
   );
 }
 
+const WARRANTY_ICONS: LucideIcon[] = [ShieldCheck, Truck, Headset, Wrench];
+
 const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldCheck];
 
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
@@ -90,7 +92,7 @@ function HeroFeatureStrip() {
                 i < 3 && "lg:pr-6",
               )}
             >
-              <FeatureIcon />
+              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
               <div>
                 <p className="text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
                   {f.title}
@@ -191,17 +193,16 @@ function Hero() {
   );
 }
 
-function SpecChip({ label }: { label: string }) {
+const SPEC_ICONS: LucideIcon[] = [RotateCw, Droplet, Diamond, Watch];
+
+function SpecChip({ label, Icon }: { label: string; Icon: LucideIcon }) {
   return (
     <div className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="relative h-8 w-8 shrink-0 border border-gunmetal"
+        className="flex h-8 w-8 shrink-0 items-center justify-center text-silver"
       >
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 32 32" aria-hidden="true">
-          <line x1="0" y1="0" x2="32" y2="32" stroke="#303030" strokeWidth="1" />
-          <line x1="32" y1="0" x2="0" y2="32" stroke="#303030" strokeWidth="1" />
-        </svg>
+        <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
       </span>
       <span className="text-caption text-platinum">{label}</span>
     </div>
@@ -253,8 +254,8 @@ function FeaturedWatch() {
               <h2 className="text-h1 lg:text-display-l mt-4 text-white">{product.name}</h2>
               <p className="text-body-l mt-6 max-w-[52ch] text-silver">{product.description}</p>
               <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {specs.map((spec) => (
-                  <SpecChip key={spec} label={spec} />
+                {specs.map((spec, i) => (
+                  <SpecChip key={spec} label={spec} Icon={SPEC_ICONS[i] ?? RotateCw} />
                 ))}
               </div>
               <p className="text-h3 mt-6 text-platinum">{formatPHP(product.price)}</p>
@@ -502,18 +503,18 @@ function Index() {
       <WireSection id="warranty-service" label="Warranty and service">
         <h2 className="text-h2 pr-heading mb-10">{HOME.warranty.heading}</h2>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {HOME.warranty.items.map((title) => (
+          {HOME.warranty.items.map((title, i) => {
+            const Icon = WARRANTY_ICONS[i] ?? ShieldCheck;
+            return (
             <div key={title}>
-              <span aria-hidden="true" className="relative block h-12 w-12 border border-gunmetal">
-                <svg className="h-full w-full" viewBox="0 0 48 48" aria-hidden="true">
-                  <line x1="0" y1="0" x2="48" y2="48" stroke="#303030" strokeWidth="1" />
-                  <line x1="48" y1="0" x2="0" y2="48" stroke="#303030" strokeWidth="1" />
-                </svg>
+              <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center text-silver">
+                <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
               </span>
               <h3 className="text-h3 mt-6">{title}</h3>
               <WireText lines={2} className="mt-4" />
             </div>
-          ))}
+            );
+          })}
         </div>
         <Link to="/warranty-service" className="pr-btn pr-btn-secondary mt-14">
           Warranty and service
