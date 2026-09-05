@@ -24,7 +24,8 @@ export function useReveal<T extends HTMLElement = HTMLElement>() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          // Also reveal sections that were scrolled past without ever intersecting.
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
             setShown(true);
             observer.disconnect();
           }
