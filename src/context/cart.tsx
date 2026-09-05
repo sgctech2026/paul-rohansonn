@@ -33,7 +33,7 @@ const STORAGE_KEY = "pr_cart";
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function formatPHP(value: number) {
-  return `₱${Math.round(value).toLocaleString("en-PH")}`;
+  return `₱${value.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {

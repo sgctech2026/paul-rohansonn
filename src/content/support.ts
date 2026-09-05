@@ -189,7 +189,7 @@ export const SUPPORT: SupportContent = {
             },
             {
               question: "Is cash on delivery available everywhere?",
-              answer: "It is available nationwide. A ₱500 handling fee applies.",
+              answer: "It is available nationwide. A ₱100.00 handling fee applies.",
             },
             {
               question: "Are prices inclusive of VAT?",
