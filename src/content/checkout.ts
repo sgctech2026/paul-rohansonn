@@ -38,8 +38,6 @@ export type CheckoutFlowContent = {
     sections: { items: string; shipping: string; estimatedDelivery: string };
     addressFallback: string;
     itemsFallback: string;
-    addressFallback: "No delivery address on this order.",
-    itemsFallback: "No items on this order.",
     statusHelper: string;
     trackOrder: string;
     continueShopping: string;
