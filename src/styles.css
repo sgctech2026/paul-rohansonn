@@ -501,7 +501,7 @@
   z-index: 1;
 }
 .pr-hero-strip .pr-feat::before {
-  background-color: rgba(229, 229, 229, 0.14) !important;
+  background-color: var(--color-gunmetal) !important;
 }
 @media (max-width: 768px) {
   .pr-hero-strip {
@@ -900,12 +900,8 @@
 .pr-announce {
   position: relative;
   overflow: hidden;
-  background-image: linear-gradient(
-    90deg,
-    var(--color-deep-purple) 0%,
-    var(--color-electric-purple) 50%,
-    var(--color-deep-purple) 100%
-  );
+  background-image: none;
+  background-color: #4b1d6b;
   height: 32px;
   transition: height var(--dur-base) var(--ease-out);
 }
