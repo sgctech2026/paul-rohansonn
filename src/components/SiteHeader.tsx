@@ -204,10 +204,17 @@ export function SiteHeader() {
             <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
               <ShoppingBag size={22} />
               {itemCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white">
+                <span
+                  key={`m-${bumpKey}`}
+                  className={cn(
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white",
+                    bumpKey > 0 && "pr-badge-pop",
+                  )}
+                >
                   {itemCount}
                 </span>
               )}
+
             </Link>
           </div>
         </div>
