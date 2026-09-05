@@ -223,7 +223,7 @@ function Hero() {
               "linear-gradient(to right, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.70) 34%, rgba(8,8,8,0) 58%)",
           }}
         />
-        <HeroProduct className="absolute bottom-[6%] right-[8%] top-[6%] w-[54%] xl:right-[10%] xl:w-[50%] min-[1440px]:right-[12%] min-[1440px]:w-[52%]" />
+        <HeroProduct className="pr-hero-product absolute" />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>

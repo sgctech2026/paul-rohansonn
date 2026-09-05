@@ -1134,3 +1134,29 @@ a:focus-visible > .pr-wordmark {
     transition: none;
   }
 }
+
+/* Hero product placement — desktop layered hero.
+   Right edge / width per breakpoint; widths reduced where the painted
+   cut-out would otherwise sit within 64px of the headline. */
+.pr-hero-product {
+  top: 6%;
+  bottom: 6%;
+}
+@media (min-width: 1024px) {
+  .pr-hero-product {
+    width: 46%;
+    right: 8%;
+  }
+}
+@media (min-width: 1280px) {
+  .pr-hero-product {
+    width: 50%;
+    right: 10%;
+  }
+}
+@media (min-width: 1440px) {
+  .pr-hero-product {
+    width: 48%;
+    right: 12%;
+  }
+}
