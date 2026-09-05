@@ -159,7 +159,18 @@ function Hero() {
               "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
           }}
         />
-        <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">{content}</div>
+        <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
+          <img
+            src={TEMP.watchMain}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="mx-auto h-auto w-[78vw] object-contain"
+          />
+          {content}
+        </div>
       </div>
 
       {/* Desktop / tablet: layered */}
@@ -179,6 +190,15 @@ function Hero() {
           style={{
             background: "linear-gradient(to right, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0) 58%)",
           }}
+        />
+        <img
+          src={TEMP.watchMain}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute bottom-[calc(88px+2%)] left-[52%] top-[8%] w-[46%] object-contain"
         />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
