@@ -25,12 +25,12 @@ export function collectionCount(slug: string) {
 export function CollectionTile({
   name,
   slug,
-  ratio = "16:9",
+  ratio = "4:3",
   index = 0,
 }: {
   name: string;
   slug: string;
-  ratio?: "16:9" | "3:2";
+  ratio?: "4:3" | "16:9" | "3:2";
   index?: number;
 }) {
   const count = collectionCount(slug);
@@ -39,6 +39,7 @@ export function CollectionTile({
     <Link to="/collection/$slug" params={{ slug }} className="group block">
       <WireImage
         ratio={ratio}
+        fill
         label={copy?.imageLabel ?? name}
         src={landscapeAt(index)}
         className="transition-colors duration-200 group-hover:border-electric-purple"

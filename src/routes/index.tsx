@@ -624,10 +624,11 @@ function Index() {
               key={c.slug}
               to="/collection/$slug"
               params={{ slug: c.slug }}
-              className="group pr-tile-press block"
+              className="group pr-tile-press flex flex-col"
             >
               <WireImage
-                ratio="4:5"
+                ratio="4:3"
+                fill
                 label={c.name}
                 src={
                   HOME.collection.tiles.indexOf(c) === 0
