@@ -624,7 +624,7 @@ function Index() {
               key={c.slug}
               to="/collection/$slug"
               params={{ slug: c.slug }}
-              className="group pr-tile-press flex flex-col"
+              className="group pr-tile-press flex h-full flex-col"
             >
               <WireImage
                 ratio="4:3"
@@ -639,7 +639,7 @@ function Index() {
               />
               <p className="pr-card-name text-body-l mt-4 inline-block text-pure-white">{c.name}</p>
               <p className="text-body mt-3 text-silver">{c.description}</p>
-              <span className="text-caption mt-3 inline-block border-b border-electric-purple pb-1 text-platinum">
+              <span className="text-caption mt-auto inline-block self-start border-b border-electric-purple pb-1 pt-3 text-platinum">
                 {HOME.collection.exploreLabel}
               </span>
             </Link>
