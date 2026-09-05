@@ -506,20 +506,33 @@ function Index() {
 
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:order-2 lg:col-span-7">
-            <WireImage ratio="3:2" label="Craftsmanship — exploded view" src={TEMP.watchParts} />
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-100">
+          <div className="lg:order-2 lg:col-span-58 lg:-mr-8">
+            <div className="bg-graphite">
+              <img
+                src={TEMP.watchParts}
+                alt="Exploded view of the case, movement, and crystal"
+                loading="lazy"
+                className="block h-auto w-full max-w-[1600px] object-contain object-center"
+              />
+            </div>
           </div>
-          <div className="lg:order-1 lg:col-span-5 lg:pt-24">
+          <div className="lg:order-1 lg:col-span-42">
             <h2 className="text-h2 pr-heading">{HOME.craftsmanship.heading}</h2>
             <p className="text-body-l mt-6 text-silver">{HOME.craftsmanship.body}</p>
-            <div className="mt-10 grid grid-cols-2 gap-6">
-              {HOME.craftsmanship.stats.map((stat) => (
-                <div key={stat.title}>
-                  <h3 className="text-h3">{stat.title}</h3>
-                  <p className="text-body mt-3 max-w-[40ch] text-silver">{stat.body}</p>
-                </div>
-              ))}
+            <div className="mt-10 flex flex-col gap-5">
+              {HOME.craftsmanship.features.map((f) => {
+                const Icon = CRAFT_ICONS[f.icon];
+                return (
+                  <div key={f.title} className="flex items-start gap-4">
+                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-silver" aria-hidden="true" />
+                    <div>
+                      <h3 className="text-body text-platinum">{f.title}</h3>
+                      <p className="text-caption mt-1 text-silver">{f.body}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
