@@ -129,16 +129,17 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="flex items-center gap-8">
+          <nav aria-label="Main" className="pr-nav flex items-center gap-8">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
+                data-active={isActive(item.to) ? "true" : undefined}
                 className={cn(
-                  "text-[14px] transition-colors duration-200 ease-out",
+                  "text-[14px]",
                   isActive(item.to)
                     ? "text-pure-white underline decoration-electric-purple decoration-1 underline-offset-[6px]"
-                    : "text-silver hover:text-platinum",
+                    : "pr-link text-silver hover:text-platinum",
                 )}
               >
                 {item.label}
@@ -159,12 +160,19 @@ export function SiteHeader() {
             <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
               <ShoppingBag size={24} />
               {itemCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white">
+                <span
+                  key={`d-${bumpKey}`}
+                  className={cn(
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white",
+                    bumpKey > 0 && "pr-badge-pop",
+                  )}
+                >
                   {itemCount}
                 </span>
               )}
             </Link>
           </div>
+
         </div>
 
         {/* Mobile */}
