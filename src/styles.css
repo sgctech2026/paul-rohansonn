@@ -874,7 +874,16 @@
     var(--color-electric-purple) 50%,
     var(--color-deep-purple) 100%
   );
+  height: 32px;
   transition: height var(--dur-base) var(--ease-out);
+}
+@media (min-width: 768px) {
+  .pr-announce {
+    height: 36px;
+  }
+}
+.pr-announce[data-collapsed="true"] {
+  height: 0;
 }
 .pr-announce-text {
   color: #fff;

@@ -104,7 +104,6 @@ export function SiteHeader() {
       {announceOpen && (
         <div
           className="pr-announce"
-          style={{ height: scrolled ? 0 : undefined }}
           data-collapsed={scrolled ? "true" : undefined}
         >
           <div className="relative flex h-8 items-center justify-center px-4 md:h-9 md:px-8">
