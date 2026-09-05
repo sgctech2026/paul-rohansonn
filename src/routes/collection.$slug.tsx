@@ -86,7 +86,7 @@ function Page() {
             </Link>
           </div>
           <div className="lg:col-span-7">
-            <WireImage ratio="4:5" label={DETAIL.featured.imageLabel} src={TEMP.portraitSide} />
+            <WireImage ratio="4:5" label={DETAIL.featured.imageLabel} src={TEMP.watchMain} />
           </div>
         </div>
       </WireSection>

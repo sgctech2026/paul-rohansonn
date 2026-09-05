@@ -409,7 +409,7 @@ function ProductView({ product }: { product: Product }) {
       <section className="pr-surface-wash pr-shell py-24">
         <div className="pr-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} src={TEMP.landscape2} />
+            <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} src={TEMP.watchParts} />
           </div>
           <div className="lg:col-span-6">
             <h2 className="pr-heading text-h2">{PRODUCT.movement.heading}</h2>
@@ -822,7 +822,7 @@ function CartDrawer({ onClose }: { onClose: () => void }) {
             items.map((i) => (
               <div key={i.id} className="flex gap-4 border-b border-hairline py-4">
                 <div className="w-16 shrink-0">
-                  <WireImage ratio="1:1" label={i.image} src={TEMP.portrait1} />
+                  <WireImage ratio="1:1" label={i.image} src={TEMP.watchMain} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-body text-pure-white">{i.name}</p>
