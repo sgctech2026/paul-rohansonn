@@ -1,6 +1,7 @@
 export type FooterLink = { label: string; href: string };
 
 export type FooterContent = {
+  tagline: string;
   newsletter: {
     heading: string;
     body: string;
@@ -13,7 +14,11 @@ export type FooterContent = {
   columns: { heading: string; links: FooterLink[] }[];
   social: { label: string; href: string }[];
   copyright: string;
+  paymentsLabel: string;
   payments: string[];
+  // These duplicate entries in the LEGAL column and point at the same
+  // stand-in destinations (/contact) until dedicated pages exist.
+  bottomLinks: FooterLink[];
   announcement: string;
 };
 
@@ -21,11 +26,12 @@ export type FooterContent = {
 // Cookie policy, Accessibility, Size guide, Shipping and delivery, and Returns
 // all point at /contact until dedicated pages exist.
 export const FOOTER: FooterContent = {
+  tagline: "Precision engineered for those who move differently.",
   newsletter: {
-    heading: "Join the list",
-    body: "New releases, limited runs, and nothing else.",
+    heading: "STAY IN THE LOOP",
+    body: "New releases, stories, and exclusive updates.",
     placeholder: "Email address",
-    button: "Join",
+    button: "SUBSCRIBE",
     success: "You are on the list.",
     error: "Enter a valid email address",
     consent: "We do not share your details.",
@@ -77,6 +83,12 @@ export const FOOTER: FooterContent = {
     { label: "X", href: "#" },
   ],
   copyright: "© 2026 Paul Rohanson. All rights reserved.",
-  payments: ["Visa", "Mastercard", "GCash", "Cash on delivery"],
+  paymentsLabel: "SECURE PAYMENT",
+  payments: ["Visa", "Mastercard", "GCash", "Cash on Delivery"],
+  bottomLinks: [
+    { label: "Privacy", href: "/contact" },
+    { label: "Terms", href: "/contact" },
+    { label: "Accessibility", href: "/contact" },
+  ],
   announcement: "Free insured shipping on orders over ₱200,000.",
 };
