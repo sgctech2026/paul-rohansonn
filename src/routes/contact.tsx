@@ -157,7 +157,7 @@ function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void;
   }
 
   return (
-    <section aria-label="Frequently asked questions" className="pr-section">
+    <section aria-label="Frequently asked questions" className="pr-surface-rich pr-section">
       <div className="pr-shell">
         <div className="pr-container">
           {/* Mobile chip row */}

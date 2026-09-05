@@ -46,7 +46,7 @@ function Page() {
         <WireImage ratio="21:9" label={ABOUT.fullBleed.imageLabel} />
       </section>
 
-      <WireSection id="about-philosophy" label="03 Philosophy">
+      <WireSection id="about-philosophy" label="03 Philosophy" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="text-h1 pr-heading">{ABOUT.philosophy.heading}</h2>
@@ -81,7 +81,7 @@ function Page() {
         </div>
       </WireSection>
 
-      <WireSection id="about-craft" label="05 Craftsmanship">
+      <WireSection id="about-craft" label="05 Craftsmanship" className="pr-surface-rich">
         <h2 className="text-h2 pr-heading">{ABOUT.craft.heading}</h2>
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
           {ABOUT.craft.items.map((item) => (
@@ -138,7 +138,7 @@ function Page() {
         </div>
       </WireSection>
 
-      <section aria-label="07 CTA" className="border-t border-hairline">
+      <section aria-label="07 CTA" className="pr-surface-wash border-t border-hairline">
         <div className="pr-shell py-24 lg:py-40">
           <div className="pr-container flex flex-col items-center text-center">
             <WireLabel className="mb-6">07 CTA</WireLabel>

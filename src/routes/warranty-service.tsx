@@ -108,7 +108,7 @@ function Intro() {
 
 function Coverage() {
   return (
-    <section aria-label="Coverage" className="pr-section">
+    <section aria-label="Coverage" className="pr-surface-rich pr-section">
       <div className="pr-shell">
         <div className="pr-container">
           <h2 className="text-h2 pr-heading">{W.coverage.heading}</h2>
@@ -209,7 +209,7 @@ function Process() {
 
 function Options() {
   return (
-    <section aria-label="Service options" className="pr-section pt-0">
+    <section aria-label="Service options" className="pr-surface-rich pr-section pt-0">
       <div className="pr-shell">
         <div className="pr-container">
           <h2 className="text-h2 pr-heading">{W.options.heading}</h2>
@@ -255,7 +255,7 @@ function Register() {
   ];
 
   return (
-    <section id="register" aria-label="Register your watch" className="border-y border-hairline bg-rich-black py-24">
+    <section id="register" aria-label="Register your watch" className="pr-surface-wash border-b border-hairline py-24">
       <div className="pr-shell">
         <div className="pr-container">
           <h2 className="text-h2 pr-heading">{W.register.heading}</h2>

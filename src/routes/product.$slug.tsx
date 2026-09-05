@@ -387,7 +387,7 @@ function ProductView({ product }: { product: Product }) {
       </section>
 
       {/* 04 SPECIFICATIONS */}
-      <section className="pr-shell mt-24 border-t border-hairline pt-16">
+      <section className="pr-surface-rich pr-shell mt-24 border-t border-hairline pt-16">
         <div className="pr-container">
           <h2 className="text-h2">Specifications</h2>
           <dl className="mt-8 grid grid-cols-1 gap-x-16 md:grid-cols-2">
@@ -405,7 +405,7 @@ function ProductView({ product }: { product: Product }) {
       </section>
 
       {/* 05 MOVEMENT */}
-      <section className="pr-shell py-24">
+      <section className="pr-surface-wash pr-shell py-24">
         <div className="pr-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} />
@@ -446,7 +446,7 @@ function ProductView({ product }: { product: Product }) {
       </section>
 
       {/* 07 DIMENSIONS */}
-      <section className="pr-shell pb-24">
+      <section className="pr-surface-rich pr-shell pb-24">
         <div className="pr-container">
           <h2 className="pr-heading text-h2">{PRODUCT.dimensions.heading}</h2>
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -492,7 +492,7 @@ function ProductView({ product }: { product: Product }) {
       </section>
 
       {/* 09 REVIEWS */}
-      <section className="pr-shell pb-24">
+      <section className="pr-surface-rich pr-shell pb-24">
         <div className="pr-container">
           <h2 className="pr-heading text-h2">{PRODUCT.reviews.heading}</h2>
 
