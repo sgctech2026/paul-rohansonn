@@ -254,6 +254,8 @@
 
   /* ---- Controls ---- */
   .pr-btn {
+    text-transform: var(--heading-transform);
+    letter-spacing: 0.06em;
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -992,25 +994,14 @@ a:focus-visible > .pr-wordmark {
 /* ---- Footer newsletter block ---- */
 .pr-news-block {
   position: relative;
-  border: 1px solid rgba(122, 63, 176, 0.3);
+  border: 1px solid rgba(122, 63, 176, 0.2);
   border-radius: 2px;
   padding: 24px;
-  background: radial-gradient(
-    ellipse 140% 120% at 50% 0%,
-    rgba(75, 29, 107, 0.28) 0%,
-    rgba(75, 29, 107, 0.1) 50%,
-    transparent 80%
-  );
+  background: none;
 }
 @media (min-width: 768px) {
   .pr-news-block {
     padding: 32px;
-    background: radial-gradient(
-      ellipse 120% 140% at 70% 30%,
-      rgba(75, 29, 107, 0.28) 0%,
-      rgba(75, 29, 107, 0.1) 50%,
-      transparent 80%
-    );
   }
 }
 @media (min-width: 1280px) {

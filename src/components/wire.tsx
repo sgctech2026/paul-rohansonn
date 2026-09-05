@@ -136,7 +136,10 @@ export function WireText({
   );
 }
 
+const SHOW_WIRE_LABELS = import.meta.env["VITE_SHOW_WIRE_LABELS"] === "true";
+
 export function WireLabel({ children, className }: { children: ReactNode; className?: string }) {
+  if (!SHOW_WIRE_LABELS) return null;
   return <p className={cn("text-[13px] leading-5 text-ash", className)}>[{children}]</p>;
 }
 
