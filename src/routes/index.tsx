@@ -91,6 +91,9 @@ function HeroFeatureStrip() {
   );
 }
 
+const HERO_IMAGE =
+  "https://paulrohanson.b-cdn.net/Home/ChatGPT%20Image%20Sep%205%2C%202026%2C%2009_23_04%20AM.webp";
+
 function Hero() {
   const content = (
     <div className="pr-hero-content max-w-[400px] xl:max-w-[460px]">
