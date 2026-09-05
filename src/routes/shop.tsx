@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SHOP } from "@/content/shop";
 import { ProductCard } from "@/components/ProductCard";
 import { cn } from "@/lib/utils";

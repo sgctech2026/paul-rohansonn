@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { Search as SearchIcon, X } from "lucide-react";
+import { Search as SearchIcon, SearchX, X } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
 import { MISC } from "@/content/misc";

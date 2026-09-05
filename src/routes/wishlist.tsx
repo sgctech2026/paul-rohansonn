@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { X } from "lucide-react";
+import { Heart, X } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
 import { useCart } from "@/context/cart";
