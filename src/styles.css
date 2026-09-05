@@ -1194,11 +1194,11 @@ a:focus-visible > .pr-wordmark {
 /* Hero headline + atmospheric wash */
 .pr-hero-glow {
   position: absolute;
-  inset: -20% -10%;
+  inset: -60% -70%;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 90% 120% at 20% 45%,
-    rgba(122, 63, 176, 0.16) 0%,
+    ellipse 60% 60% at 35% 50%,
+    rgba(122, 63, 176, 0.14) 0%,
     transparent 70%
   );
 }
