@@ -54,10 +54,11 @@ export function WireImage({
           loading={eager ? "eager" : "lazy"}
           {...(eager ? { fetchPriority: "high" as const } : {})}
           onError={() => setFailed(true)}
-          className={cn("absolute inset-0 h-full w-full object-cover", imgClassName)}
+          className={cn("pr-img absolute inset-0 h-full w-full object-cover", imgClassName)}
           style={{ objectPosition }}
         />
       ) : (
+
         <>
           <svg
             aria-hidden="true"
