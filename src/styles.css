@@ -73,6 +73,23 @@
   --heading-transform: uppercase;
 }
 
+/* ── Interaction / motion system ──────────────────────────────────
+ * Violet is what the site does when touched, not what it looks like
+ * at rest. These glows are the only shadows on the site and only ever
+ * appear on hover, focus, drag or active states.
+ */
+:root {
+  --violet-glow-soft: 0 0 24px rgba(122, 63, 176, 0.18);
+  --violet-glow-hard: 0 0 32px rgba(122, 63, 176, 0.32);
+  --violet-line: rgba(122, 63, 176, 0.45);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+}
+
+
+
 
 @layer base {
   * {
