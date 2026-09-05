@@ -1317,10 +1317,6 @@ a:focus-visible > .pr-wordmark {
   transition: background 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.pr-promise-card * {
-  color: inherit;
-}
-
 .pr-promise-card:hover {
   border-color: rgba(122, 63, 176, 0.45);
   background: linear-gradient(
