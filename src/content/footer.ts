@@ -83,6 +83,12 @@ export const FOOTER: FooterContent = {
     { label: "X", href: "#" },
   ],
   copyright: "© 2026 Paul Rohanson. All rights reserved.",
-  payments: ["Visa", "Mastercard", "GCash", "Cash on delivery"],
+  paymentsLabel: "SECURE PAYMENT",
+  payments: ["Visa", "Mastercard", "GCash", "Cash on Delivery"],
+  bottomLinks: [
+    { label: "Privacy", href: "/contact" },
+    { label: "Terms", href: "/contact" },
+    { label: "Accessibility", href: "/contact" },
+  ],
   announcement: "Free insured shipping on orders over ₱200,000.",
 };
