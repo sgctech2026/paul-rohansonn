@@ -208,18 +208,19 @@ export const SUPPORT: SupportContent = {
       button: "Send message",
       success: { heading: "Message sent", body: "We reply within one business day." },
     },
+    // Stand-in contact details — pending confirmed hours, telephone line, and boutique address.
     clientCare: {
       heading: "Client care",
       values: {
-        Hours: "Monday to Saturday, 9am to 6pm",
-        Telephone: "+63 XXX XXX XXXX",
-        Email: "care@[domain]",
+        Hours: "Monday to Saturday, 9:00 to 18:00",
+        Telephone: "+63 900 000 0000",
+        Email: "care@paulrohanson.com",
         "Response time": "Within one business day",
       },
     },
     boutique: {
       heading: "Boutique",
-      address: "[Boutique address to be supplied]",
+      address: "Address to be confirmed",
       mapLabel: "Map — dark-mode street map, single marker, no labels",
     },
     social: {

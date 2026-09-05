@@ -17,7 +17,7 @@ export type ProductContent = {
   reviews: {
     heading: string;
     summary: string;
-    items: { title: string; body: string }[];
+    items: { title: string; body: string; author: string }[];
     button: string;
   };
   related: { heading: string };
@@ -85,14 +85,17 @@ export const PRODUCT: ProductContent = {
       {
         title: "Better in person",
         body: "Photos do not do the finishing justice. The case edges are sharp and the dial has real depth in daylight.",
+        author: "Michael D.",
       },
       {
         title: "Comfortable for daily wear",
         body: "Sits flat and does not catch on a cuff. I have worn it every day for two months.",
+        author: "Andrea L.",
       },
       {
         title: "Solid buy",
         body: "Arrived quickly and well packed. Keeping good time so far.",
+        author: "Rafael S.",
       },
     ],
     button: "Load more reviews",

@@ -16,7 +16,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
+import { WireImage, WireLabel, WireSection } from "@/components/wire";
 import { FaqAccordionItem } from "@/components/FaqAccordion";
 import { HOME } from "@/content/home";
 import { PRODUCTS } from "@/data/products";

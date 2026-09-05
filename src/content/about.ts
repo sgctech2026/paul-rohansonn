@@ -12,7 +12,7 @@ export type AboutContent = {
   identity: {
     heading: string;
     logos: string[];
-    typography: string[];
+    typography: { label: string; specimen: string }[];
     palette: string[];
   };
   cta: { heading: string; body: string; button: string };
@@ -79,7 +79,11 @@ export const ABOUT: AboutContent = {
   identity: {
     heading: "The mark",
     logos: ["Monogram", "Wordmark", "Lockup"],
-    typography: ["Display", "Body", "Caption"],
+    typography: [
+      { label: "Display", specimen: "Built to outlast the moment" },
+      { label: "Body", specimen: "Mechanical watches, made to be worn every day." },
+      { label: "Caption", specimen: "Reference PR-A01 — steel, 38mm" },
+    ],
     palette: ["Obsidian", "Rich Black", "Graphite", "Gunmetal", "Silver", "Platinum"],
   },
   cta: {

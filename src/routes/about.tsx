@@ -117,10 +117,10 @@ function Page() {
           </div>
           <div className="space-y-6">
             {ABOUT.identity.typography.map((row) => (
-              <div key={row} className="flex items-center gap-6">
-                <span className="w-24 shrink-0 text-caption text-silver">{row}</span>
+              <div key={row.label} className="flex items-center gap-6">
+                <span className="w-24 shrink-0 text-caption text-silver">{row.label}</span>
                 <div className="flex-1">
-                  <WireText lines={1} className="[&>div]:h-4" />
+                  <p className="text-body text-platinum">{row.specimen}</p>
                 </div>
               </div>
             ))}
