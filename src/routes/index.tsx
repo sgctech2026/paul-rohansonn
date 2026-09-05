@@ -119,13 +119,17 @@ function Hero() {
   );
 
   return (
-    <section id="hero" aria-label="Hero" className="relative w-full overflow-x-clip">
+    <section id="hero" aria-label="Hero" className="relative w-full overflow-x-clip bg-obsidian">
       {/* Mobile / small tablet: stacked */}
-      <div className="relative min-h-[70vh] w-full lg:hidden">
-        <WireImage
-          ratio="21:9"
-          label={HOME.hero.backgroundLabel}
-          className="absolute inset-0 h-full border-0 ![aspect-ratio:auto]"
+      <div className="relative min-h-[70vh] w-full bg-obsidian lg:hidden">
+        <img
+          src={HERO_IMAGE}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[center_top] md:object-[center_right]"
         />
         <div
           aria-hidden="true"
@@ -135,30 +139,20 @@ function Hero() {
               "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
           }}
         />
-        <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
-          <WireImage
-            ratio="3:4"
-            label={HOME.hero.productLabel}
-            className="pr-hero-product w-[88vw] self-center border-0 bg-transparent md:w-[78vw]"
-          />
-          {content}
-        </div>
+        <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">{content}</div>
       </div>
 
       {/* Desktop / tablet: layered */}
-      <div className="relative hidden h-[78vh] max-h-[860px] min-h-[640px] w-full lg:block">
-        <WireImage
-          ratio="21:9"
-          label={HOME.hero.backgroundLabel}
-          className="absolute inset-0 h-full border-0 ![aspect-ratio:auto]"
+      <div className="relative hidden h-[78vh] max-h-[860px] min-h-[640px] w-full bg-obsidian lg:block">
+        <img
+          src={HERO_IMAGE}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[center_right]"
         />
-        <div aria-hidden="true" className="absolute bottom-[22%] left-[8%] w-[36%] opacity-85">
-          <WireImage
-            ratio="16:9"
-            label={HOME.hero.midLabel}
-            className="border-0 bg-transparent"
-          />
-        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0"
@@ -166,16 +160,12 @@ function Hero() {
             background: "linear-gradient(to right, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0) 58%)",
           }}
         />
-        <WireImage
-          ratio="3:4"
-          label={HOME.hero.productLabel}
-          className="pr-hero-product absolute bottom-[8%] left-[50%] top-[8%] w-[52%] border-0 bg-transparent ![aspect-ratio:auto] lg:left-[54%] lg:w-[46%]"
-        />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>
         <HeroFeatureStrip />
       </div>
+
 
       <div className="lg:hidden">
         <HeroFeatureStrip />
