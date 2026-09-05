@@ -836,3 +836,115 @@
 .pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(4) { transition-delay: 210ms; }
 .pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(5) { transition-delay: 280ms; }
 .pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(n + 6) { transition-delay: 350ms; }
+
+/* ---- Global header presence ---- */
+.pr-header-bar {
+  position: relative;
+  transition:
+    height var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+/* Ambient wash sits above the fill, below content */
+.pr-header-rest::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 200% at 50% 0%,
+    rgba(75, 29, 107, 0.14) 0%,
+    transparent 70%
+  );
+  opacity: 1;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.pr-header-rest[data-wash="bright"]::before {
+  opacity: 1.4;
+}
+/* Lit edge instead of a hairline border */
+.pr-header-rest::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(122, 63, 176, 0.5) 50%,
+    transparent 100%
+  );
+}
+.pr-header-rest > * {
+  position: relative;
+  z-index: 1;
+}
+.pr-announce {
+  position: relative;
+  background-color: var(--color-rich-black);
+}
+.pr-announce::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(122, 63, 176, 0.25) 50%,
+    transparent 100%
+  );
+}
+.pr-announce-x {
+  color: var(--color-ash);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.pr-announce-x:hover {
+  color: var(--color-platinum);
+}
+.pr-wordmark {
+  color: var(--color-platinum);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover > .pr-wordmark,
+a:focus-visible > .pr-wordmark {
+  color: var(--color-pure-white);
+}
+/* Icon buttons: contained violet disc on hover */
+.pr-icon-btn {
+  position: relative;
+}
+.pr-icon-btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 32px;
+  width: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 9999px;
+  background: rgba(122, 63, 176, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.pr-icon-btn:hover::before,
+.pr-icon-btn:focus-visible::before {
+  opacity: 1;
+}
+.pr-icon-btn > * {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-header-bar,
+  .pr-header-rest::before,
+  .pr-icon-btn::before,
+  .pr-wordmark,
+  .pr-announce-x {
+    transition: none !important;
+  }
+}
