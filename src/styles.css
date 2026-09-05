@@ -1165,32 +1165,113 @@ a:focus-visible > .pr-wordmark {
   }
 }
 
-/* Hero product placement — desktop layered hero.
-   Right edge / width per breakpoint; the product sits inside the top and
-   bottom visual margins rather than breaking them. */
+/* Hero product placement — desktop layered hero. */
 .pr-hero-product {
-  top: 14%;
-  bottom: 14%;
+  top: 10%;
+  bottom: 4%;
+  z-index: 3;
 }
 @media (min-width: 1024px) {
   .pr-hero-product {
     width: 46%;
     right: 8%;
-    top: 16%;
-    bottom: 16%;
   }
 }
 @media (min-width: 1280px) {
   .pr-hero-product {
-    width: 44%;
-    right: 10%;
-    top: 14%;
-    bottom: 14%;
+    width: 46%;
+    right: 8%;
   }
 }
 @media (min-width: 1440px) {
   .pr-hero-product {
-    width: 42%;
-    right: 12%;
+    width: 46%;
+    right: 8%;
   }
 }
+
+/* Hero background image tone-down */
+.pr-hero-bg {
+  filter: brightness(0.88) saturate(0.96);
+}
+
+/* Hero headline + atmospheric wash */
+.pr-hero-glow {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 90% 120% at 20% 45%,
+    rgba(122, 63, 176, 0.16) 0%,
+    transparent 70%
+  );
+}
+@media (min-width: 1024px) {
+  .pr-hero-h1 {
+    font-size: 84px;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+}
+.pr-hero-h1 .pr-hero-h1-accent {
+  color: var(--color-electric-purple);
+  opacity: 0.92;
+}
+
+/* Hero CTA — outline variant, this hero only */
+.pr-hero-cta {
+  background: transparent;
+  border: 1px solid var(--color-deep-purple);
+  color: var(--color-platinum);
+  height: 52px;
+  padding-inline: 32px;
+  transition:
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pr-hero-cta .pr-hero-cta-chev {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pr-hero-cta:hover {
+  border-color: var(--color-electric-purple);
+  background-color: rgba(122, 63, 176, 0.1);
+  box-shadow: 0 0 24px rgba(122, 63, 176, 0.22);
+}
+.pr-hero-cta:hover .pr-hero-cta-chev {
+  transform: translateX(4px);
+}
+.pr-hero-cta:active {
+  transform: scale(0.97);
+}
+.pr-hero-cta:focus-visible {
+  outline: 2px solid var(--color-focus, var(--color-electric-purple));
+  outline-offset: 2px;
+}
+
+/* Feature strip refinements */
+.pr-feat {
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+.pr-feat:hover {
+  background-color: rgba(122, 63, 176, 0.06);
+}
+.pr-feat:hover .pr-feat-title,
+.pr-feat:hover .pr-feat-icon {
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-hero-cta,
+  .pr-hero-cta .pr-hero-cta-chev,
+  .pr-feat {
+    transition: none;
+  }
+  .pr-hero-cta:active {
+    transform: none;
+  }
+}
+
