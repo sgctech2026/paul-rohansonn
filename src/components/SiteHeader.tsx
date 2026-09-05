@@ -226,7 +226,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
+          className="pr-drawer fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
         >
           <div className="flex items-center justify-between">
             <Logo className="w-[120px]" />
@@ -240,18 +240,20 @@ export function SiteHeader() {
             </button>
           </div>
           <nav aria-label="Mobile" className="mt-8 flex flex-col">
-            {NAV.map((item) => (
+            {NAV.map((item, i) => (
               <Link
                 key={item.to}
                 to={item.to}
+                style={{ animationDelay: `${i * 40}ms` }}
                 className={cn(
-                  "text-h3 border-b border-hairline py-4",
+                  "pr-drawer-item text-h3 border-b border-hairline py-4",
                   isActive(item.to) ? "text-pure-white" : "text-silver",
                 )}
               >
                 {item.label}
               </Link>
             ))}
+
             <div className="mt-6 flex flex-col border-t border-hairline pt-6">
               <Link to="/account" className="py-3 text-body text-silver">
                 Account
