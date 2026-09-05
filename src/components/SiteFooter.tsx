@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import { Check, ChevronDown, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { FOOTER, type FooterLink } from "@/content/footer";
@@ -92,25 +92,28 @@ export function SiteFooter() {
               <p className="mt-6 max-w-[34ch] text-body text-silver">{FOOTER.tagline}</p>
             </div>
 
-            <div className="md:text-right">
+            <div className="pr-news-block">
               <h2
                 className="text-h3 tracking-[0.06em] text-pure-white"
-                style={{ fontFamily: "Archivo, sans-serif" }}
+                style={{ fontFamily: "Archivo, sans-serif", fontWeight: 600, lineHeight: 1.2 }}
               >
                 {FOOTER.newsletter.heading}
               </h2>
               <p className="text-caption mt-2 text-silver">{FOOTER.newsletter.body}</p>
 
               {joined ? (
-                <p className="mt-6 text-body text-platinum">{FOOTER.newsletter.success}</p>
+                <p className="pr-news-success mt-6 flex items-center gap-2 text-body text-pure-white">
+                  <Check size={16} aria-hidden className="text-success" />
+                  {FOOTER.newsletter.success}
+                </p>
               ) : (
                 <form
-                  className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-end"
+                  className="mt-6 flex flex-col gap-4 xl:flex-row xl:items-end"
                   onSubmit={onSubmit}
                   noValidate
                   aria-label="Newsletter signup"
                 >
-                  <div className="w-full md:max-w-[280px]">
+                  <div className="w-full xl:max-w-[280px]">
                     <label htmlFor="footer-email" className="sr-only">
                       {FOOTER.newsletter.placeholder}
                     </label>
@@ -122,10 +125,10 @@ export function SiteFooter() {
                       aria-invalid={error ? true : undefined}
                       aria-describedby={error ? "footer-email-error" : undefined}
                       placeholder={FOOTER.newsletter.placeholder}
-                      className="pr-input h-12 w-full"
+                      className="pr-input pr-news-input h-12 w-full"
                     />
                   </div>
-                  <button type="submit" className="pr-btn pr-btn-primary h-12 w-full md:w-auto">
+                  <button type="submit" className="pr-btn pr-btn-violet w-full xl:w-auto">
                     {FOOTER.newsletter.button}
                   </button>
                 </form>
@@ -140,6 +143,7 @@ export function SiteFooter() {
                 <p className="mt-2 text-[11px] leading-4 text-ash">{FOOTER.newsletter.consent}</p>
               )}
             </div>
+
           </div>
 
           {/* 2. Navigation — desktop / tablet columns */}
