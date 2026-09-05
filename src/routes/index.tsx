@@ -489,30 +489,38 @@ function Index() {
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
         <div className="flex flex-col items-center py-2 lg:py-8">
-          <h2 className="text-h2 pr-heading text-center">{HOME.craftsmanship.heading}</h2>
+          <img
+            src="https://paulrohanson.b-cdn.net/Home/watchmainviolet(parts).jpg"
+            alt="Exploded view of the case, movement, and crystal"
+            loading="lazy"
+            decoding="async"
+            className="pr-craft-image mb-12 block border-0 bg-transparent object-contain"
+            style={{ objectPosition: "center" }}
+          />
+          <h2 className="text-h2 pr-heading text-center text-white">{HOME.craftsmanship.heading}</h2>
           <p className="text-body-l mx-auto mt-5 max-w-[60ch] text-center text-silver">
             {HOME.craftsmanship.body}
           </p>
-          <div className="mt-12 grid w-full grid-cols-1 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
-            {HOME.craftsmanship.features.map((f, i) => {
+          <div className="pr-craft-grid mt-12 grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {HOME.craftsmanship.features.map((f) => {
               const Icon = CRAFT_ICONS[f.icon];
               return (
                 <div
                   key={f.title}
-                  className={cn(
-                    "relative flex items-start gap-4 px-0 sm:flex-col sm:items-center sm:gap-3 sm:px-6 sm:text-center",
-                    i > 0 &&
-                      "sm:before:absolute sm:before:bottom-4 sm:before:left-0 sm:before:top-4 sm:before:w-px sm:before:bg-hairline",
-                    i === 2 && "lg:before:block sm:before:hidden",
-                  )}
+                  className="pr-promise-card pr-craft-card flex h-full items-start gap-4 sm:flex-col sm:items-center sm:gap-0 sm:text-center"
                 >
                   <Icon
-                    className="mt-0.5 h-7 w-7 shrink-0 text-silver sm:mt-0"
+                    className="pr-craft-icon mt-0.5 h-7 w-7 shrink-0 text-silver sm:mt-0"
                     aria-hidden="true"
                   />
                   <div className="sm:contents">
-                    <h3 className="text-caption text-platinum">{f.title}</h3>
-                    <p className="mt-1 max-w-[22ch] text-[12px] leading-[18px] text-silver sm:mt-0">
+                    <h3
+                      className="text-caption text-platinum sm:mt-4"
+                      style={{ letterSpacing: "0.06em" }}
+                    >
+                      {f.title}
+                    </h3>
+                    <p className="mt-2 max-w-[24ch] text-[12px] leading-[18px] text-silver">
                       {f.body}
                     </p>
                   </div>
@@ -522,6 +530,7 @@ function Index() {
           </div>
         </div>
       </WireSection>
+
 
 
       {/* 05 */}
