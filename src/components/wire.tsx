@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useReveal } from "@/hooks/use-reveal";
+
 
 export type WireRatio = "1:1" | "4:5" | "4:3" | "3:4" | "3:2" | "16:9" | "21:9" | "9:16";
 
