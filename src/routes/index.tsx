@@ -734,24 +734,25 @@ function Index() {
 function FinalCta() {
   const { ref, shown } = useReveal<HTMLDivElement>();
   return (
-      <section
-        id="final-cta"
-        aria-label="Final call to action"
-        className="pr-section pr-surface-wash"
-      >
-        <div className="pr-shell">
-          <div ref={ref} data-shown={shown} className="pr-container pr-in text-center">
-            <WireLabel className="mb-10">Final CTA</WireLabel>
-            <h2 className="text-h1 pr-heading lg:text-display-l">{HOME.finalCta.heading}</h2>
-            <p className="text-body-l mx-auto mt-6 max-w-[52ch] text-silver">{HOME.finalCta.body}</p>
-            <div className="mt-10">
-              <Link to="/shop" className="pr-btn pr-btn-primary">
-                {HOME.finalCta.cta}
-              </Link>
-            </div>
+    <section
+      id="final-cta"
+      aria-label="Final call to action"
+      className="pr-cta-section bg-obsidian"
+    >
+      <div className="pr-shell">
+        <div ref={ref} data-shown={shown} className="pr-cta-card text-center">
+          <h2 className="text-h1 pr-heading text-pure-white lg:text-display-l">
+            {HOME.finalCta.heading}
+          </h2>
+          <p className="text-body-l mx-auto mt-5 max-w-[52ch] text-silver">{HOME.finalCta.body}</p>
+          <div className="mt-10">
+            <Link to="/shop" className="pr-btn pr-btn-primary">
+              {HOME.finalCta.cta}
+            </Link>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 }
 

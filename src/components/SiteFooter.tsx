@@ -128,7 +128,7 @@ export function SiteFooter() {
                       className="pr-input pr-news-input h-12 w-full"
                     />
                   </div>
-                  <button type="submit" className="pr-btn pr-btn-violet w-full xl:w-auto">
+                  <button type="submit" className="pr-btn pr-btn-primary h-12 w-full xl:w-auto">
                     {FOOTER.newsletter.button}
                   </button>
                 </form>
