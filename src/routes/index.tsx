@@ -22,6 +22,7 @@ import { HOME } from "@/content/home";
 import { PRODUCTS } from "@/data/products";
 import { formatPHP } from "@/context/cart";
 import { cn } from "@/lib/utils";
+import { TEMP, portraitAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -227,6 +228,8 @@ function FeaturedWatch() {
       <WireImage
         ratio="21:9"
         label={HOME.featured.backdropLabel}
+        src={TEMP.heroBg}
+        decorative
         className="absolute inset-0 h-full border-0 opacity-40 [aspect-ratio:auto]"
       />
       <div
@@ -244,6 +247,7 @@ function FeaturedWatch() {
               <WireImage
                 ratio="4:3"
                 label={HOME.featured.productLabel}
+                src={TEMP.portraitSide}
                 className="border-0 bg-transparent"
               />
             </div>
@@ -308,7 +312,7 @@ function MaterialsRail() {
       >
         {HOME.materials.captions.map((caption, i) => (
           <div key={caption} className="w-[240px] shrink-0 snap-start md:w-[320px]">
-            <WireImage ratio="1:1" label={`Material 0${i + 1}`} />
+            <WireImage ratio="1:1" label={`Material 0${i + 1}`} src={portraitAt(i)} />
             <p className="text-caption mt-4 text-silver">{caption}</p>
             <WireText lines={2} className="mt-3" />
           </div>
@@ -395,7 +399,7 @@ function Index() {
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <WireImage ratio="3:2" label="Craftsmanship — movement assembly" />
+            <WireImage ratio="3:2" label="Craftsmanship — movement assembly" src={TEMP.landscape1} />
           </div>
           <div className="lg:col-span-5 lg:pt-24">
             <h2 className="text-h2 pr-heading">{HOME.craftsmanship.heading}</h2>
@@ -434,6 +438,7 @@ function Index() {
               <WireImage
                 ratio="4:5"
                 label={c.name}
+                src={portraitAt(HOME.collection.tiles.indexOf(c))}
                 className="transition-colors duration-150 ease-out group-hover:border-electric-purple"
               />
               <p className="text-body-l mt-4 text-pure-white">{c.name}</p>
@@ -448,7 +453,7 @@ function Index() {
 
       {/* 06 */}
       <FullBleedSection id="heritage" label="Heritage" className="pr-surface-wash">
-        <WireImage ratio="16:9" label="Heritage — motorsport archive" />
+        <WireImage ratio="16:9" label="Heritage — motorsport archive" src={TEMP.landscapeSide} />
         <div className="pr-shell mt-14 text-center">
           <h2 className="text-h2 pr-heading">{HOME.heritage.heading}</h2>
           <p className="text-body-l mx-auto mt-6 max-w-[60ch] text-silver">{HOME.heritage.body}</p>
@@ -471,11 +476,12 @@ function Index() {
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
-          <WireImage ratio="4:5" label="On the wrist 01" />
-          <WireImage ratio="9:16" label="On the wrist 02" className="lg:mt-14" />
+          <WireImage ratio="4:5" label="On the wrist 01" src={TEMP.portrait1} />
+          <WireImage ratio="9:16" label="On the wrist 02" src={TEMP.portraitSide} className="lg:mt-14" />
           <WireImage
             ratio="4:5"
             label="On the wrist 03"
+            src={TEMP.portrait2}
             className="col-span-2 lg:col-span-1 lg:mt-28"
           />
         </div>
@@ -487,7 +493,7 @@ function Index() {
       {/* 10 */}
       <FullBleedSection id="limited-edition" label="Limited edition" className="pr-surface-wash-strong">
         <div className="relative">
-          <WireImage ratio="21:9" label="Limited edition — hero" />
+          <WireImage ratio="21:9" label="Limited edition — hero" src={TEMP.heroBg} />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
             <h2 className="text-h1 pr-heading lg:text-display-l">{HOME.limited.heading}</h2>
             <p className="text-body-l mx-auto mt-6 max-w-[48ch] text-silver">{HOME.limited.body}</p>

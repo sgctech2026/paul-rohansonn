@@ -5,6 +5,7 @@ import { formatPHP } from "@/context/cart";
 import { COLLECTIONS, PRODUCTS } from "@/data/products";
 import { COLLECTIONS_CONTENT } from "@/content/collections";
 import { CollectionTile } from "./collection.index";
+import { TEMP, portraitAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/collection/$slug")({
   head: () => ({
@@ -50,7 +51,7 @@ function Page() {
           <WireLabel className="pt-8">01 Collection hero</WireLabel>
         </div>
         <div className="relative mt-6 h-[70vh] w-full overflow-hidden">
-          <WireImage ratio="21:9" label={copy.heroImageLabel} className="h-full" />
+          <WireImage ratio="21:9" label={copy.heroImageLabel} src={TEMP.heroBg} className="h-full" />
           <div className="absolute bottom-10 left-10 right-10 max-w-[720px]">
             <nav aria-label="Breadcrumb" className="text-caption text-silver">
               <Link to="/" className="hover:text-platinum">
@@ -85,7 +86,7 @@ function Page() {
             </Link>
           </div>
           <div className="lg:col-span-7">
-            <WireImage ratio="4:5" label={DETAIL.featured.imageLabel} />
+            <WireImage ratio="4:5" label={DETAIL.featured.imageLabel} src={TEMP.portraitSide} />
           </div>
         </div>
       </WireSection>
@@ -98,8 +99,8 @@ function Page() {
           </span>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-3">
-          {items.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+          {items.map((p, i) => (
+            <ProductCard key={p.slug} product={p} index={i} />
           ))}
         </div>
       </WireSection>
@@ -107,7 +108,7 @@ function Page() {
       <WireSection id="collection-story" label="04 Collection story">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <WireImage ratio="3:2" label={copy.storyImageLabel} />
+            <WireImage ratio="3:2" label={copy.storyImageLabel} src={TEMP.landscape2} />
           </div>
           <div className="lg:col-span-5 lg:mt-24">
             <h2 className="text-h1 pr-heading">{DETAIL.story.heading}</h2>
@@ -119,9 +120,9 @@ function Page() {
       <WireSection id="collection-details" label="05 Design details" className="pr-surface-rich">
         <h2 className="text-h2 pr-heading">{DETAIL.details.heading}</h2>
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
-          {copy.details.map((d) => (
+          {copy.details.map((d, i) => (
             <div key={d.title}>
-              <WireImage ratio="1:1" label={d.imageLabel} />
+              <WireImage ratio="1:1" label={d.imageLabel} src={portraitAt(i)} />
               <h3 className="text-h3 mt-6">{d.title}</h3>
               <p className="text-body mt-4 text-silver">{d.body}</p>
             </div>
@@ -132,9 +133,9 @@ function Page() {
       <WireSection id="collection-related" label="06 Other collections">
         <h2 className="text-h2 pr-heading">{DETAIL.related.heading}</h2>
         <div className="mt-12 flex gap-8 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible">
-          {others.map((c) => (
+          {others.map((c, i) => (
             <div key={c.slug} className="w-[280px] shrink-0 lg:w-auto">
-              <CollectionTile name={c.name} slug={c.slug} ratio="3:2" />
+              <CollectionTile name={c.name} slug={c.slug} ratio="3:2" index={i} />
             </div>
           ))}
         </div>

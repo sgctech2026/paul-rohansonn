@@ -3,6 +3,7 @@ import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage, WireText } from "@/components/wire";
 import { formatPHP, type CartItem } from "@/context/cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
+import { TEMP } from "@/data/temp-images";
 
 const CONFIRMATION = CHECKOUT_FLOW.confirmation;
 
@@ -83,7 +84,7 @@ function Page() {
               {items.length === 0 ? (
                 <li className="flex items-start gap-4">
                   <div className="w-16 shrink-0">
-                    <WireImage ratio="1:1" label="Front" />
+                    <WireImage ratio="1:1" label="Front" src={TEMP.portrait1} />
                   </div>
                   <div className="flex-1">
                     <WireText lines={2} />
@@ -93,7 +94,7 @@ function Page() {
                 items.map((item) => (
                   <li key={item.id} className="flex items-start gap-4">
                     <div className="w-16 shrink-0">
-                      <WireImage ratio="1:1" label={item.image} />
+                      <WireImage ratio="1:1" label={item.image} src={TEMP.portrait1} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-[14px] leading-6 text-platinum">{item.name}</p>

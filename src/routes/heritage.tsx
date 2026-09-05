@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireImage, WireLabel, WireSection } from "@/components/wire";
 import { HERITAGE } from "@/content/heritage";
+import { TEMP, portraitAt, landscapeAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/heritage")({
   head: () => ({
@@ -71,9 +72,9 @@ function Rail() {
         aria-label="Design evolution eras"
         className="mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-4"
       >
-        {HERITAGE.evolution.items.map((era) => (
+        {HERITAGE.evolution.items.map((era, index) => (
           <div key={era.phase} className="w-[280px] shrink-0 snap-start lg:w-[400px]">
-            <WireImage ratio="4:5" label={era.imageLabel} />
+            <WireImage ratio="4:5" label={era.imageLabel} src={portraitAt(index)} />
             <p className="mt-4 text-caption text-silver">{era.phase}</p>
             <p className="text-body mt-3 text-silver">{era.body}</p>
           </div>
@@ -91,7 +92,7 @@ function Page() {
           <WireLabel className="pt-8">01 Hero</WireLabel>
         </div>
         <div className="relative mt-6 h-[60vh] w-full overflow-hidden lg:h-[80vh]">
-          <WireImage ratio="21:9" label={HERITAGE.hero.imageLabel} className="h-full" />
+          <WireImage ratio="21:9" label={HERITAGE.hero.imageLabel} src={TEMP.heroBg} className="h-full" />
           <div className="absolute bottom-10 left-10 right-10 max-w-[600px]">
             <h1 className="text-display-l pr-heading lg:text-display-xl">{HERITAGE.hero.heading}</h1>
             <p className="text-body-l mt-6 text-silver">{HERITAGE.hero.body}</p>
@@ -101,7 +102,7 @@ function Page() {
 
       <WireSection id="heritage-origin" label="02 Origin">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <WireImage ratio="4:5" label={HERITAGE.origin.imageLabel} />
+          <WireImage ratio="4:5" label={HERITAGE.origin.imageLabel} src={TEMP.portrait1} />
           <div>
             <p className="text-h3 !text-ash">{HERITAGE.origin.marker}</p>
             <h2 className="text-h1 pr-heading mt-6">{HERITAGE.origin.heading}</h2>
@@ -114,7 +115,7 @@ function Page() {
         <div className="pr-shell">
           <WireLabel className="mb-6">03 Motorsport inspiration</WireLabel>
           <div className="mx-auto w-full lg:w-10/12">
-            <WireImage ratio="16:9" label={HERITAGE.motorsport.imageLabel} />
+            <WireImage ratio="16:9" label={HERITAGE.motorsport.imageLabel} src={TEMP.landscapeSide} />
             <div className="mt-12 flex flex-col items-center text-center">
               <h2 className="text-h1 pr-heading">{HERITAGE.motorsport.heading}</h2>
               <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HERITAGE.motorsport.body}</p>
@@ -148,7 +149,7 @@ function Page() {
                     <p className="text-body mt-4 text-silver">{node.body}</p>
                     {node.imageLabel ? (
                       <div className="mt-6">
-                        <WireImage ratio="3:2" label={node.imageLabel} />
+                        <WireImage ratio="3:2" label={node.imageLabel} src={landscapeAt(i)} />
                       </div>
                     ) : null}
                   </div>
@@ -166,7 +167,7 @@ function Page() {
       <WireSection id="heritage-engineering" label="06 Engineering" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} />
+            <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} src={TEMP.landscape2} />
           </div>
           <div className="lg:col-span-6">
             <h2 className="text-h1 pr-heading">{HERITAGE.engineering.heading}</h2>
@@ -188,7 +189,7 @@ function Page() {
         <div className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-4">
           {HERITAGE.signature.items.map((d) => (
             <div key={d.caption}>
-              <WireImage ratio="1:1" label={d.imageLabel} />
+              <WireImage ratio="1:1" label={d.imageLabel} src={portraitAt(HERITAGE.signature.items.indexOf(d))} />
               <p className="mt-4 text-body text-pure-white">{d.caption}</p>
               <p className="text-body mt-3 text-silver">{d.body}</p>
             </div>

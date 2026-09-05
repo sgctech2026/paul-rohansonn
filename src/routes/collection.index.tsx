@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireImage } from "@/components/wire";
 import { COLLECTIONS, PRODUCTS } from "@/data/products";
 import { COLLECTIONS_CONTENT } from "@/content/collections";
+import { landscapeAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/collection/")({
   head: () => ({
@@ -25,10 +26,12 @@ export function CollectionTile({
   name,
   slug,
   ratio = "16:9",
+  index = 0,
 }: {
   name: string;
   slug: string;
   ratio?: "16:9" | "3:2";
+  index?: number;
 }) {
   const count = collectionCount(slug);
   const copy = COLLECTIONS_CONTENT.index.tiles[slug];
@@ -37,6 +40,7 @@ export function CollectionTile({
       <WireImage
         ratio={ratio}
         label={copy?.imageLabel ?? name}
+        src={landscapeAt(index)}
         className="transition-colors duration-200 group-hover:border-electric-purple"
       />
       <h3 className="mt-6 text-h3 pr-heading">{name}</h3>
@@ -69,8 +73,8 @@ function Page() {
       <div className="pr-surface-rich mt-16">
         <div className="pr-shell">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-            {COLLECTIONS.map((c) => (
-              <CollectionTile key={c.slug} name={c.name} slug={c.slug} />
+            {COLLECTIONS.map((c, i) => (
+              <CollectionTile key={c.slug} name={c.name} slug={c.slug} index={i} />
             ))}
           </div>
         </div>

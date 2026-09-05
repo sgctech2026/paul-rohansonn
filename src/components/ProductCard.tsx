@@ -5,8 +5,10 @@ import { cn } from "@/lib/utils";
 import { formatPHP, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import type { Product } from "@/data/products";
+import { TEMP, portraitAt } from "@/data/temp-images";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+  const src = portraitAt(index);
   const { addItem } = useCart();
   const { has, toggle } = useWishlist();
   const wished = has(product.slug);
@@ -23,6 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
           <WireImage
             ratio="4:5"
             label={product.images[0]!}
+            src={src ?? TEMP.portrait1}
             className="transition-colors duration-200 group-hover:border-electric-purple"
           />
         </Link>

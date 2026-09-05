@@ -19,6 +19,7 @@ import { formatPHP, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
+import { TEMP, portraitAt, galleryAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -188,13 +189,13 @@ function ProductView({ product }: { product: Product }) {
                       i === active ? "border-electric-purple" : "border-gunmetal hover:border-silver",
                     )}
                   >
-                    <WireImage ratio="1:1" label={label} className="border-0" />
+                    <WireImage ratio="1:1" label={label} src={galleryAt(i)} className="border-0" />
                   </button>
                 ))}
               </div>
 
               <div className="relative flex-1">
-                <WireImage ratio="4:5" label={product.images[active]!} />
+                <WireImage ratio="4:5" label={product.images[active]!} src={galleryAt(active)} />
                 <button
                   type="button"
                   onClick={() => setLightbox(true)}
@@ -209,9 +210,9 @@ function ProductView({ product }: { product: Product }) {
             {/* Mobile carousel */}
             <div className="lg:hidden">
               <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {product.images.map((label) => (
+                {product.images.map((label, i) => (
                   <div key={label} className="w-full shrink-0 snap-center">
-                    <WireImage ratio="1:1" label={label} />
+                    <WireImage ratio="1:1" label={label} src={galleryAt(i)} />
                   </div>
                 ))}
               </div>
@@ -408,7 +409,7 @@ function ProductView({ product }: { product: Product }) {
       <section className="pr-surface-wash pr-shell py-24">
         <div className="pr-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} />
+            <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} src={TEMP.landscape2} />
           </div>
           <div className="lg:col-span-6">
             <h2 className="pr-heading text-h2">{PRODUCT.movement.heading}</h2>
@@ -436,7 +437,7 @@ function ProductView({ product }: { product: Product }) {
           <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
             {PRODUCT.materials.items.map((m) => (
               <div key={m.caption}>
-                <WireImage ratio="1:1" label={m.imageLabel} />
+                <WireImage ratio="1:1" label={m.imageLabel} src={portraitAt(PRODUCT.materials.items.indexOf(m))} />
                 <p className="text-body-l mt-5 text-pure-white">{m.caption}</p>
                 <p className="text-body mt-3 text-silver">{m.body}</p>
               </div>
@@ -451,7 +452,7 @@ function ProductView({ product }: { product: Product }) {
           <h2 className="pr-heading text-h2">{PRODUCT.dimensions.heading}</h2>
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <WireImage ratio="16:9" label={PRODUCT.dimensions.imageLabel} />
+              <WireImage ratio="16:9" label={PRODUCT.dimensions.imageLabel} src={TEMP.landscapeSide} />
             </div>
             <div className="lg:col-span-4">
               <dl>
@@ -553,8 +554,8 @@ function ProductView({ product }: { product: Product }) {
         <div className="pr-container">
           <h2 className="pr-heading text-h2">{PRODUCT.related.heading}</h2>
           <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-10">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+            {related.map((p, i) => (
+              <ProductCard key={p.slug} product={p} index={i} />
             ))}
           </div>
         </div>
@@ -779,7 +780,7 @@ function Lightbox({
         <ChevronLeft size={28} />
       </button>
       <div className="h-[90vh] max-w-[90vw]">
-        <WireImage ratio="4:5" label={images[index]!} className="h-full w-auto" />
+        <WireImage ratio="4:5" label={images[index]!} src={galleryAt(index)} className="h-full w-auto" />
       </div>
       <button
         type="button"
@@ -821,7 +822,7 @@ function CartDrawer({ onClose }: { onClose: () => void }) {
             items.map((i) => (
               <div key={i.id} className="flex gap-4 border-b border-hairline py-4">
                 <div className="w-16 shrink-0">
-                  <WireImage ratio="1:1" label={i.image} />
+                  <WireImage ratio="1:1" label={i.image} src={TEMP.portrait1} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-body text-pure-white">{i.name}</p>

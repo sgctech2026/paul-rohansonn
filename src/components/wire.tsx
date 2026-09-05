@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type WireRatio = "1:1" | "4:5" | "4:3" | "3:4" | "3:2" | "16:9" | "21:9" | "9:16";
@@ -18,34 +18,64 @@ export function WireImage({
   ratio = "4:5",
   label,
   className,
+  src,
+  decorative = false,
+  eager = false,
+  imgClassName,
+  objectPosition = "center",
 }: {
   ratio?: WireRatio;
   label: string;
   className?: string;
+  src?: string;
+  decorative?: boolean;
+  eager?: boolean;
+  imgClassName?: string;
+  objectPosition?: string;
 }) {
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(src) && !failed;
+
   return (
     <div
-      role="img"
-      aria-label={label}
+      role={showImage && decorative ? undefined : "img"}
+      aria-label={showImage && decorative ? undefined : label}
+      aria-hidden={showImage && decorative ? true : undefined}
       className={cn("relative w-full overflow-hidden border border-gunmetal bg-graphite", className)}
       style={{ aspectRatio: RATIO_MAP[ratio] }}
     >
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full"
-        preserveAspectRatio="none"
-        viewBox="0 0 100 100"
-      >
-        <line x1="0" y1="0" x2="100" y2="100" stroke="#303030" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
-        <line x1="100" y1="0" x2="0" y2="100" stroke="#303030" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <span className="absolute inset-0 flex items-center justify-center px-4 text-center text-[13px] leading-5 text-ash">
-        {label}
-      </span>
-      <span className="absolute bottom-2 right-2 text-[13px] leading-5 text-ash">{ratio}</span>
+      {showImage ? (
+        <img
+          src={src}
+          alt={decorative ? "" : label}
+          aria-hidden={decorative ? true : undefined}
+          loading={eager ? "eager" : "lazy"}
+          {...(eager ? { fetchPriority: "high" as const } : {})}
+          onError={() => setFailed(true)}
+          className={cn("absolute inset-0 h-full w-full object-cover", imgClassName)}
+          style={{ objectPosition }}
+        />
+      ) : (
+        <>
+          <svg
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full"
+            preserveAspectRatio="none"
+            viewBox="0 0 100 100"
+          >
+            <line x1="0" y1="0" x2="100" y2="100" stroke="#303030" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
+            <line x1="100" y1="0" x2="0" y2="100" stroke="#303030" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <span className="absolute inset-0 flex items-center justify-center px-4 text-center text-[13px] leading-5 text-ash">
+            {label}
+          </span>
+          <span className="absolute bottom-2 right-2 text-[13px] leading-5 text-ash">{ratio}</span>
+        </>
+      )}
     </div>
   );
 }
+
 
 export function WireHeading({
   lines = 1,

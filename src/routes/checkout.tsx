@@ -5,6 +5,7 @@ import { WireImage, WireText } from "@/components/wire";
 import { formatPHP, useCart, type CartItem } from "@/context/cart";
 import { shippingFor } from "./cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
+import { TEMP } from "@/data/temp-images";
 
 const CO = CHECKOUT_FLOW.checkout;
 
@@ -159,7 +160,7 @@ function SummaryItems({ items }: { items: CartItem[] }) {
       {items.map((item) => (
         <li key={item.id} className="flex items-start gap-4">
           <div className="w-16 shrink-0">
-            <WireImage ratio="1:1" label={item.image} />
+            <WireImage ratio="1:1" label={item.image} src={TEMP.portrait1} />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[14px] leading-6 text-platinum">{item.name}</p>

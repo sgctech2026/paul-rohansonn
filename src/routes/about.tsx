@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
 import { ABOUT } from "@/content/about";
+import { TEMP, landscapeAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -43,7 +44,7 @@ function Page() {
         <div className="pr-shell">
           <WireLabel className="mb-6">02 Full-bleed image</WireLabel>
         </div>
-        <WireImage ratio="21:9" label={ABOUT.fullBleed.imageLabel} />
+        <WireImage ratio="21:9" label={ABOUT.fullBleed.imageLabel} src={TEMP.heroBg} />
       </section>
 
       <WireSection id="about-philosophy" label="03 Philosophy" className="pr-surface-rich">
@@ -53,7 +54,7 @@ function Page() {
             <p className="text-body-l mt-8 text-silver">{ABOUT.philosophy.body}</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7 lg:mt-24">
-            <WireImage ratio="4:5" label={ABOUT.philosophy.imageLabel} />
+            <WireImage ratio="4:5" label={ABOUT.philosophy.imageLabel} src={TEMP.portrait2} />
           </div>
         </div>
       </WireSection>
@@ -86,7 +87,11 @@ function Page() {
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
           {ABOUT.craft.items.map((item) => (
             <div key={item.title}>
-              <WireImage ratio="3:2" label={item.imageLabel} />
+              <WireImage
+                ratio="3:2"
+                label={item.imageLabel}
+                src={landscapeAt(ABOUT.craft.items.indexOf(item))}
+              />
               <h3 className="text-h3 mt-6">{item.title}</h3>
               <p className="text-body mt-4 text-silver">{item.body}</p>
             </div>
