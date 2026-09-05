@@ -64,13 +64,12 @@ function FullBleedSection({
   );
 }
 
-function FeatureIcon() {
+const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldCheck];
+
+function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
   return (
-    <span aria-hidden="true" className="relative block h-9 w-9 shrink-0 border border-gunmetal">
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <line x1="0" y1="0" x2="100" y2="100" stroke="#303030" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <line x1="100" y1="0" x2="0" y2="100" stroke="#303030" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      </svg>
+    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center text-silver">
+      <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
     </span>
   );
 }
