@@ -19,7 +19,7 @@ function Logo({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex h-7 w-[140px] items-center justify-center border border-gunmetal font-display text-[11px] font-600 uppercase tracking-[0.08em] text-platinum",
+        "pr-wordmark inline-flex h-7 w-[140px] items-center justify-center border border-gunmetal font-display text-[11px] font-600 uppercase tracking-[0.08em]",
         className,
       )}
       style={{ fontFamily: "Archivo, sans-serif" }}
@@ -36,6 +36,7 @@ export function SiteHeader() {
   const [announceOpen, setAnnounceOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [bumpKey, setBumpKey] = useState(0);
+  const [markHover, setMarkHover] = useState(false);
   const prevCount = useRef(itemCount);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -101,14 +102,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50">
       {announceOpen && !scrolled && (
-        <div className="h-9 bg-rich-black">
+        <div className="pr-announce h-9">
           <div className="pr-shell flex h-9 items-center justify-center">
             <p className="text-caption mx-auto text-silver">{FOOTER.announcement}</p>
             <button
               type="button"
               aria-label="Dismiss announcement"
               onClick={dismissAnnouncement}
-              className="pr-icon-btn absolute right-5 md:right-8 lg:right-10"
+              className="pr-icon-btn pr-announce-x absolute right-5 md:right-8 lg:right-10"
             >
               <X size={16} />
             </button>
@@ -118,13 +119,14 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          "transition-[height,background-color] duration-200 ease-out",
+          "pr-header-bar",
           overHero
-            ? "border-b border-transparent bg-transparent"
+            ? "bg-transparent"
             : scrolled
-              ? "border-b border-hairline bg-obsidian/92 backdrop-blur"
-              : "border-b border-hairline bg-obsidian",
+              ? "pr-header-rest bg-obsidian/92 backdrop-blur-[16px]"
+              : "pr-header-rest bg-obsidian",
         )}
+        data-wash={markHover ? "bright" : undefined}
       >
         {/* Desktop / tablet */}
         <div
@@ -133,7 +135,12 @@ export function SiteHeader() {
             scrolled ? "h-16" : "h-20",
           )}
         >
-          <Link to="/" aria-label="Paul Rohanson home">
+          <Link
+            to="/"
+            aria-label="Paul Rohanson home"
+            onMouseEnter={() => setMarkHover(true)}
+            onMouseLeave={() => setMarkHover(false)}
+          >
             <Logo />
           </Link>
 
@@ -146,7 +153,7 @@ export function SiteHeader() {
                 className={cn(
                   "text-[14px]",
                   isActive(item.to)
-                    ? "text-pure-white underline decoration-electric-purple decoration-1 underline-offset-[6px]"
+                    ? "text-pure-white underline decoration-electric-purple decoration-2 underline-offset-[6px]"
                     : "pr-link text-silver hover:text-platinum",
                 )}
               >
@@ -228,7 +235,7 @@ export function SiteHeader() {
           aria-label="Menu"
           className="pr-drawer fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
         >
-          <div className="flex items-center justify-between">
+          <div className="pr-header-rest -mx-5 flex items-center justify-between px-5 pb-4">
             <Logo className="w-[120px]" />
             <button
               type="button"
