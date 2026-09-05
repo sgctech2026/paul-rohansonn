@@ -159,7 +159,7 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="pr-nav flex items-center gap-8">
+          <nav aria-label="Main" className="pr-nav flex items-center gap-10">
             {NAV.map((item) => (
               <Link
                 key={item.to}
