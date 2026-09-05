@@ -54,7 +54,13 @@ export function FaqAccordionItem({
           className={`flex w-full items-center justify-between gap-6 ${paddingClass} text-left`}
         >
           {question ? (
-            <span className="text-body flex-1 text-platinum">{question}</span>
+            <span
+              className={`text-body flex-1 transition-colors duration-200 motion-reduce:transition-none ${
+                open ? "text-pure-white" : "text-platinum"
+              }`}
+            >
+              {question}
+            </span>
           ) : (
             <WireHeading lines={1} width={questionWidth} className="flex-1" />
           )}
@@ -65,10 +71,18 @@ export function FaqAccordionItem({
         id={`${id}-panel`}
         role="region"
         aria-labelledby={`${id}-button`}
-        hidden={!open}
-        className="pb-6"
+        data-open={open}
+        className="pr-faq-panel"
       >
-        {answer ? <p className="text-body max-w-[70ch] text-silver">{answer}</p> : <WireText lines={3} />}
+        <div>
+          <div className="pb-6">
+            {answer ? (
+              <p className="text-body max-w-[70ch] text-silver">{answer}</p>
+            ) : (
+              <WireText lines={3} />
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

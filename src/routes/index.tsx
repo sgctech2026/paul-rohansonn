@@ -23,6 +23,7 @@ import { HOME } from "@/content/home";
 import { PRODUCTS } from "@/data/products";
 import { formatPHP } from "@/context/cart";
 import { cn } from "@/lib/utils";
+import { useReveal } from "@/hooks/use-reveal";
 
 const CRAFT_ICONS = { cog: Cog, rotate: RotateCw, diamond: Diamond, droplet: Droplet } as const;
 import { TEMP, portraitAt } from "@/data/temp-images";
@@ -58,12 +59,15 @@ function FullBleedSection({
   children: ReactNode;
   className?: string;
 }) {
+  const { ref, shown } = useReveal<HTMLDivElement>();
   return (
     <section id={id} aria-label={label} className={cn("pr-section", className)}>
-      <div className="pr-shell">
-        <WireLabel className="mb-6">{label}</WireLabel>
+      <div ref={ref} data-shown={shown} className="pr-in">
+        <div className="pr-shell">
+          <WireLabel className="mb-6">{label}</WireLabel>
+        </div>
+        {children}
       </div>
-      {children}
     </section>
   );
 }
@@ -74,7 +78,7 @@ const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldChec
 
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
   return (
-    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center text-silver">
+    <span aria-hidden="true" className="pr-feat-icon flex h-9 w-9 shrink-0 items-center justify-center text-silver">
       <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
     </span>
   );
@@ -89,7 +93,7 @@ function HeroFeatureStrip() {
             <li
               key={f.title}
               className={cn(
-                "relative flex items-center gap-3",
+                "pr-feat relative flex items-center gap-3",
                 i > 0 &&
                   "lg:before:absolute lg:before:bottom-6 lg:before:left-0 lg:before:top-6 lg:before:w-px lg:before:bg-hairline",
                 i > 0 && "lg:pl-6",
@@ -98,7 +102,7 @@ function HeroFeatureStrip() {
             >
               <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
               <div>
-                <p className="text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
+                <p className="pr-feat-title text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
                   {f.title}
                 </p>
                 <p className="text-[12px] leading-4 text-silver">{f.body}</p>
@@ -309,10 +313,10 @@ const SPEC_ICONS: LucideIcon[] = [RotateCw, Droplet, Diamond, Watch];
 
 function SpecChip({ label, Icon }: { label: string; Icon: LucideIcon }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="pr-spec flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center text-silver"
+        className="pr-spec-icon flex h-8 w-8 shrink-0 items-center justify-center text-silver"
       >
         <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
       </span>
@@ -322,6 +326,7 @@ function SpecChip({ label, Icon }: { label: string; Icon: LucideIcon }) {
 }
 
 function FeaturedWatch() {
+  const [ctaActive, setCtaActive] = useState(false);
   const product = (PRODUCTS.find((p) => p.slug === HOME.featured.sku) ?? PRODUCTS[0])!;
   const specs = [
     `${product.movement} movement`,
@@ -354,7 +359,10 @@ function FeaturedWatch() {
         <div className="pr-container">
           <WireLabel className="mb-6">Featured watch</WireLabel>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="order-1 lg:order-2 lg:col-span-7 lg:mr-[-24px] lg:w-[calc(100%+24px)]">
+            <div
+              data-lift={ctaActive ? "true" : "false"}
+              className="pr-lift order-1 lg:order-2 lg:col-span-7 lg:mr-[-24px] lg:w-[calc(100%+24px)]"
+            >
               <WireImage
                 ratio="4:3"
                 label={HOME.featured.productLabel}
@@ -377,6 +385,10 @@ function FeaturedWatch() {
               <Link
                 to="/product/$slug"
                 params={{ slug: product.slug }}
+                onMouseEnter={() => setCtaActive(true)}
+                onMouseLeave={() => setCtaActive(false)}
+                onFocus={() => setCtaActive(true)}
+                onBlur={() => setCtaActive(false)}
                 className="pr-btn pr-btn-secondary mt-6 w-full lg:w-auto"
               >
                 {HOME.featured.cta}
@@ -403,7 +415,7 @@ function MaterialsRail() {
             type="button"
             aria-label="Previous materials"
             onClick={() => scrollBy(-1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
+            className="pr-rail-arrow flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
           >
             <ChevronLeft size={16} />
           </button>
@@ -411,7 +423,7 @@ function MaterialsRail() {
             type="button"
             aria-label="Next materials"
             onClick={() => scrollBy(1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
+            className="pr-rail-arrow flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
           >
             <ChevronRight size={16} />
           </button>
@@ -419,7 +431,7 @@ function MaterialsRail() {
       </div>
       <div
         ref={railRef}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="pr-rail-mask flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {HOME.materials.captions.map((item, i) => (
           <div key={item.caption} className="w-[240px] shrink-0 snap-start md:w-[320px]">
@@ -435,13 +447,63 @@ function MaterialsRail() {
 
 function Testimonials() {
   const [active, setActive] = useState(0);
+  const [shownIndex, setShownIndex] = useState(0);
+  const [fading, setFading] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const paused = useRef({ hover: false, offscreen: false });
   const items = HOME.testimonials.items;
   const total = items.length;
-  const current = items[active]!;
+  const current = items[shownIndex]!;
+
+  useEffect(() => {
+    if (shownIndex === active) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setShownIndex(active);
+      return;
+    }
+    setFading(true);
+    const t = window.setTimeout(() => {
+      setShownIndex(active);
+      setFading(false);
+    }, 200);
+    return () => window.clearTimeout(t);
+  }, [active, shownIndex]);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    const obs = node
+      ? new IntersectionObserver(
+          ([e]) => {
+            paused.current.offscreen = !e!.isIntersecting;
+          },
+          { threshold: 0.1 },
+        )
+      : undefined;
+    if (node && obs) obs.observe(node);
+    const id = window.setInterval(() => {
+      if (paused.current.hover || paused.current.offscreen) return;
+      setActive((a) => (a + 1) % total);
+    }, 7000);
+    return () => {
+      window.clearInterval(id);
+      obs?.disconnect();
+    };
+  }, [total]);
+
   return (
     <WireSection id="testimonials" label="Testimonials" className="pr-surface-rich">
       <h2 className="text-h2 pr-heading mb-10 text-center">{HOME.testimonials.heading}</h2>
-      <div className="relative mx-auto max-w-[800px] text-center">
+      <div
+        ref={sectionRef}
+        onMouseEnter={() => {
+          paused.current.hover = true;
+        }}
+        onMouseLeave={() => {
+          paused.current.hover = false;
+        }}
+        className="relative mx-auto max-w-[800px] text-center"
+      >
         <button
           type="button"
           aria-label="Previous testimonial"
@@ -459,7 +521,7 @@ function Testimonials() {
           <ChevronRight size={20} />
         </button>
 
-        <div className="px-10">
+        <div className={cn("px-10", fading ? "pr-quote-out" : "pr-quote-in")}>
           <p className="text-h3 mx-auto max-w-[60ch] font-normal">“{current.quote}”</p>
           <span aria-hidden="true" className="mx-auto my-8 block h-px w-10 bg-hairline" />
           <p className="text-caption text-silver">{current.attribution}</p>
@@ -472,9 +534,10 @@ function Testimonials() {
               type="button"
               aria-label={`Go to testimonial ${i + 1}`}
               aria-current={i === active}
+              data-active={i === active ? "true" : "false"}
               onClick={() => setActive(i)}
               className={cn(
-                "h-1.5 w-1.5 rounded-full transition-colors duration-150 ease-out",
+                "pr-dot h-1.5 w-1.5 rounded-full",
                 i === active ? "bg-electric-purple" : "bg-gunmetal",
               )}
             />
@@ -493,7 +556,7 @@ function Index() {
       {/* 02 */}
       <WireSection id="brand-promise" label="Brand promise">
         <h2 className="text-h2 pr-heading mb-10">{HOME.brandPromise.heading}</h2>
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+        <div className="pr-in-stagger grid grid-cols-1 gap-10 md:grid-cols-3">
           {HOME.brandPromise.items.map((item) => (
             <div key={item.heading} className="border-t border-hairline pt-6">
               <h3 className="text-h3">{item.heading}</h3>
@@ -561,13 +624,13 @@ function Index() {
             {HOME.collection.link}
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:gap-6">
+        <div className="pr-in-stagger grid grid-cols-2 gap-4 md:gap-6">
           {HOME.collection.tiles.map((c) => (
             <Link
               key={c.slug}
               to="/collection/$slug"
               params={{ slug: c.slug }}
-              className="group block"
+              className="group pr-tile-press block"
             >
               <WireImage
                 ratio="4:5"
@@ -577,9 +640,9 @@ function Index() {
                     ? TEMP.watchMain
                     : portraitAt(HOME.collection.tiles.indexOf(c))
                 }
-                className="transition-colors duration-150 ease-out group-hover:border-electric-purple"
+                className="pr-tile-frame"
               />
-              <p className="text-body-l mt-4 text-pure-white">{c.name}</p>
+              <p className="pr-card-name text-body-l mt-4 inline-block text-pure-white">{c.name}</p>
               <p className="text-body mt-3 text-silver">{c.description}</p>
               <span className="text-caption mt-3 inline-block border-b border-electric-purple pb-1 text-platinum">
                 {HOME.collection.exploreLabel}
@@ -613,7 +676,7 @@ function Index() {
             {HOME.onTheWrist.cta}
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
+        <div className="pr-in-stagger grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
           <WireImage ratio="4:5" label="On the wrist 01" src={TEMP.portrait1} />
           <WireImage ratio="9:16" label="On the wrist 02" src={TEMP.portraitSide} className="lg:mt-14" />
           <WireImage
@@ -646,7 +709,7 @@ function Index() {
       {/* 11 */}
       <WireSection id="warranty-service" label="Warranty and service">
         <h2 className="text-h2 pr-heading mb-10">{HOME.warranty.heading}</h2>
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="pr-in-stagger grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {HOME.warranty.items.map((item, i) => {
             const Icon = WARRANTY_ICONS[i] ?? ShieldCheck;
             return (
@@ -668,13 +731,21 @@ function Index() {
       <HomeFaq />
 
       {/* 13 */}
+      <FinalCta />
+    </>
+  );
+}
+
+function FinalCta() {
+  const { ref, shown } = useReveal<HTMLDivElement>();
+  return (
       <section
         id="final-cta"
         aria-label="Final call to action"
         className="pr-section pr-surface-wash"
       >
         <div className="pr-shell">
-          <div className="pr-container text-center">
+          <div ref={ref} data-shown={shown} className="pr-container pr-in text-center">
             <WireLabel className="mb-10">Final CTA</WireLabel>
             <h2 className="text-h1 pr-heading lg:text-display-l">{HOME.finalCta.heading}</h2>
             <p className="text-body-l mx-auto mt-6 max-w-[52ch] text-silver">{HOME.finalCta.body}</p>
@@ -686,7 +757,6 @@ function Index() {
           </div>
         </div>
       </section>
-    </>
   );
 }
 
