@@ -4,6 +4,7 @@ import {
   BadgeCheck,
   ChevronLeft,
   ChevronRight,
+  Cog,
   Crosshair,
   Diamond,
   Droplet,
