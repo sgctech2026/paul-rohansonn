@@ -115,21 +115,16 @@ function HeroFeatureStrip() {
   );
 }
 
-const HERO_IMAGE =
-  "https://paulrohanson.b-cdn.net/Home/ChatGPT%20Image%20Sep%205%2C%202026%2C%2009_23_04%20AM.webp";
+const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Home/bghero.webp";
+
+const HERO_RADIAL =
+  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 80%)";
 
 const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
 
 function HeroProduct({ className }: { className?: string }) {
-  const [entered, setEntered] = useState(false);
-
-  useEffect(() => {
-    const enter = window.setTimeout(() => setEntered(true), 200);
-    return () => window.clearTimeout(enter);
-  }, []);
-
   return (
-    <div aria-hidden="true" className={className}>
+    <div aria-hidden="true" className={`pr-hero-product-fade ${className ?? ""}`}>
       <img
         src={HERO_PRODUCT}
         alt=""
@@ -138,17 +133,11 @@ function HeroProduct({ className }: { className?: string }) {
         fetchPriority="high"
         decoding="async"
         className="absolute inset-0 h-full w-full border-0 bg-transparent object-contain shadow-none"
-        style={{
-          objectPosition: "center",
-          opacity: entered ? 1 : 0,
-          transition: "opacity 800ms cubic-bezier(0.4, 0, 0.2, 1)",
-        }}
+        style={{ objectPosition: "center", opacity: 1 }}
       />
     </div>
   );
 }
-
-
 
 function Hero() {
   const content = (
@@ -186,7 +175,6 @@ function Hero() {
           alt=""
           aria-hidden="true"
           loading="eager"
-          fetchPriority="high"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-[center_top] md:object-[center_right]"
         />
@@ -198,6 +186,7 @@ function Hero() {
               "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
           }}
         />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
         <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
           <HeroProduct className="relative mx-auto aspect-square w-[88vw] md:w-[82vw]" />
           {content}
@@ -211,7 +200,6 @@ function Hero() {
           alt=""
           aria-hidden="true"
           loading="eager"
-          fetchPriority="high"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-[center_right]"
         />
@@ -223,6 +211,7 @@ function Hero() {
               "linear-gradient(to right, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.70) 34%, rgba(8,8,8,0) 58%)",
           }}
         />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
         <HeroProduct className="pr-hero-product absolute" />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>

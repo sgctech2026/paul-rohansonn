@@ -474,7 +474,8 @@
 .pr-hero-content {
   animation: pr-hero-rise 500ms ease-out both;
 }
-.pr-hero-product {
+.pr-hero-product,
+.pr-hero-product-fade {
   animation: pr-hero-fade 800ms ease-out 200ms both;
 }
 .pr-hero-strip {
@@ -483,6 +484,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pr-hero-content,
   .pr-hero-product,
+  .pr-hero-product-fade,
   .pr-hero-strip {
     animation: none;
   }
