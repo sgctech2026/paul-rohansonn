@@ -1,6 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  BadgeCheck,
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  Diamond,
+  Droplet,
+  Gem,
+  Headset,
+  RotateCw,
+  ShieldCheck,
+  Truck,
+  Watch,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
 import { FaqAccordionItem } from "@/components/FaqAccordion";
 import { HOME } from "@/content/home";
