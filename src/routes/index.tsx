@@ -23,6 +23,8 @@ import { HOME } from "@/content/home";
 import { PRODUCTS } from "@/data/products";
 import { formatPHP } from "@/context/cart";
 import { cn } from "@/lib/utils";
+
+const CRAFT_ICONS = { cog: Cog, rotate: RotateCw, diamond: Diamond, droplet: Droplet } as const;
 import { TEMP, portraitAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/")({
@@ -507,7 +509,7 @@ function Index() {
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-100">
-          <div className="lg:order-2 lg:col-span-58 lg:-mr-8">
+          <div className="lg:order-2 lg:col-span-52 xl:col-span-58 lg:-mr-8">
             <div className="bg-graphite">
               <img
                 src={TEMP.watchParts}
@@ -517,7 +519,7 @@ function Index() {
               />
             </div>
           </div>
-          <div className="lg:order-1 lg:col-span-42">
+          <div className="lg:order-1 lg:col-span-48 xl:col-span-42">
             <h2 className="text-h2 pr-heading">{HOME.craftsmanship.heading}</h2>
             <p className="text-body-l mt-6 text-silver">{HOME.craftsmanship.body}</p>
             <div className="mt-10 flex flex-col gap-5">
