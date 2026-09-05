@@ -287,15 +287,7 @@ function Hero() {
             background: "linear-gradient(to right, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0) 58%)",
           }}
         />
-        <img
-          src={TEMP.watchMain}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute bottom-[calc(88px+2%)] left-[52%] top-[8%] w-[46%] object-contain"
-        />
+        <HeroProductLoop className="absolute bottom-[calc(88px+2%)] left-[52%] top-[8%] w-[46%]" />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>
