@@ -24,7 +24,11 @@ export type HomeContent = {
     backdropLabel: string;
     productLabel: string;
   };
-  craftsmanship: { heading: string; body: string; stats: { title: string; body: string }[] };
+  craftsmanship: {
+    heading: string;
+    body: string;
+    features: { icon: "cog" | "rotate" | "diamond" | "droplet"; title: string; body: string }[];
+  };
   collection: {
     heading: string;
     link: string;
@@ -95,14 +99,26 @@ export const HOME: HomeContent = {
   craftsmanship: {
     heading: "Precision in every detail",
     body: "Every timepiece is assembled with meticulous construction, a mechanical movement at its core, premium finishing across every surface, and an attention to detail that holds up under close inspection.",
-    stats: [
+    features: [
       {
-        title: "Mechanical Movement",
-        body: "Wound by the wrist, regulated in five positions before it ships.",
+        icon: "cog",
+        title: "Skeleton movement",
+        body: "Open-worked design reveals the mechanics within.",
       },
       {
-        title: "Hand-Finished",
-        body: "Bevels, brushing, and polish are worked by hand at the bench.",
+        icon: "rotate",
+        title: "Automatic movement",
+        body: "Self-winding, powered by the motion of the wrist.",
+      },
+      {
+        icon: "diamond",
+        title: "Sapphire crystal",
+        body: "Scratch-resistant, with exceptional clarity.",
+      },
+      {
+        icon: "droplet",
+        title: "Water resistant 50m",
+        body: "Sealed and tested as a complete system.",
       },
     ],
   },
