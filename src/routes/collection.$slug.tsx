@@ -69,7 +69,7 @@ function Page() {
         </div>
       </section>
 
-      <WireSection id="collection-featured" label="02 Featured watch">
+      <WireSection id="collection-featured" label="02 Featured watch" className="pr-surface-wash">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-caption text-ash">{DETAIL.featured.label}</p>
@@ -90,7 +90,7 @@ function Page() {
         </div>
       </WireSection>
 
-      <WireSection id="collection-grid" label="03 Product grid">
+      <WireSection id="collection-grid" label="03 Product grid" className="pr-surface-rich">
         <div className="flex items-baseline justify-between">
           <h2 className="text-h2 pr-heading">{DETAIL.grid.heading}</h2>
           <span className="text-caption text-ash">
@@ -116,7 +116,7 @@ function Page() {
         </div>
       </WireSection>
 
-      <WireSection id="collection-details" label="05 Design details">
+      <WireSection id="collection-details" label="05 Design details" className="pr-surface-rich">
         <h2 className="text-h2 pr-heading">{DETAIL.details.heading}</h2>
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
           {copy.details.map((d) => (
@@ -140,7 +140,7 @@ function Page() {
         </div>
       </WireSection>
 
-      <section aria-label="07 CTA" className="border-t border-hairline">
+      <section aria-label="07 CTA" className="pr-surface-wash border-t border-hairline">
         <div className="pr-shell py-24 lg:py-32">
           <div className="flex flex-col items-center text-center">
             <WireLabel className="mb-6">07 CTA</WireLabel>

@@ -110,7 +110,7 @@ function Page() {
         </div>
       </WireSection>
 
-      <section aria-label="03 Motorsport inspiration" className="bg-rich-black py-32">
+      <section aria-label="03 Motorsport inspiration" className="pr-surface-wash-strong py-32">
         <div className="pr-shell">
           <WireLabel className="mb-6">03 Motorsport inspiration</WireLabel>
           <div className="mx-auto w-full lg:w-10/12">
@@ -123,7 +123,7 @@ function Page() {
         </div>
       </section>
 
-      <WireSection id="heritage-timeline" label="04 Timeline">
+      <WireSection id="heritage-timeline" label="04 Timeline" className="pr-surface-rich">
         <h2 className="text-h2 pr-heading">{HERITAGE.timeline.heading}</h2>
         <div className="relative mt-12">
           <span
@@ -163,7 +163,7 @@ function Page() {
         <Rail />
       </WireSection>
 
-      <WireSection id="heritage-engineering" label="06 Engineering">
+      <WireSection id="heritage-engineering" label="06 Engineering" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} />
@@ -196,7 +196,7 @@ function Page() {
         </div>
       </WireSection>
 
-      <section aria-label="08 Future vision" className="bg-rich-black">
+      <section aria-label="08 Future vision" className="pr-surface-wash">
         <div className="pr-shell py-24 lg:py-40">
           <div className="flex flex-col items-center text-center">
             <WireLabel className="mb-6">08 Future vision</WireLabel>

@@ -62,7 +62,7 @@ function Page() {
   return (
     <>
       <CheckoutProgress current="confirmation" />
-      <div className="pr-shell pb-16">
+      <div className="pr-surface-wash pr-shell">
         <div className="flex flex-col items-center pt-24 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full ring-2 ring-success">
             <Check className="h-7 w-7 text-success" />
@@ -74,7 +74,9 @@ function Page() {
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-12 border-t border-hairline pt-12 lg:grid-cols-2">
+      </div>
+      <div className="pr-surface-rich pr-shell mt-16">
+        <div className="grid grid-cols-1 gap-12 border-t border-hairline pt-12 lg:grid-cols-2">
           <div>
             <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.items}</h2>
             <ul className="mt-6 space-y-4">
@@ -142,6 +144,8 @@ function Page() {
           </div>
         </div>
 
+      </div>
+      <div className="pr-shell pb-16">
         <div className="mt-16 border-t border-hairline pt-12">
           <ol className="flex flex-col gap-6 sm:flex-row sm:items-center">
             {STATUS.map((label, i) => (

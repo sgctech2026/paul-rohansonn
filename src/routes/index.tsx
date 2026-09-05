@@ -222,7 +222,7 @@ function FeaturedWatch() {
     <section
       id="featured-watch"
       aria-label="Featured watch"
-      className="relative w-full overflow-x-clip bg-rich-black py-20 lg:py-32"
+      className="pr-surface-wash relative w-full overflow-x-clip py-20 lg:py-32"
     >
       <WireImage
         ratio="21:9"
@@ -280,7 +280,7 @@ function MaterialsRail() {
     railRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
   };
   return (
-    <WireSection id="materials" label="Materials">
+    <WireSection id="materials" label="Materials" className="pr-surface-rich">
       <div className="mb-8 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="text-h2 pr-heading">{HOME.materials.heading}</h2>
         <div className="flex gap-3">
@@ -324,7 +324,7 @@ function Testimonials() {
   const total = items.length;
   const current = items[active]!;
   return (
-    <WireSection id="testimonials" label="Testimonials">
+    <WireSection id="testimonials" label="Testimonials" className="pr-surface-rich">
       <h2 className="text-h2 pr-heading mb-10 text-center">{HOME.testimonials.heading}</h2>
       <div className="relative mx-auto max-w-[800px] text-center">
         <button
@@ -392,7 +392,7 @@ function Index() {
       <FeaturedWatch />
 
       {/* 04 */}
-      <WireSection id="craftsmanship" label="Craftsmanship">
+      <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <WireImage ratio="3:2" label="Craftsmanship — movement assembly" />
@@ -447,7 +447,7 @@ function Index() {
       </WireSection>
 
       {/* 06 */}
-      <FullBleedSection id="heritage" label="Heritage" className="bg-rich-black">
+      <FullBleedSection id="heritage" label="Heritage" className="pr-surface-wash">
         <WireImage ratio="16:9" label="Heritage — motorsport archive" />
         <div className="pr-shell mt-14 text-center">
           <h2 className="text-h2 pr-heading">{HOME.heritage.heading}</h2>
@@ -485,7 +485,7 @@ function Index() {
       <Testimonials />
 
       {/* 10 */}
-      <FullBleedSection id="limited-edition" label="Limited edition" className="bg-rich-black">
+      <FullBleedSection id="limited-edition" label="Limited edition" className="pr-surface-wash-strong">
         <div className="relative">
           <WireImage ratio="21:9" label="Limited edition — hero" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
@@ -527,7 +527,7 @@ function Index() {
       <section
         id="final-cta"
         aria-label="Final call to action"
-        className="pr-section border-t border-hairline bg-obsidian"
+        className="pr-section pr-surface-wash"
       >
         <div className="pr-shell">
           <div className="pr-container text-center">
@@ -564,7 +564,7 @@ function HomeFaq() {
   );
 
   return (
-    <WireSection id="faq" label="FAQ">
+    <WireSection id="faq" label="FAQ" className="pr-surface-rich">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[160px]">

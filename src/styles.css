@@ -380,3 +380,32 @@
     animation: none;
   }
 }
+
+/* ── Background rhythm ─────────────────────────────────────────────
+ * Surface scale: obsidian (default) · rich-black · violet washes.
+ * The wash enters from the section's top edge and dissolves before the
+ * bottom so consecutive sections never band.
+ */
+@utility pr-surface-rich {
+  background-color: var(--color-rich-black);
+}
+
+@utility pr-surface-wash {
+  background-color: var(--color-obsidian);
+  background-image: radial-gradient(
+    ellipse 120% 80% at 50% 0%,
+    rgba(75, 29, 107, 0.16) 0%,
+    rgba(75, 29, 107, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+@utility pr-surface-wash-strong {
+  background-color: var(--color-obsidian);
+  background-image: radial-gradient(
+    ellipse 120% 80% at 50% 0%,
+    rgba(75, 29, 107, 0.28) 0%,
+    rgba(75, 29, 107, 0.1) 45%,
+    transparent 75%
+  );
+}

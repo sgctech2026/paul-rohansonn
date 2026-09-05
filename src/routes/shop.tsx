@@ -250,7 +250,7 @@ function ShopPage() {
       </div>
 
       {/* 04 + 05 */}
-      <section className="pr-shell py-14">
+      <section className={cn("pr-shell py-14", filtered.length > 0 && "pr-surface-rich")}>
         <div className="pr-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <aside className="hidden lg:col-span-3 lg:block">
@@ -570,7 +570,7 @@ function FilterSheet({
         role="dialog"
         aria-modal="true"
         aria-label="Filters"
-        className="absolute inset-x-0 bottom-0 flex h-[90vh] flex-col border-t border-gunmetal bg-rich-black"
+        className="absolute inset-x-0 bottom-0 flex h-[90vh] flex-col border-t border-gunmetal bg-graphite"
       >
         <div className="flex items-center justify-between px-5 pt-3">
           <span className="mx-auto h-1 w-10 rounded-[2px] bg-gunmetal" aria-hidden />
@@ -579,7 +579,7 @@ function FilterSheet({
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 pb-6">{children}</div>
-        <div className="flex items-center gap-4 border-t border-hairline bg-rich-black p-5">
+        <div className="flex items-center gap-4 border-t border-hairline bg-graphite p-5">
           <button
             type="button"
             onClick={onClear}
@@ -648,7 +648,7 @@ function SortMenu({ value, onChange }: { value: SortKey; onChange: (k: SortKey) 
             }
           }}
           ref={(el) => el?.focus()}
-          className="absolute right-0 top-[calc(100%+12px)] z-40 w-60 border border-gunmetal bg-rich-black py-2"
+          className="absolute right-0 top-[calc(100%+12px)] z-40 w-60 border border-gunmetal bg-graphite py-2"
         >
           {SORTS.map((s, i) => {
             const selected = s.key === value;
