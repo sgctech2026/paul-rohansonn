@@ -50,7 +50,8 @@ export function CollectionTile({
 
 function Page() {
   return (
-    <div className="pr-shell pb-24 pt-24 lg:pb-40">
+    <div className="pb-24 pt-24 lg:pb-40">
+      <div className="pr-shell">
       <nav aria-label="Breadcrumb" className="text-caption text-silver">
         <Link to="/" className="hover:text-platinum">
           Home
@@ -64,10 +65,15 @@ function Page() {
         <p className="text-body-l mt-6 max-w-[60ch] text-silver">{COLLECTIONS_CONTENT.index.body}</p>
       </div>
 
-      <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-2">
-        {COLLECTIONS.map((c) => (
-          <CollectionTile key={c.slug} name={c.name} slug={c.slug} />
-        ))}
+      </div>
+      <div className="pr-surface-rich mt-16 pt-16 pb-16">
+        <div className="pr-shell">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
+            {COLLECTIONS.map((c) => (
+              <CollectionTile key={c.slug} name={c.name} slug={c.slug} />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -250,7 +250,7 @@ function ShopPage() {
       </div>
 
       {/* 04 + 05 */}
-      <section className="pr-surface-rich pr-shell py-14">
+      <section className={cn("pr-shell py-14", filtered.length > 0 && "pr-surface-rich")}>
         <div className="pr-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <aside className="hidden lg:col-span-3 lg:block">
