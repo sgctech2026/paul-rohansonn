@@ -75,7 +75,7 @@ function Page() {
         </div>
 
       </div>
-      <div className="pr-surface-rich pr-shell">
+      <div className="pr-surface-rich pr-shell mt-16">
         <div className="grid grid-cols-1 gap-12 border-t border-hairline pt-12 lg:grid-cols-2">
           <div>
             <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.items}</h2>
