@@ -86,7 +86,7 @@ function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
 
 function HeroFeatureStrip() {
   return (
-    <div className="pr-hero-strip relative border-t border-hairline bg-obsidian/88 py-4 backdrop-blur lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[88px] lg:py-0">
+    <div className="pr-hero-strip relative border-t border-hairline py-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[88px] lg:py-0">
       <div className="pr-shell h-full">
         <ul className="grid h-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {HOME.hero.features.map((f, i) => (
