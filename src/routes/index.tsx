@@ -508,8 +508,8 @@ function Index() {
 
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-100">
-          <div className="lg:order-2 lg:col-span-52 xl:col-span-58 lg:-mr-8">
+        <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-start">
+          <div className="w-full lg:order-2 lg:-mr-8 lg:w-[52%] xl:w-[58%]">
             <div className="bg-graphite">
               <img
                 src={TEMP.watchParts}
@@ -519,7 +519,7 @@ function Index() {
               />
             </div>
           </div>
-          <div className="lg:order-1 lg:col-span-48 xl:col-span-42">
+          <div className="w-full lg:order-1 lg:w-[48%] xl:w-[42%]">
             <h2 className="text-h2 pr-heading">{HOME.craftsmanship.heading}</h2>
             <p className="text-body-l mt-6 text-silver">{HOME.craftsmanship.body}</p>
             <div className="mt-10 flex flex-col gap-5">
