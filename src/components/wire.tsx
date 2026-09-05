@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useReveal } from "@/hooks/use-reveal";
+
 
 export type WireRatio = "1:1" | "4:5" | "4:3" | "3:4" | "3:2" | "16:9" | "21:9" | "9:16";
 
@@ -52,10 +54,11 @@ export function WireImage({
           loading={eager ? "eager" : "lazy"}
           {...(eager ? { fetchPriority: "high" as const } : {})}
           onError={() => setFailed(true)}
-          className={cn("absolute inset-0 h-full w-full object-cover", imgClassName)}
+          className={cn("pr-img absolute inset-0 h-full w-full object-cover", imgClassName)}
           style={{ objectPosition }}
         />
       ) : (
+
         <>
           <svg
             aria-hidden="true"
@@ -91,7 +94,7 @@ export function WireHeading({
       {Array.from({ length: lines }).map((_, i) => (
         <div
           key={i}
-          className="h-8 bg-gunmetal"
+          className="pr-skeleton h-8 bg-gunmetal"
           style={{ width: i === lines - 1 && lines > 1 ? "45%" : width }}
         />
       ))}
@@ -113,7 +116,7 @@ export function WireText({
       {Array.from({ length: lines }).map((_, i) => (
         <div
           key={i}
-          className="h-3 bg-hairline"
+          className="pr-skeleton h-3 bg-hairline"
           style={{ width: i === lines - 1 && lines > 1 ? "60%" : width }}
         />
       ))}
@@ -136,14 +139,16 @@ export function WireSection({
   children?: ReactNode;
   className?: string;
 }) {
+  const { ref, shown } = useReveal<HTMLDivElement>();
   return (
     <section id={id} aria-label={label} className={cn("pr-section", className)}>
       <div className="pr-shell">
-        <div className="pr-container">
+        <div ref={ref} data-shown={shown} className="pr-container pr-in">
           <WireLabel className="mb-6">{label}</WireLabel>
           {children}
         </div>
       </div>
     </section>
+
   );
 }

@@ -35,7 +35,15 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [announceOpen, setAnnounceOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [bumpKey, setBumpKey] = useState(0);
+  const prevCount = useRef(itemCount);
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (itemCount > prevCount.current) setBumpKey((k) => k + 1);
+    prevCount.current = itemCount;
+  }, [itemCount]);
+
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -129,16 +137,17 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="flex items-center gap-8">
+          <nav aria-label="Main" className="pr-nav flex items-center gap-8">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
+                data-active={isActive(item.to) ? "true" : undefined}
                 className={cn(
-                  "text-[14px] transition-colors duration-200 ease-out",
+                  "text-[14px]",
                   isActive(item.to)
                     ? "text-pure-white underline decoration-electric-purple decoration-1 underline-offset-[6px]"
-                    : "text-silver hover:text-platinum",
+                    : "pr-link text-silver hover:text-platinum",
                 )}
               >
                 {item.label}
@@ -159,12 +168,19 @@ export function SiteHeader() {
             <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
               <ShoppingBag size={24} />
               {itemCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white">
+                <span
+                  key={`d-${bumpKey}`}
+                  className={cn(
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white",
+                    bumpKey > 0 && "pr-badge-pop",
+                  )}
+                >
                   {itemCount}
                 </span>
               )}
             </Link>
           </div>
+
         </div>
 
         {/* Mobile */}
@@ -188,10 +204,17 @@ export function SiteHeader() {
             <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
               <ShoppingBag size={22} />
               {itemCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white">
+                <span
+                  key={`m-${bumpKey}`}
+                  className={cn(
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white",
+                    bumpKey > 0 && "pr-badge-pop",
+                  )}
+                >
                   {itemCount}
                 </span>
               )}
+
             </Link>
           </div>
         </div>
@@ -203,7 +226,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
+          className="pr-drawer fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
         >
           <div className="flex items-center justify-between">
             <Logo className="w-[120px]" />
@@ -217,18 +240,20 @@ export function SiteHeader() {
             </button>
           </div>
           <nav aria-label="Mobile" className="mt-8 flex flex-col">
-            {NAV.map((item) => (
+            {NAV.map((item, i) => (
               <Link
                 key={item.to}
                 to={item.to}
+                style={{ animationDelay: `${i * 40}ms` }}
                 className={cn(
-                  "text-h3 border-b border-hairline py-4",
+                  "pr-drawer-item text-h3 border-b border-hairline py-4",
                   isActive(item.to) ? "text-pure-white" : "text-silver",
                 )}
               >
                 {item.label}
               </Link>
             ))}
+
             <div className="mt-6 flex flex-col border-t border-hairline pt-6">
               <Link to="/account" className="py-3 text-body text-silver">
                 Account

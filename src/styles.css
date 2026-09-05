@@ -73,6 +73,23 @@
   --heading-transform: uppercase;
 }
 
+/* ── Interaction / motion system ──────────────────────────────────
+ * Violet is what the site does when touched, not what it looks like
+ * at rest. These glows are the only shadows on the site and only ever
+ * appear on hover, focus, drag or active states.
+ */
+:root {
+  --violet-glow-soft: 0 0 24px rgba(122, 63, 176, 0.18);
+  --violet-glow-hard: 0 0 32px rgba(122, 63, 176, 0.32);
+  --violet-line: rgba(122, 63, 176, 0.45);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+}
+
+
+
 
 @layer base {
   * {
@@ -237,6 +254,7 @@
 
   /* ---- Controls ---- */
   .pr-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -247,9 +265,15 @@
     font-size: 14px;
     font-weight: 500;
     transition:
-      background-color 200ms ease-out,
-      color 200ms ease-out,
-      border-color 200ms ease-out;
+      background-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .pr-btn:disabled,
+  .pr-btn[aria-disabled="true"] {
+    transition: none;
   }
   .pr-btn-primary {
     background: var(--color-platinum);
@@ -258,19 +282,84 @@
     height: 56px;
     padding-inline: 32px;
   }
-  .pr-btn-primary:hover {
+  .pr-btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 1px solid var(--violet-line);
+    border-radius: 2px;
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+  .pr-btn-primary:hover:not(:disabled),
+  .pr-btn-primary:focus-visible:not(:disabled) {
     background: var(--color-pure-white);
   }
-  .pr-btn-primary:active {
+  .pr-btn-primary:hover:not(:disabled)::after,
+  .pr-btn-primary:focus-visible:not(:disabled)::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .pr-btn-primary:active:not(:disabled) {
     background: var(--color-silver);
+    transform: scale(0.97);
   }
   .pr-btn-secondary {
     border: 1px solid var(--color-gunmetal);
     color: var(--color-platinum);
+    overflow: hidden;
   }
-  .pr-btn-secondary:hover {
+  .pr-btn-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(122, 63, 176, 0.08);
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+  .pr-btn-secondary:hover:not(:disabled),
+  .pr-btn-secondary:focus-visible:not(:disabled) {
     border-color: var(--color-electric-purple);
+    box-shadow: var(--violet-glow-soft);
   }
+  .pr-btn-secondary:hover:not(:disabled)::before,
+  .pr-btn-secondary:focus-visible:not(:disabled)::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .pr-btn-secondary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .pr-btn:disabled::before,
+  .pr-btn:disabled::after {
+    display: none;
+  }
+
+  /* Text link underline wipe */
+  .pr-link {
+    position: relative;
+    background-image: linear-gradient(
+      var(--color-electric-purple),
+      var(--color-electric-purple)
+    );
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--dur-fast) var(--ease-out);
+  }
+  .pr-link:hover,
+  .pr-link:focus-visible {
+    background-size: 100% 1px;
+  }
+
   .pr-input {
     background: transparent;
     border: 0;
@@ -278,14 +367,30 @@
     color: var(--color-platinum);
     font-size: 15px;
     padding: 8px 0;
-    transition: border-color 200ms ease-out;
+    background-image: linear-gradient(
+      var(--color-electric-purple),
+      var(--color-electric-purple)
+    );
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition:
+      background-size var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
   }
   .pr-input::placeholder {
     color: var(--color-ash);
   }
   .pr-input:focus {
-    border-bottom-color: var(--color-electric-purple);
+    outline: none;
+    background-size: 100% 1px;
+    box-shadow: var(--violet-glow-soft);
   }
+  .pr-input[data-invalid="true"] {
+    border-bottom-color: var(--color-error);
+    animation: pr-shake var(--dur-fast) var(--ease-out) 1;
+  }
+
   .pr-range {
     -webkit-appearance: none;
     appearance: none;
@@ -408,4 +513,205 @@
     rgba(75, 29, 107, 0.1) 45%,
     transparent 75%
   );
+}
+
+/* ── Motion primitives ─────────────────────────────────────────── */
+@keyframes pr-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes pr-badge-pop {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(122, 63, 176, 0); }
+  40% { transform: scale(1.3); box-shadow: var(--violet-glow-hard); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(122, 63, 176, 0); }
+}
+.pr-badge-pop {
+  animation: pr-badge-pop var(--dur-slow) var(--ease-out) 1;
+}
+
+@keyframes pr-skeleton {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+.pr-skeleton {
+  animation: pr-skeleton 1.6s ease-in-out infinite;
+}
+
+@keyframes pr-num-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+.pr-num-pop {
+  animation: pr-num-pop var(--dur-fast) var(--ease-out) 1;
+}
+
+/* Section entrance — one reveal per section, fires once */
+.pr-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.pr-in[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+.pr-in-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.pr-in-stagger[data-shown="true"] > * {
+  opacity: 1;
+  transform: none;
+}
+.pr-in-stagger[data-shown="true"] > *:nth-child(2) { transition-delay: 60ms; }
+.pr-in-stagger[data-shown="true"] > *:nth-child(3) { transition-delay: 120ms; }
+.pr-in-stagger[data-shown="true"] > *:nth-child(4) { transition-delay: 180ms; }
+.pr-in-stagger[data-shown="true"] > *:nth-child(5) { transition-delay: 240ms; }
+.pr-in-stagger[data-shown="true"] > *:nth-child(6) { transition-delay: 300ms; }
+
+/* Image treatment: lit on hover of the container */
+.pr-img {
+  filter: brightness(0.92) contrast(1.05);
+  transition:
+    filter var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.group:hover .pr-img,
+.group:focus-within .pr-img,
+.pr-imgwrap:hover .pr-img,
+.pr-imgwrap:focus-within .pr-img {
+  filter: brightness(1) contrast(1.05);
+}
+
+/* Product card */
+.pr-card-frame {
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.group:hover .pr-card-frame,
+.group:focus-within .pr-card-frame {
+  border-color: var(--color-electric-purple);
+  box-shadow: var(--violet-glow-soft);
+}
+.group:hover .pr-card-frame .pr-img,
+.group:focus-within .pr-card-frame .pr-img {
+  transform: scale(1.04);
+}
+.pr-card-press {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.pr-card-press:active {
+  transform: scale(0.99);
+}
+.pr-card-name {
+  background-image: linear-gradient(var(--violet-line), var(--violet-line));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 4px;
+  transition: background-size var(--dur-fast) var(--ease-out);
+}
+.group:hover .pr-card-name,
+.group:focus-within .pr-card-name {
+  background-size: 100% 1px;
+}
+.pr-card-bar {
+  transform: translateY(8px);
+  opacity: 0;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+.group:hover .pr-card-bar,
+.group:focus-within .pr-card-bar {
+  transform: none;
+  opacity: 1;
+}
+@media (hover: none) {
+  .pr-card-bar {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Navigation: hovered item reads as focused */
+.pr-nav:hover a:not(:hover):not([data-active="true"]),
+.pr-nav:focus-within a:not(:focus-visible):not(:hover):not([data-active="true"]) {
+  color: var(--color-ash);
+}
+.pr-nav a {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* Mobile drawer */
+@keyframes pr-drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+@keyframes pr-drawer-item {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+.pr-drawer {
+  animation: pr-drawer-in var(--dur-base) var(--ease-out) both;
+}
+.pr-drawer-item {
+  animation: pr-drawer-item var(--dur-base) var(--ease-out) both;
+}
+
+/* Selected chips / pills */
+.pr-chip {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+.pr-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(122, 63, 176, 0.1);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.pr-chip[aria-pressed="true"]::before,
+.pr-chip[data-selected="true"]::before,
+.pr-chip[aria-checked="true"]::before {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-in,
+  .pr-in-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .pr-img,
+  .pr-card-frame,
+  .pr-card-bar,
+  .pr-card-name,
+  .pr-chip::before,
+  .pr-btn,
+  .pr-input {
+    transition: none !important;
+  }
+  .pr-drawer,
+  .pr-drawer-item,
+  .pr-badge-pop,
+  .pr-skeleton,
+  .pr-num-pop {
+    animation: none !important;
+  }
 }
