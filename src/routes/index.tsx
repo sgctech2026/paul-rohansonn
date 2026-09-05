@@ -264,15 +264,7 @@ function Hero() {
           }}
         />
         <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
-          <img
-            src={TEMP.watchMain}
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="mx-auto h-auto w-[78vw] object-contain"
-          />
+          <HeroProductLoop className="relative mx-auto aspect-square w-[78vw]" />
           {content}
         </div>
       </div>
