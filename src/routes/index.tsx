@@ -508,37 +508,47 @@ function Index() {
 
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
-        <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-start">
-          <div className="w-full lg:order-2 lg:-mr-8 lg:w-[52%] xl:w-[58%]">
-            <div className="bg-graphite">
-              <img
-                src={TEMP.watchParts}
-                alt="Exploded view of the case, movement, and crystal"
-                loading="lazy"
-                className="block h-auto w-full max-w-[1600px] object-contain object-center"
-              />
-            </div>
-          </div>
-          <div className="w-full lg:order-1 lg:w-[48%] xl:w-[42%]">
-            <h2 className="text-h2 pr-heading">{HOME.craftsmanship.heading}</h2>
-            <p className="text-body-l mt-6 text-silver">{HOME.craftsmanship.body}</p>
-            <div className="mt-10 flex flex-col gap-5">
-              {HOME.craftsmanship.features.map((f) => {
-                const Icon = CRAFT_ICONS[f.icon];
-                return (
-                  <div key={f.title} className="flex items-start gap-4">
-                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-silver" aria-hidden="true" />
-                    <div>
-                      <h3 className="text-body text-platinum">{f.title}</h3>
-                      <p className="text-caption mt-1 text-silver">{f.body}</p>
-                    </div>
+        <div className="flex flex-col items-center py-2 lg:py-8">
+          <img
+            src={TEMP.watchParts}
+            alt="Exploded view of the case, movement, and crystal"
+            loading="lazy"
+            className="block aspect-square w-[92vw] object-contain object-center md:w-[88vw] lg:w-[min(70vh,640px)] xl:w-[min(78vh,760px)]"
+          />
+          <h2 className="text-h2 pr-heading mt-12 text-center">{HOME.craftsmanship.heading}</h2>
+          <p className="text-body-l mx-auto mt-5 max-w-[60ch] text-center text-silver">
+            {HOME.craftsmanship.body}
+          </p>
+          <div className="mt-12 grid w-full grid-cols-1 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
+            {HOME.craftsmanship.features.map((f, i) => {
+              const Icon = CRAFT_ICONS[f.icon];
+              return (
+                <div
+                  key={f.title}
+                  className={cn(
+                    "relative flex items-start gap-4 px-0 sm:flex-col sm:items-center sm:gap-3 sm:px-6 sm:text-center",
+                    i > 0 &&
+                      "sm:before:absolute sm:before:bottom-4 sm:before:left-0 sm:before:top-4 sm:before:w-px sm:before:bg-hairline",
+                    i === 2 && "lg:before:block sm:before:hidden",
+                  )}
+                >
+                  <Icon
+                    className="mt-0.5 h-7 w-7 shrink-0 text-silver sm:mt-0"
+                    aria-hidden="true"
+                  />
+                  <div className="sm:contents">
+                    <h3 className="text-caption text-platinum">{f.title}</h3>
+                    <p className="mt-1 max-w-[22ch] text-[12px] leading-[18px] text-silver sm:mt-0">
+                      {f.body}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </WireSection>
+
 
       {/* 05 */}
       <WireSection id="collection" label="Collection">
