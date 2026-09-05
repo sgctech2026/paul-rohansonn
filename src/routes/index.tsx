@@ -267,7 +267,7 @@ function FeaturedWatch() {
               <WireImage
                 ratio="4:3"
                 label={HOME.featured.productLabel}
-                src={TEMP.portraitSide}
+                src={TEMP.watchMain}
                 className="border-0 bg-transparent"
               />
             </div>
@@ -418,10 +418,10 @@ function Index() {
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <WireImage ratio="3:2" label="Craftsmanship — movement assembly" src={TEMP.landscape1} />
+          <div className="lg:order-2 lg:col-span-7">
+            <WireImage ratio="3:2" label="Craftsmanship — exploded view" src={TEMP.watchParts} />
           </div>
-          <div className="lg:col-span-5 lg:pt-24">
+          <div className="lg:order-1 lg:col-span-5 lg:pt-24">
             <h2 className="text-h2 pr-heading">{HOME.craftsmanship.heading}</h2>
             <p className="text-body-l mt-6 text-silver">{HOME.craftsmanship.body}</p>
             <div className="mt-10 grid grid-cols-2 gap-6">
@@ -458,7 +458,11 @@ function Index() {
               <WireImage
                 ratio="4:5"
                 label={c.name}
-                src={portraitAt(HOME.collection.tiles.indexOf(c))}
+                src={
+                  HOME.collection.tiles.indexOf(c) === 0
+                    ? TEMP.watchMain
+                    : portraitAt(HOME.collection.tiles.indexOf(c))
+                }
                 className="transition-colors duration-150 ease-out group-hover:border-electric-purple"
               />
               <p className="text-body-l mt-4 text-pure-white">{c.name}</p>
