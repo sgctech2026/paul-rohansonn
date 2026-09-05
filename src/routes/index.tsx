@@ -86,7 +86,7 @@ function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
 
 function HeroFeatureStrip() {
   return (
-    <div className="pr-hero-strip relative border-t border-hairline py-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[88px] lg:py-0">
+    <div className="pr-hero-strip relative border-t border-hairline py-7 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[88px] lg:py-0">
       <div className="pr-shell h-full">
         <ul className="grid h-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {HOME.hero.features.map((f, i) => (
@@ -95,9 +95,9 @@ function HeroFeatureStrip() {
               className={cn(
                 "pr-feat relative flex items-center gap-3",
                 i > 0 &&
-                  "lg:before:absolute lg:before:bottom-6 lg:before:left-0 lg:before:top-6 lg:before:w-px lg:before:bg-hairline",
-                i > 0 && "lg:pl-6",
-                i < 3 && "lg:pr-6",
+                  "lg:before:absolute lg:before:bottom-5 lg:before:left-0 lg:before:top-5 lg:before:w-px lg:before:bg-hairline",
+                i > 0 && "lg:pl-10",
+                i < 3 && "lg:pr-10",
               )}
             >
               <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
@@ -141,27 +141,25 @@ function HeroProduct({ className }: { className?: string }) {
 
 function Hero() {
   const content = (
-    <div className="pr-hero-content max-w-[400px] xl:max-w-[460px]">
+    <div className="pr-hero-content relative max-w-[400px] xl:max-w-[460px]">
+      <div aria-hidden="true" className="pr-hero-glow" />
       <p
         className="text-caption font-500 text-electric-purple"
-        style={{ letterSpacing: "0.14em" }}
+        style={{ letterSpacing: "0.18em" }}
       >
         {HOME.hero.eyebrow}
       </p>
-      <h1
-        className="text-display-l lg:text-display-xl mt-4 font-600"
-        style={{ letterSpacing: "-0.02em" }}
-      >
+      <h1 className="pr-hero-h1 text-display-l lg:text-display-xl mt-4 font-600">
         <span className="block text-white">{HOME.hero.headingLine1}</span>
-        <span className="block text-electric-purple">{HOME.hero.headingLine2}</span>
+        <span className="pr-hero-h1-accent block">{HOME.hero.headingLine2}</span>
       </h1>
       <p className="text-body mt-6 max-w-[46ch] text-silver">{HOME.hero.body}</p>
       <Link
         to="/shop"
-        className="pr-btn pr-btn-secondary mt-8 inline-flex h-12 w-full items-center justify-center gap-2 md:w-auto"
+        className="pr-btn pr-hero-cta mt-8 inline-flex w-full items-center justify-center gap-2 md:w-auto"
       >
         {HOME.hero.primaryCta}
-        <ChevronRight size={18} aria-hidden="true" />
+        <ChevronRight className="pr-hero-cta-chev" size={16} aria-hidden="true" />
       </Link>
     </div>
   );
@@ -176,7 +174,7 @@ function Hero() {
           aria-hidden="true"
           loading="eager"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[center_top] md:object-[center_right]"
+          className="pr-hero-bg absolute inset-0 h-full w-full object-cover object-[center_top] md:object-[center_right]"
         />
         <div
           aria-hidden="true"
@@ -194,14 +192,14 @@ function Hero() {
       </div>
 
       {/* Desktop / tablet: layered */}
-      <div className="relative hidden h-[78vh] max-h-[860px] min-h-[640px] w-full bg-obsidian lg:block">
+      <div className="relative hidden h-[86vh] max-h-[900px] min-h-[680px] w-full bg-obsidian lg:block">
         <img
           src={HERO_IMAGE}
           alt=""
           aria-hidden="true"
           loading="eager"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[center_right]"
+          className="pr-hero-bg absolute inset-0 h-full w-full object-cover object-[center_right]"
         />
         <div
           aria-hidden="true"
