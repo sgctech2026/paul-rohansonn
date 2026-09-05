@@ -988,3 +988,90 @@ a:focus-visible > .pr-wordmark {
     transition: none !important;
   }
 }
+
+/* ---- Footer newsletter block ---- */
+.pr-news-block {
+  position: relative;
+  border: 1px solid rgba(122, 63, 176, 0.3);
+  border-radius: 2px;
+  padding: 24px;
+  background: radial-gradient(
+    ellipse 140% 120% at 50% 0%,
+    rgba(75, 29, 107, 0.28) 0%,
+    rgba(75, 29, 107, 0.1) 50%,
+    transparent 80%
+  );
+}
+@media (min-width: 768px) {
+  .pr-news-block {
+    padding: 32px;
+    background: radial-gradient(
+      ellipse 120% 140% at 70% 30%,
+      rgba(75, 29, 107, 0.28) 0%,
+      rgba(75, 29, 107, 0.1) 50%,
+      transparent 80%
+    );
+  }
+}
+@media (min-width: 1280px) {
+  .pr-news-block {
+    padding: 40px;
+  }
+}
+.pr-news-input {
+  border-bottom-color: rgba(122, 63, 176, 0.35);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.pr-news-input:focus,
+.pr-news-input:focus-visible {
+  border-bottom-color: var(--color-electric-purple);
+  box-shadow: 0 0 16px rgba(122, 63, 176, 0.25);
+  outline: none;
+}
+.pr-news-input[aria-invalid="true"] {
+  border-bottom-color: var(--color-error);
+}
+.pr-btn-violet {
+  background-color: var(--color-deep-purple);
+  color: #fff;
+  height: 48px;
+  padding-inline: 28px;
+  border: 0;
+  transition:
+    background-color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.pr-btn-violet:hover {
+  background-color: var(--color-electric-purple);
+  box-shadow: 0 0 24px rgba(122, 63, 176, 0.35);
+}
+.pr-btn-violet:active {
+  transform: scale(0.97);
+}
+.pr-btn-violet:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.pr-news-success {
+  animation: pr-news-rise 240ms var(--ease-out) both;
+}
+@keyframes pr-news-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-news-block *,
+  .pr-news-success {
+    animation: none !important;
+    transition: none !important;
+  }
+}
