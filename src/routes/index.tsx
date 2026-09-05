@@ -326,6 +326,7 @@ function SpecChip({ label, Icon }: { label: string; Icon: LucideIcon }) {
 }
 
 function FeaturedWatch() {
+  const [ctaActive, setCtaActive] = useState(false);
   const product = (PRODUCTS.find((p) => p.slug === HOME.featured.sku) ?? PRODUCTS[0])!;
   const specs = [
     `${product.movement} movement`,
@@ -358,7 +359,10 @@ function FeaturedWatch() {
         <div className="pr-container">
           <WireLabel className="mb-6">Featured watch</WireLabel>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="order-1 lg:order-2 lg:col-span-7 lg:mr-[-24px] lg:w-[calc(100%+24px)]">
+            <div
+              data-lift={ctaActive ? "true" : "false"}
+              className="pr-lift order-1 lg:order-2 lg:col-span-7 lg:mr-[-24px] lg:w-[calc(100%+24px)]"
+            >
               <WireImage
                 ratio="4:3"
                 label={HOME.featured.productLabel}
@@ -381,6 +385,10 @@ function FeaturedWatch() {
               <Link
                 to="/product/$slug"
                 params={{ slug: product.slug }}
+                onMouseEnter={() => setCtaActive(true)}
+                onMouseLeave={() => setCtaActive(false)}
+                onFocus={() => setCtaActive(true)}
+                onBlur={() => setCtaActive(false)}
                 className="pr-btn pr-btn-secondary mt-6 w-full lg:w-auto"
               >
                 {HOME.featured.cta}
@@ -439,13 +447,63 @@ function MaterialsRail() {
 
 function Testimonials() {
   const [active, setActive] = useState(0);
+  const [shownIndex, setShownIndex] = useState(0);
+  const [fading, setFading] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const paused = useRef({ hover: false, offscreen: false });
   const items = HOME.testimonials.items;
   const total = items.length;
-  const current = items[active]!;
+  const current = items[shownIndex]!;
+
+  useEffect(() => {
+    if (shownIndex === active) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setShownIndex(active);
+      return;
+    }
+    setFading(true);
+    const t = window.setTimeout(() => {
+      setShownIndex(active);
+      setFading(false);
+    }, 200);
+    return () => window.clearTimeout(t);
+  }, [active, shownIndex]);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    const obs = node
+      ? new IntersectionObserver(
+          ([e]) => {
+            paused.current.offscreen = !e!.isIntersecting;
+          },
+          { threshold: 0.1 },
+        )
+      : undefined;
+    if (node && obs) obs.observe(node);
+    const id = window.setInterval(() => {
+      if (paused.current.hover || paused.current.offscreen) return;
+      setActive((a) => (a + 1) % total);
+    }, 7000);
+    return () => {
+      window.clearInterval(id);
+      obs?.disconnect();
+    };
+  }, [total]);
+
   return (
     <WireSection id="testimonials" label="Testimonials" className="pr-surface-rich">
       <h2 className="text-h2 pr-heading mb-10 text-center">{HOME.testimonials.heading}</h2>
-      <div className="relative mx-auto max-w-[800px] text-center">
+      <div
+        ref={sectionRef}
+        onMouseEnter={() => {
+          paused.current.hover = true;
+        }}
+        onMouseLeave={() => {
+          paused.current.hover = false;
+        }}
+        className="relative mx-auto max-w-[800px] text-center"
+      >
         <button
           type="button"
           aria-label="Previous testimonial"
@@ -463,7 +521,7 @@ function Testimonials() {
           <ChevronRight size={20} />
         </button>
 
-        <div className="px-10">
+        <div className={cn("px-10", fading ? "pr-quote-out" : "pr-quote-in")}>
           <p className="text-h3 mx-auto max-w-[60ch] font-normal">“{current.quote}”</p>
           <span aria-hidden="true" className="mx-auto my-8 block h-px w-10 bg-hairline" />
           <p className="text-caption text-silver">{current.attribution}</p>
@@ -476,9 +534,10 @@ function Testimonials() {
               type="button"
               aria-label={`Go to testimonial ${i + 1}`}
               aria-current={i === active}
+              data-active={i === active ? "true" : "false"}
               onClick={() => setActive(i)}
               className={cn(
-                "h-1.5 w-1.5 rounded-full transition-colors duration-150 ease-out",
+                "pr-dot h-1.5 w-1.5 rounded-full",
                 i === active ? "bg-electric-purple" : "bg-gunmetal",
               )}
             />
@@ -672,13 +731,21 @@ function Index() {
       <HomeFaq />
 
       {/* 13 */}
+      <FinalCta />
+    </>
+  );
+}
+
+function FinalCta() {
+  const { ref, shown } = useReveal<HTMLDivElement>();
+  return (
       <section
         id="final-cta"
         aria-label="Final call to action"
         className="pr-section pr-surface-wash"
       >
         <div className="pr-shell">
-          <div className="pr-container text-center">
+          <div ref={ref} data-shown={shown} className="pr-container pr-in text-center">
             <WireLabel className="mb-10">Final CTA</WireLabel>
             <h2 className="text-h1 pr-heading lg:text-display-l">{HOME.finalCta.heading}</h2>
             <p className="text-body-l mx-auto mt-6 max-w-[52ch] text-silver">{HOME.finalCta.body}</p>
@@ -690,7 +757,6 @@ function Index() {
           </div>
         </div>
       </section>
-    </>
   );
 }
 
