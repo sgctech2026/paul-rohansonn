@@ -36,6 +36,7 @@ export function SiteHeader() {
   const [announceOpen, setAnnounceOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [bumpKey, setBumpKey] = useState(0);
+  const [markHover, setMarkHover] = useState(false);
   const prevCount = useRef(itemCount);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -125,6 +126,7 @@ export function SiteHeader() {
               ? "pr-header-rest bg-obsidian/92 backdrop-blur-[16px]"
               : "pr-header-rest bg-obsidian",
         )}
+        data-wash={markHover ? "bright" : undefined}
       >
         {/* Desktop / tablet */}
         <div
@@ -133,7 +135,12 @@ export function SiteHeader() {
             scrolled ? "h-16" : "h-20",
           )}
         >
-          <Link to="/" aria-label="Paul Rohanson home">
+          <Link
+            to="/"
+            aria-label="Paul Rohanson home"
+            onMouseEnter={() => setMarkHover(true)}
+            onMouseLeave={() => setMarkHover(false)}
+          >
             <Logo />
           </Link>
 
@@ -226,9 +233,9 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="pr-drawer pr-header-rest fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
+          className="pr-drawer fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
         >
-          <div className="flex items-center justify-between">
+          <div className="pr-header-rest -mx-5 flex items-center justify-between px-5 pb-4">
             <Logo className="w-[120px]" />
             <button
               type="button"
