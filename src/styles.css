@@ -1169,14 +1169,16 @@ a:focus-visible > .pr-wordmark {
 }
 @media (min-width: 1024px) {
   .pr-hero-product {
-    width: 46%;
-    right: 8%;
+    width: 44%;
+    right: 6%;
+    bottom: 8%;
   }
 }
 @media (min-width: 1280px) {
   .pr-hero-product {
     width: 46%;
     right: 8%;
+    bottom: 4%;
   }
 }
 @media (min-width: 1440px) {
@@ -1203,6 +1205,14 @@ a:focus-visible > .pr-wordmark {
   );
 }
 @media (min-width: 1024px) {
+  .pr-hero-h1 {
+    font-size: 60px;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+}
+@media (min-width: 1280px) {
   .pr-hero-h1 {
     font-size: 84px;
     line-height: 1.02;
