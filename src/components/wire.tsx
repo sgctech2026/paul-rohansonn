@@ -94,7 +94,7 @@ export function WireHeading({
       {Array.from({ length: lines }).map((_, i) => (
         <div
           key={i}
-          className="h-8 bg-gunmetal"
+          className="pr-skeleton h-8 bg-gunmetal"
           style={{ width: i === lines - 1 && lines > 1 ? "45%" : width }}
         />
       ))}
@@ -116,7 +116,7 @@ export function WireText({
       {Array.from({ length: lines }).map((_, i) => (
         <div
           key={i}
-          className="h-3 bg-hairline"
+          className="pr-skeleton h-3 bg-hairline"
           style={{ width: i === lines - 1 && lines > 1 ? "60%" : width }}
         />
       ))}
