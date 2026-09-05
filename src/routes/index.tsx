@@ -219,10 +219,11 @@ function Hero() {
           aria-hidden="true"
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(to right, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0) 58%)",
+            background:
+              "linear-gradient(to right, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.70) 34%, rgba(8,8,8,0) 58%)",
           }}
         />
-        <HeroProduct className="absolute bottom-[6%] left-[54%] top-[6%] w-[52%] xl:w-[48%]" />
+        <HeroProduct className="pr-hero-product absolute" />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>
