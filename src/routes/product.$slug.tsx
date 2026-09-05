@@ -534,7 +534,7 @@ function ProductView({ product }: { product: Product }) {
                 <p className="text-body-l mt-5 text-pure-white">{r.title}</p>
                 <p className="text-body mt-5 text-silver">{r.body}</p>
                 <div className="mt-6 flex items-center justify-between gap-6">
-                  <WireText lines={1} width="20%" className="w-[140px]" />
+                  <span className="text-caption text-silver">{r.author}</span>
                   <span className="text-caption text-ash">Verified purchase</span>
                 </div>
               </div>

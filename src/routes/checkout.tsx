@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
-import { WireImage, WireText } from "@/components/wire";
+import { WireImage } from "@/components/wire";
 import { formatPHP, useCart, type CartItem } from "@/context/cart";
 import { shippingFor } from "./cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
@@ -617,7 +617,7 @@ function Page() {
                     title="GCash"
                     subtext={CO.paymentSubtexts.gcash}
                   >
-                    <WireText lines={2} />
+                    <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.gcash}</p>
                   </RadioRow>
                   <RadioRow
                     name="payment"
@@ -626,7 +626,7 @@ function Page() {
                     title="Bank transfer"
                     subtext={CO.paymentSubtexts.bank}
                   >
-                    <WireText lines={2} />
+                    <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.bank}</p>
                   </RadioRow>
                 </div>
               </section>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
-import { WireImage, WireText } from "@/components/wire";
+import { WireImage } from "@/components/wire";
 import { formatPHP, type CartItem } from "@/context/cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
 import { TEMP } from "@/data/temp-images";
@@ -30,6 +30,7 @@ type Order = {
   delivery: "standard" | "express";
   payment: "cod" | "card" | "gcash" | "bank";
   email: string;
+  address?: { name: string; street: string; city: string; province: string };
 };
 
 const PAYMENT_LABEL: Record<Order["payment"], string> = {
@@ -82,14 +83,7 @@ function Page() {
             <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.items}</h2>
             <ul className="mt-6 space-y-4">
               {items.length === 0 ? (
-                <li className="flex items-start gap-4">
-                  <div className="w-16 shrink-0">
-                    <WireImage ratio="1:1" label="Front" src={TEMP.portrait1} />
-                  </div>
-                  <div className="flex-1">
-                    <WireText lines={2} />
-                  </div>
-                </li>
+                <li className="text-[14px] leading-6 text-silver">{CONFIRMATION.itemsFallback}</li>
               ) : (
                 items.map((item) => (
                   <li key={item.id} className="flex items-start gap-4">
@@ -124,11 +118,18 @@ function Page() {
 
           <div>
             <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.shipping}</h2>
-            <div className="mt-6 space-y-3">
-              <WireText lines={1} width="60%" />
-              <WireText lines={1} width="75%" />
-              <WireText lines={1} width="50%" />
-              <WireText lines={1} width="45%" />
+            <div className="mt-6 space-y-1 text-[14px] leading-6">
+              {order?.address ? (
+                <>
+                  <p className="text-platinum">{order.address.name}</p>
+                  <p className="text-silver">{order.address.street}</p>
+                  <p className="text-silver">{order.address.city}</p>
+                  <p className="text-silver">{order.address.province}</p>
+                  {order.email ? <p className="text-silver">{order.email}</p> : null}
+                </>
+              ) : (
+                <p className="text-silver">{CONFIRMATION.addressFallback}</p>
+              )}
             </div>
             <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
               <div className="flex justify-between">

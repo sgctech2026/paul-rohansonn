@@ -24,7 +24,7 @@ export type HomeContent = {
     backdropLabel: string;
     productLabel: string;
   };
-  craftsmanship: { heading: string; body: string; stats: string[] };
+  craftsmanship: { heading: string; body: string; stats: { title: string; body: string }[] };
   collection: {
     heading: string;
     link: string;
@@ -32,11 +32,16 @@ export type HomeContent = {
     tiles: { name: string; slug: string; description: string }[];
   };
   heritage: { heading: string; body: string; cta: string };
-  materials: { heading: string; captions: string[] };
+  materials: { heading: string; captions: { caption: string; body: string }[] };
   onTheWrist: { heading: string; body: string; cta: string };
   testimonials: { heading: string; items: { quote: string; attribution: string }[] };
   limited: { heading: string; body: string; availability: string; cta: string };
-  warranty: { heading: string; items: string[] };
+  warranty: { heading: string; items: { title: string; body: string }[] };
+  faq: {
+    heading: string;
+    body: string;
+    items: { question: string; answer: string }[];
+  };
   finalCta: { heading: string; body: string; cta: string };
 };
 
@@ -90,7 +95,16 @@ export const HOME: HomeContent = {
   craftsmanship: {
     heading: "Precision in every detail",
     body: "Every timepiece is assembled with meticulous construction, a mechanical movement at its core, premium finishing across every surface, and an attention to detail that holds up under close inspection.",
-    stats: ["Mechanical Movement", "Hand-Finished"],
+    stats: [
+      {
+        title: "Mechanical Movement",
+        body: "Wound by the wrist, regulated in five positions before it ships.",
+      },
+      {
+        title: "Hand-Finished",
+        body: "Bevels, brushing, and polish are worked by hand at the bench.",
+      },
+    ],
   },
   collection: {
     heading: "The collection",
@@ -126,7 +140,24 @@ export const HOME: HomeContent = {
   },
   materials: {
     heading: "Engineered with purpose",
-    captions: ["Sapphire Crystal", "Stainless Steel", "Precision Movement", "Premium Straps"],
+    captions: [
+      {
+        caption: "Sapphire Crystal",
+        body: "Anti-reflective on the inner face, so the dial reads clearly at an angle.",
+      },
+      {
+        caption: "Stainless Steel",
+        body: "Surgical-grade, brushed and polished in the same pass to hold its edges.",
+      },
+      {
+        caption: "Precision Movement",
+        body: "Assembled, timed, and rested before the caseback goes on.",
+      },
+      {
+        caption: "Premium Straps",
+        body: "Leather and vulcanised rubber, fitted with quick-release bars.",
+      },
+    ],
   },
   onTheWrist: {
     heading: "Made to be worn",
@@ -155,12 +186,49 @@ export const HOME: HomeContent = {
   limited: {
     heading: "Built for the few",
     body: "A limited production run, finished individually and numbered. Once the run is complete, it will not be repeated.",
-    availability: "XXX of XXX pieces remaining",
+    // Production run figures pending — do not publish a count until confirmed.
+    availability: "[Remaining pieces to be confirmed]",
     cta: "Discover limited edition",
   },
   warranty: {
     heading: "Protected beyond purchase",
-    items: ["2-Year Warranty", "Secure Delivery", "Dedicated Support", "Service & Maintenance"],
+    items: [
+      {
+        title: "2-Year Warranty",
+        body: "Worldwide coverage against mechanical and assembly faults.",
+      },
+      { title: "Secure Delivery", body: "Insured courier, signature required on arrival." },
+      { title: "Dedicated Support", body: "One team, from purchase through servicing." },
+      {
+        title: "Service & Maintenance",
+        body: "Regulation, refinishing, and repairs handled in house.",
+      },
+    ],
+  },
+  faq: {
+    heading: "Questions, answered",
+    body: "The things buyers ask before ordering. If yours is not here, the full list sits on the contact page.",
+    items: [
+      {
+        question: "How long does delivery take?",
+        answer:
+          "Orders are dispatched within two business days and delivered in three to five business days nationwide.",
+      },
+      {
+        question: "Is cash on delivery available?",
+        answer: "Yes, nationwide. A ₱100 handling fee applies at checkout.",
+      },
+      {
+        question: "What does the warranty cover?",
+        answer:
+          "Mechanical defects and factory assembly faults for two years from the date of purchase.",
+      },
+      {
+        question: "Can I return a watch?",
+        answer:
+          "Yes, within fourteen days of delivery, provided it is unworn and in its original packaging.",
+      },
+    ],
   },
   finalCta: {
     heading: "Your time starts here",

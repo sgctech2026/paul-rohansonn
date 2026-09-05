@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { WireHeading, WireImage, WireLabel, WireSection, WireText } from "@/components/wire";
+import { WireImage, WireLabel, WireSection } from "@/components/wire";
 import { ABOUT } from "@/content/about";
 import { TEMP, landscapeAt } from "@/data/temp-images";
 
@@ -113,14 +113,14 @@ function Page() {
 
         <div className="mt-12 grid grid-cols-1 items-start gap-10 border-t border-hairline pt-12 lg:grid-cols-2">
           <div>
-            <WireHeading lines={1} width="30%" className="[&>div]:h-14" />
+            <p className="text-h1 pr-heading text-pure-white">Paul Rohanson</p>
           </div>
           <div className="space-y-6">
             {ABOUT.identity.typography.map((row) => (
-              <div key={row} className="flex items-center gap-6">
-                <span className="w-24 shrink-0 text-caption text-silver">{row}</span>
+              <div key={row.label} className="flex items-center gap-6">
+                <span className="w-24 shrink-0 text-caption text-silver">{row.label}</span>
                 <div className="flex-1">
-                  <WireText lines={1} className="[&>div]:h-4" />
+                  <p className="text-body text-platinum">{row.specimen}</p>
                 </div>
               </div>
             ))}
