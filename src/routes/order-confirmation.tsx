@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
-import { WireImage, WireText } from "@/components/wire";
+import { WireImage } from "@/components/wire";
 import { formatPHP, type CartItem } from "@/context/cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
 import { TEMP } from "@/data/temp-images";
@@ -83,14 +83,7 @@ function Page() {
             <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.items}</h2>
             <ul className="mt-6 space-y-4">
               {items.length === 0 ? (
-                <li className="flex items-start gap-4">
-                  <div className="w-16 shrink-0">
-                    <WireImage ratio="1:1" label="Front" src={TEMP.portrait1} />
-                  </div>
-                  <div className="flex-1">
-                    <WireText lines={2} />
-                  </div>
-                </li>
+                <li className="text-[14px] leading-6 text-silver">{CONFIRMATION.itemsFallback}</li>
               ) : (
                 items.map((item) => (
                   <li key={item.id} className="flex items-start gap-4">
