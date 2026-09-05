@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/use-reveal";
+import { isProductShot } from "@/data/temp-images";
 
 
 export type WireRatio = "1:1" | "4:5" | "4:3" | "3:4" | "3:2" | "16:9" | "21:9" | "9:16";
@@ -37,13 +38,18 @@ export function WireImage({
 }) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
+  const product = isProductShot(src);
 
   return (
     <div
       role={showImage && decorative ? undefined : "img"}
       aria-label={showImage && decorative ? undefined : label}
       aria-hidden={showImage && decorative ? true : undefined}
-      className={cn("relative w-full overflow-hidden border border-gunmetal bg-graphite", className)}
+      className={cn(
+        "relative w-full overflow-hidden bg-graphite",
+        product && showImage ? "border-0" : "border border-gunmetal",
+        className,
+      )}
       style={{ aspectRatio: RATIO_MAP[ratio] }}
     >
       {showImage ? (
@@ -54,7 +60,11 @@ export function WireImage({
           loading={eager ? "eager" : "lazy"}
           {...(eager ? { fetchPriority: "high" as const } : {})}
           onError={() => setFailed(true)}
-          className={cn("pr-img absolute inset-0 h-full w-full object-cover", imgClassName)}
+          className={cn(
+            "absolute inset-0 h-full w-full",
+            product ? "object-contain" : "pr-img object-cover",
+            imgClassName,
+          )}
           style={{ objectPosition }}
         />
       ) : (
