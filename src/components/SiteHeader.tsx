@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, Truck, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/context/cart";
 import { cn } from "@/lib/utils";
@@ -101,17 +101,32 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50">
-      {announceOpen && !scrolled && (
-        <div className="pr-announce h-9">
-          <div className="pr-shell flex h-9 items-center justify-center">
-            <p className="text-caption mx-auto text-silver">{FOOTER.announcement}</p>
+      {announceOpen && (
+        <div
+          className="pr-announce"
+          data-collapsed={scrolled ? "true" : undefined}
+        >
+          <div className="relative flex h-8 items-center justify-center px-4 md:h-9 md:px-8">
+            <Link
+              to="/shop"
+              className="pr-announce-link inline-flex items-center gap-2"
+              aria-label="Free insured shipping on orders over ₱7,500.00. Shop now"
+            >
+              <Truck size={14} aria-hidden className="shrink-0 text-white/80" />
+              <span className="pr-announce-text hidden whitespace-nowrap sm:inline">
+                {FOOTER.announcement}
+              </span>
+              <span className="pr-announce-text whitespace-nowrap sm:hidden">
+                Free shipping over ₱7,500.00
+              </span>
+            </Link>
             <button
               type="button"
               aria-label="Dismiss announcement"
               onClick={dismissAnnouncement}
-              className="pr-icon-btn pr-announce-x absolute right-5 md:right-8 lg:right-10"
+              className="pr-announce-x absolute right-4 md:right-5"
             >
-              <X size={16} />
+              <X size={14} />
             </button>
           </div>
         </div>
@@ -121,10 +136,10 @@ export function SiteHeader() {
         className={cn(
           "pr-header-bar",
           overHero
-            ? "bg-transparent"
+            ? "border-b border-transparent bg-transparent"
             : scrolled
-              ? "pr-header-rest bg-obsidian/92 backdrop-blur-[16px]"
-              : "pr-header-rest bg-obsidian",
+              ? "pr-header-rest border-b border-hairline bg-obsidian/92 backdrop-blur-[16px]"
+              : "pr-header-rest border-b border-hairline bg-obsidian",
         )}
         data-wash={markHover ? "bright" : undefined}
       >
