@@ -617,7 +617,7 @@ function Page() {
                     title="GCash"
                     subtext={CO.paymentSubtexts.gcash}
                   >
-                    <WireText lines={2} />
+                    <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.gcash}</p>
                   </RadioRow>
                   <RadioRow
                     name="payment"
@@ -626,7 +626,7 @@ function Page() {
                     title="Bank transfer"
                     subtext={CO.paymentSubtexts.bank}
                   >
-                    <WireText lines={2} />
+                    <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.bank}</p>
                   </RadioRow>
                 </div>
               </section>

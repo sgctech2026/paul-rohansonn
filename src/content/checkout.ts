@@ -19,6 +19,7 @@ export type CheckoutFlowContent = {
     sections: { contact: string; shipping: string; delivery: string; payment: string };
     helpers: { contact: string; shipping: string; delivery: string; payment: string };
     paymentSubtexts: { cod: string; card: string; gcash: string; bank: string };
+    paymentDetails: { gcash: string; bank: string };
     placeOrder: string;
     terms: { before: string; link: string; after: string };
     errors: {
@@ -35,6 +36,8 @@ export type CheckoutFlowContent = {
     heading: string;
     body: string;
     sections: { items: string; shipping: string; estimatedDelivery: string };
+    addressFallback: string;
+    addressFallback: "No delivery address on this order.",
     statusHelper: string;
     trackOrder: string;
     continueShopping: string;
@@ -76,6 +79,10 @@ export const CHECKOUT_FLOW: CheckoutFlowContent = {
       gcash: "You will receive payment instructions after placing the order.",
       bank: "Your order is held for 24 hours pending transfer.",
     },
+    paymentDetails: {
+      gcash: "A payment link is sent to your email once the order is placed. The order is packed as soon as the payment clears.",
+      bank: "Account details are sent to your email once the order is placed. Send the reference number back to client care to confirm the transfer.",
+    },
     placeOrder: "Place order",
     terms: {
       before: "By placing this order you agree to the ",
@@ -100,6 +107,7 @@ export const CHECKOUT_FLOW: CheckoutFlowContent = {
       shipping: "Shipping",
       estimatedDelivery: "Estimated delivery",
     },
+    addressFallback: "No delivery address on this order.",
     statusHelper: "You will receive tracking details once your order is dispatched.",
     trackOrder: "Track order",
     continueShopping: "Continue shopping",
