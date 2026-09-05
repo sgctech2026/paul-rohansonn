@@ -188,7 +188,7 @@ function Hero() {
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
         <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
-          <HeroProduct className="relative mx-auto aspect-square w-[88vw] md:w-[82vw]" />
+          <HeroProduct className="relative mx-auto aspect-square w-[78vw] md:w-[72vw]" />
           {content}
         </div>
       </div>
