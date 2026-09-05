@@ -310,11 +310,11 @@ function MaterialsRail() {
         ref={railRef}
         className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {HOME.materials.captions.map((caption, i) => (
-          <div key={caption} className="w-[240px] shrink-0 snap-start md:w-[320px]">
+        {HOME.materials.captions.map((item, i) => (
+          <div key={item.caption} className="w-[240px] shrink-0 snap-start md:w-[320px]">
             <WireImage ratio="1:1" label={`Material 0${i + 1}`} src={portraitAt(i)} />
-            <p className="text-caption mt-4 text-silver">{caption}</p>
-            <WireText lines={2} className="mt-3" />
+            <p className="text-caption mt-4 text-silver">{item.caption}</p>
+            <p className="text-body mt-3 max-w-[42ch] text-silver">{item.body}</p>
           </div>
         ))}
       </div>
@@ -406,9 +406,9 @@ function Index() {
             <p className="text-body-l mt-6 text-silver">{HOME.craftsmanship.body}</p>
             <div className="mt-10 grid grid-cols-2 gap-6">
               {HOME.craftsmanship.stats.map((stat) => (
-                <div key={stat}>
-                  <h3 className="text-h3">{stat}</h3>
-                  <WireText lines={1} className="mt-3" />
+                <div key={stat.title}>
+                  <h3 className="text-h3">{stat.title}</h3>
+                  <p className="text-body mt-3 max-w-[40ch] text-silver">{stat.body}</p>
                 </div>
               ))}
             </div>
@@ -509,15 +509,15 @@ function Index() {
       <WireSection id="warranty-service" label="Warranty and service">
         <h2 className="text-h2 pr-heading mb-10">{HOME.warranty.heading}</h2>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {HOME.warranty.items.map((title, i) => {
+          {HOME.warranty.items.map((item, i) => {
             const Icon = WARRANTY_ICONS[i] ?? ShieldCheck;
             return (
-            <div key={title}>
+            <div key={item.title}>
               <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center text-silver">
                 <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <h3 className="text-h3 mt-6">{title}</h3>
-              <WireText lines={2} className="mt-4" />
+              <h3 className="text-h3 mt-6">{item.title}</h3>
+              <p className="text-body mt-4 max-w-[40ch] text-silver">{item.body}</p>
             </div>
             );
           })}
@@ -552,10 +552,8 @@ function Index() {
   );
 }
 
-const HOME_FAQ_IDS = ["faq-1", "faq-2", "faq-3", "faq-4"];
-
 function HomeFaq() {
-  const [open, setOpen] = useState<Record<string, boolean>>({ "faq-1": true });
+  const [open, setOpen] = useState<Record<string, boolean>>({ "faq-0": true });
 
   const allQuestionsLink = (className: string) => (
     <Link
@@ -574,20 +572,20 @@ function HomeFaq() {
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[160px]">
-            <h2>
-              <WireHeading lines={2} width="70%" />
-            </h2>
-            <WireText lines={2} className="mt-6 max-w-[60ch]" />
+            <h2 className="text-h2 pr-heading">{HOME.faq.heading}</h2>
+            <p className="text-body mt-6 max-w-[60ch] text-silver">{HOME.faq.body}</p>
             <div className="mt-8 hidden lg:block">{allQuestionsLink("")}</div>
           </div>
         </div>
         <div className="lg:col-span-7">
-          {HOME_FAQ_IDS.map((id) => (
+          {HOME.faq.items.map((item, i) => (
             <FaqAccordionItem
-              key={id}
-              id={`home-${id}`}
-              open={Boolean(open[id])}
-              onToggle={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}
+              key={item.question}
+              id={`home-faq-${i}`}
+              question={item.question}
+              answer={item.answer}
+              open={Boolean(open[`faq-${i}`])}
+              onToggle={() => setOpen((o) => ({ ...o, [`faq-${i}`]: !o[`faq-${i}`] }))}
               questionWidth="75%"
               paddingClass="py-7"
               headingLevel="h3"
