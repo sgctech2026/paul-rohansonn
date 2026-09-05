@@ -123,15 +123,8 @@ const HERO_RADIAL =
 const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
 
 function HeroProduct({ className }: { className?: string }) {
-  const [entered, setEntered] = useState(false);
-
-  useEffect(() => {
-    const enter = window.setTimeout(() => setEntered(true), 200);
-    return () => window.clearTimeout(enter);
-  }, []);
-
   return (
-    <div aria-hidden="true" className={className}>
+    <div aria-hidden="true" className={`pr-hero-product-fade ${className ?? ""}`}>
       <img
         src={HERO_PRODUCT}
         alt=""
@@ -140,17 +133,11 @@ function HeroProduct({ className }: { className?: string }) {
         fetchPriority="high"
         decoding="async"
         className="absolute inset-0 h-full w-full border-0 bg-transparent object-contain shadow-none"
-        style={{
-          objectPosition: "center",
-          opacity: entered ? 1 : 0,
-          transition: "opacity 800ms cubic-bezier(0.4, 0, 0.2, 1)",
-        }}
+        style={{ objectPosition: "center", opacity: 1 }}
       />
     </div>
   );
 }
-
-
 
 function Hero() {
   const content = (
