@@ -471,15 +471,16 @@ function Index() {
 
       {/* 02 */}
       <WireSection id="brand-promise" label="Brand promise">
-        <h2 className="text-h2 pr-heading mb-10">{HOME.brandPromise.heading}</h2>
-        <div className="pr-in-stagger grid grid-cols-1 gap-10 md:grid-cols-3">
+        <h2 className="text-h2 pr-heading mb-14 text-white">{HOME.brandPromise.heading}</h2>
+        <div className="pr-in-stagger pr-promise-grid grid grid-cols-1 items-stretch gap-10 md:grid-cols-3">
           {HOME.brandPromise.items.map((item) => (
-            <div key={item.heading} className="border-t border-hairline pt-6">
-              <h3 className="text-h3">{item.heading}</h3>
+            <div key={item.heading} className="pr-promise-card flex h-full flex-col">
+              <h3 className="text-h3 text-white">{item.heading}</h3>
               <p className="text-body mt-6 max-w-[45ch] text-silver">{item.body}</p>
             </div>
           ))}
         </div>
+
       </WireSection>
 
       {/* 03 */}
