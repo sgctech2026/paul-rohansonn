@@ -23,6 +23,7 @@ import { HOME } from "@/content/home";
 import { PRODUCTS } from "@/data/products";
 import { formatPHP } from "@/context/cart";
 import { cn } from "@/lib/utils";
+import { useReveal } from "@/hooks/use-reveal";
 
 const CRAFT_ICONS = { cog: Cog, rotate: RotateCw, diamond: Diamond, droplet: Droplet } as const;
 import { TEMP, portraitAt } from "@/data/temp-images";
@@ -58,12 +59,15 @@ function FullBleedSection({
   children: ReactNode;
   className?: string;
 }) {
+  const { ref, shown } = useReveal<HTMLDivElement>();
   return (
     <section id={id} aria-label={label} className={cn("pr-section", className)}>
-      <div className="pr-shell">
-        <WireLabel className="mb-6">{label}</WireLabel>
+      <div ref={ref} data-shown={shown} className="pr-in">
+        <div className="pr-shell">
+          <WireLabel className="mb-6">{label}</WireLabel>
+        </div>
+        {children}
       </div>
-      {children}
     </section>
   );
 }
@@ -74,7 +78,7 @@ const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldChec
 
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
   return (
-    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center text-silver">
+    <span aria-hidden="true" className="pr-feat-icon flex h-9 w-9 shrink-0 items-center justify-center text-silver">
       <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
     </span>
   );
@@ -89,7 +93,7 @@ function HeroFeatureStrip() {
             <li
               key={f.title}
               className={cn(
-                "relative flex items-center gap-3",
+                "pr-feat relative flex items-center gap-3",
                 i > 0 &&
                   "lg:before:absolute lg:before:bottom-6 lg:before:left-0 lg:before:top-6 lg:before:w-px lg:before:bg-hairline",
                 i > 0 && "lg:pl-6",
@@ -98,7 +102,7 @@ function HeroFeatureStrip() {
             >
               <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
               <div>
-                <p className="text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
+                <p className="pr-feat-title text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
                   {f.title}
                 </p>
                 <p className="text-[12px] leading-4 text-silver">{f.body}</p>
@@ -309,10 +313,10 @@ const SPEC_ICONS: LucideIcon[] = [RotateCw, Droplet, Diamond, Watch];
 
 function SpecChip({ label, Icon }: { label: string; Icon: LucideIcon }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="pr-spec flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center text-silver"
+        className="pr-spec-icon flex h-8 w-8 shrink-0 items-center justify-center text-silver"
       >
         <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
       </span>
@@ -403,7 +407,7 @@ function MaterialsRail() {
             type="button"
             aria-label="Previous materials"
             onClick={() => scrollBy(-1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
+            className="pr-rail-arrow flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
           >
             <ChevronLeft size={16} />
           </button>
@@ -411,7 +415,7 @@ function MaterialsRail() {
             type="button"
             aria-label="Next materials"
             onClick={() => scrollBy(1)}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
+            className="pr-rail-arrow flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
           >
             <ChevronRight size={16} />
           </button>
@@ -419,7 +423,7 @@ function MaterialsRail() {
       </div>
       <div
         ref={railRef}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="pr-rail-mask flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {HOME.materials.captions.map((item, i) => (
           <div key={item.caption} className="w-[240px] shrink-0 snap-start md:w-[320px]">
@@ -567,7 +571,7 @@ function Index() {
               key={c.slug}
               to="/collection/$slug"
               params={{ slug: c.slug }}
-              className="group block"
+              className="group pr-tile-press block"
             >
               <WireImage
                 ratio="4:5"
@@ -577,9 +581,9 @@ function Index() {
                     ? TEMP.watchMain
                     : portraitAt(HOME.collection.tiles.indexOf(c))
                 }
-                className="transition-colors duration-150 ease-out group-hover:border-electric-purple"
+                className="pr-tile-frame"
               />
-              <p className="text-body-l mt-4 text-pure-white">{c.name}</p>
+              <p className="pr-card-name text-body-l mt-4 inline-block text-pure-white">{c.name}</p>
               <p className="text-body mt-3 text-silver">{c.description}</p>
               <span className="text-caption mt-3 inline-block border-b border-electric-purple pb-1 text-platinum">
                 {HOME.collection.exploreLabel}
