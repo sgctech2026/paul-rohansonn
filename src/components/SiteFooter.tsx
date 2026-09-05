@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import { Check, ChevronDown, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { FOOTER, type FooterLink } from "@/content/footer";
