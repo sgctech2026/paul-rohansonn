@@ -456,7 +456,7 @@ function FilterGroups({
             className="pr-input w-full"
             value={formatPHP(min)}
             onChange={(e) => {
-              const n = Number(e.target.value.replace(/[^\d]/g, ""));
+              const n = Number(e.target.value.replace(/[^\d.]/g, ""));
               if (Number.isFinite(n)) onPrice(Math.min(n, max), max);
             }}
           />
@@ -466,7 +466,7 @@ function FilterGroups({
             className="pr-input w-full"
             value={formatPHP(max)}
             onChange={(e) => {
-              const n = Number(e.target.value.replace(/[^\d]/g, ""));
+              const n = Number(e.target.value.replace(/[^\d.]/g, ""));
               if (Number.isFinite(n)) onPrice(min, Math.max(n, min));
             }}
           />
