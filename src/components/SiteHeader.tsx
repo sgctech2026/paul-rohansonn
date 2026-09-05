@@ -35,7 +35,15 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [announceOpen, setAnnounceOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [bumpKey, setBumpKey] = useState(0);
+  const prevCount = useRef(itemCount);
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (itemCount > prevCount.current) setBumpKey((k) => k + 1);
+    prevCount.current = itemCount;
+  }, [itemCount]);
+
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
