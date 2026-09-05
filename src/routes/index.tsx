@@ -199,7 +199,7 @@ function Hero() {
           }}
         />
         <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
-          <HeroProductLoop className="relative mx-auto aspect-square w-[78vw]" />
+          <HeroProduct className="relative mx-auto aspect-square w-[88vw] md:w-[82vw]" />
           {content}
         </div>
       </div>
@@ -222,7 +222,7 @@ function Hero() {
             background: "linear-gradient(to right, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0) 58%)",
           }}
         />
-        <HeroProductLoop className="absolute bottom-[calc(88px+2%)] left-[52%] top-[8%] w-[46%]" />
+        <HeroProduct className="absolute bottom-[6%] left-[54%] top-[6%] w-[52%] xl:w-[48%]" />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>
