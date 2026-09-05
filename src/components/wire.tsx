@@ -50,7 +50,7 @@ export function WireImage({
         product && showImage ? "border-0" : "border border-gunmetal",
         className,
       )}
-      style={{ aspectRatio: RATIO_MAP[ratio] }}
+      style={{ aspectRatio: product && showImage ? "1 / 1" : RATIO_MAP[ratio] }}
     >
       {showImage ? (
         <img
