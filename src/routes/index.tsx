@@ -111,6 +111,110 @@ function HeroFeatureStrip() {
 const HERO_IMAGE =
   "https://paulrohanson.b-cdn.net/Home/ChatGPT%20Image%20Sep%205%2C%202026%2C%2009_23_04%20AM.webp";
 
+const HERO_HOLD = 5000;
+const HERO_FADE = 1600;
+const HERO_EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
+
+function HeroProductLoop({ className }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [frame, setFrame] = useState(0);
+  const [entered, setEntered] = useState(false);
+  const [loop, setLoop] = useState(false);
+  const paused = useRef({ hidden: false, offscreen: false, hover: false });
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const narrow = window.matchMedia("(max-width: 389px)").matches;
+    const enter = window.setTimeout(() => setEntered(true), 200);
+    if (reduced || narrow) return () => window.clearTimeout(enter);
+
+    const start = window.setTimeout(() => setLoop(true), 1000);
+    return () => {
+      window.clearTimeout(enter);
+      window.clearTimeout(start);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!loop) return;
+    const node = ref.current;
+    let timer = 0;
+
+    const onVisibility = () => {
+      paused.current.hidden = document.hidden;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    let obs: IntersectionObserver | undefined;
+    if (node) {
+      obs = new IntersectionObserver(
+        ([e]) => {
+          paused.current.offscreen = !e!.isIntersecting;
+        },
+        { threshold: 0 },
+      );
+      obs.observe(node);
+    }
+
+    const tick = () => {
+      const p = paused.current;
+      if (p.hidden || p.offscreen || p.hover) {
+        timer = window.setTimeout(tick, 400);
+        return;
+      }
+      setFrame((f) => (f === 0 ? 1 : 0));
+      timer = window.setTimeout(tick, HERO_HOLD + HERO_FADE);
+    };
+    timer = window.setTimeout(tick, HERO_HOLD);
+
+    return () => {
+      window.clearTimeout(timer);
+      obs?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [loop]);
+
+  const layer = (src: string, index: number, eager: boolean) => {
+    const active = frame === index;
+    return (
+      <img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        {...(eager
+          ? { loading: "eager" as const, fetchPriority: "high" as const }
+          : { loading: "eager" as const })}
+        className="absolute inset-0 h-full w-full object-contain will-change-[opacity,transform]"
+        style={{
+          objectPosition: "center",
+          opacity: eager ? (entered && active ? 1 : 0) : active ? 1 : 0,
+          transform: active ? "scale(1)" : "scale(1.015)",
+          transition: `opacity ${eager && !loop ? 800 : HERO_FADE}ms ${HERO_EASE}, transform ${HERO_FADE}ms ${HERO_EASE}`,
+        }}
+      />
+    );
+  };
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      onMouseEnter={() => {
+        paused.current.hover = true;
+      }}
+      onMouseLeave={() => {
+        paused.current.hover = false;
+      }}
+      className={className}
+    >
+      {layer(TEMP.watchMain, 0, true)}
+      {layer(TEMP.watchParts, 1, false)}
+    </div>
+  );
+}
+
+
 function Hero() {
   const content = (
     <div className="pr-hero-content max-w-[400px] xl:max-w-[460px]">
