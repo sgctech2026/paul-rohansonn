@@ -99,7 +99,7 @@ function Page() {
           </span>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-3">
-          {items.map((p) => (
+          {items.map((p, i) => (
             <ProductCard key={p.slug} product={p} index={i} />
           ))}
         </div>
@@ -133,7 +133,7 @@ function Page() {
       <WireSection id="collection-related" label="06 Other collections">
         <h2 className="text-h2 pr-heading">{DETAIL.related.heading}</h2>
         <div className="mt-12 flex gap-8 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible">
-          {others.map((c) => (
+          {others.map((c, i) => (
             <div key={c.slug} className="w-[280px] shrink-0 lg:w-auto">
               <CollectionTile name={c.name} slug={c.slug} ratio="3:2" index={i} />
             </div>

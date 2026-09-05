@@ -73,7 +73,7 @@ function Page() {
       <div className="pr-surface-rich mt-16">
         <div className="pr-shell">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-            {COLLECTIONS.map((c) => (
+            {COLLECTIONS.map((c, i) => (
               <CollectionTile key={c.slug} name={c.name} slug={c.slug} index={i} />
             ))}
           </div>

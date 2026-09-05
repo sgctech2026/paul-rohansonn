@@ -274,7 +274,7 @@ function ShopPage() {
               ) : (
                 <>
                   <div className="grid grid-cols-2 gap-5 lg:grid-cols-3 lg:gap-10">
-                    {visible.map((p) => (
+                    {visible.map((p, i) => (
                       <ProductCard key={p.slug} product={p} index={i} />
                     ))}
                   </div>

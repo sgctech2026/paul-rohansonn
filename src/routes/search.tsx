@@ -113,7 +113,7 @@ function Page() {
               {results.length} {results.length === 1 ? "result" : "results"}
             </p>
             <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3">
-              {results.map((p) => (
+              {results.map((p, i) => (
                 <ProductCard key={p.slug} product={p} index={i} />
               ))}
             </div>
