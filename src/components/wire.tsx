@@ -139,14 +139,16 @@ export function WireSection({
   children?: ReactNode;
   className?: string;
 }) {
+  const { ref, shown } = useReveal<HTMLDivElement>();
   return (
     <section id={id} aria-label={label} className={cn("pr-section", className)}>
       <div className="pr-shell">
-        <div className="pr-container">
+        <div ref={ref} data-shown={shown} className="pr-container pr-in">
           <WireLabel className="mb-6">{label}</WireLabel>
           {children}
         </div>
       </div>
     </section>
+
   );
 }
