@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ComingSoon } from "@/components/ComingSoon";
 import { WireHeading, WireImage, WireText } from "@/components/wire";
 import { MISC } from "@/content/misc";
+import { portraitAt } from "@/data/temp-images";
 
 const NAV = ["Orders", "Addresses", "Wishlist", "Details", "Sign out"];
 
@@ -42,7 +43,7 @@ function Page() {
               {Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className="flex items-start gap-6 border-b border-hairline pb-8">
                   <div className="w-16 shrink-0">
-                    <WireImage ratio="1:1" label={`Order 0${i + 1}`} />
+                    <WireImage ratio="1:1" label={`Order 0${i + 1}`} src={portraitAt(i)} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <WireHeading lines={1} width="50%" />

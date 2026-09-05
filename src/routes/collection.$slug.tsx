@@ -5,6 +5,7 @@ import { formatPHP } from "@/context/cart";
 import { COLLECTIONS, PRODUCTS } from "@/data/products";
 import { COLLECTIONS_CONTENT } from "@/content/collections";
 import { CollectionTile } from "./collection.index";
+import { TEMP, portraitAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/collection/$slug")({
   head: () => ({
@@ -50,7 +51,7 @@ function Page() {
           <WireLabel className="pt-8">01 Collection hero</WireLabel>
         </div>
         <div className="relative mt-6 h-[70vh] w-full overflow-hidden">
-          <WireImage ratio="21:9" label={copy.heroImageLabel} className="h-full" />
+          <WireImage ratio="21:9" label={copy.heroImageLabel} src={TEMP.heroBg} className="h-full" />
           <div className="absolute bottom-10 left-10 right-10 max-w-[720px]">
             <nav aria-label="Breadcrumb" className="text-caption text-silver">
               <Link to="/" className="hover:text-platinum">
@@ -85,7 +86,7 @@ function Page() {
             </Link>
           </div>
           <div className="lg:col-span-7">
-            <WireImage ratio="4:5" label={DETAIL.featured.imageLabel} />
+            <WireImage ratio="4:5" label={DETAIL.featured.imageLabel} src={TEMP.portraitSide} />
           </div>
         </div>
       </WireSection>
@@ -107,7 +108,7 @@ function Page() {
       <WireSection id="collection-story" label="04 Collection story">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <WireImage ratio="3:2" label={copy.storyImageLabel} />
+            <WireImage ratio="3:2" label={copy.storyImageLabel} src={TEMP.landscape2} />
           </div>
           <div className="lg:col-span-5 lg:mt-24">
             <h2 className="text-h1 pr-heading">{DETAIL.story.heading}</h2>
@@ -121,7 +122,7 @@ function Page() {
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
           {copy.details.map((d) => (
             <div key={d.title}>
-              <WireImage ratio="1:1" label={d.imageLabel} />
+              <WireImage ratio="1:1" label={d.imageLabel} src={portraitAt(DETAIL.details.items.indexOf(d))} />
               <h3 className="text-h3 mt-6">{d.title}</h3>
               <p className="text-body mt-4 text-silver">{d.body}</p>
             </div>
