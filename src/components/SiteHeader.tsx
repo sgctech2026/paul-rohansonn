@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, Truck, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/context/cart";
 import { cn } from "@/lib/utils";
