@@ -237,6 +237,7 @@
 
   /* ---- Controls ---- */
   .pr-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -247,9 +248,15 @@
     font-size: 14px;
     font-weight: 500;
     transition:
-      background-color 200ms ease-out,
-      color 200ms ease-out,
-      border-color 200ms ease-out;
+      background-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .pr-btn:disabled,
+  .pr-btn[aria-disabled="true"] {
+    transition: none;
   }
   .pr-btn-primary {
     background: var(--color-platinum);
@@ -258,19 +265,84 @@
     height: 56px;
     padding-inline: 32px;
   }
-  .pr-btn-primary:hover {
+  .pr-btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 1px solid var(--violet-line);
+    border-radius: 2px;
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+  .pr-btn-primary:hover:not(:disabled),
+  .pr-btn-primary:focus-visible:not(:disabled) {
     background: var(--color-pure-white);
   }
-  .pr-btn-primary:active {
+  .pr-btn-primary:hover:not(:disabled)::after,
+  .pr-btn-primary:focus-visible:not(:disabled)::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .pr-btn-primary:active:not(:disabled) {
     background: var(--color-silver);
+    transform: scale(0.97);
   }
   .pr-btn-secondary {
     border: 1px solid var(--color-gunmetal);
     color: var(--color-platinum);
+    overflow: hidden;
   }
-  .pr-btn-secondary:hover {
+  .pr-btn-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(122, 63, 176, 0.08);
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+  .pr-btn-secondary:hover:not(:disabled),
+  .pr-btn-secondary:focus-visible:not(:disabled) {
     border-color: var(--color-electric-purple);
+    box-shadow: var(--violet-glow-soft);
   }
+  .pr-btn-secondary:hover:not(:disabled)::before,
+  .pr-btn-secondary:focus-visible:not(:disabled)::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .pr-btn-secondary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .pr-btn:disabled::before,
+  .pr-btn:disabled::after {
+    display: none;
+  }
+
+  /* Text link underline wipe */
+  .pr-link {
+    position: relative;
+    background-image: linear-gradient(
+      var(--color-electric-purple),
+      var(--color-electric-purple)
+    );
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--dur-fast) var(--ease-out);
+  }
+  .pr-link:hover,
+  .pr-link:focus-visible {
+    background-size: 100% 1px;
+  }
+
   .pr-input {
     background: transparent;
     border: 0;
@@ -278,14 +350,30 @@
     color: var(--color-platinum);
     font-size: 15px;
     padding: 8px 0;
-    transition: border-color 200ms ease-out;
+    background-image: linear-gradient(
+      var(--color-electric-purple),
+      var(--color-electric-purple)
+    );
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition:
+      background-size var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
   }
   .pr-input::placeholder {
     color: var(--color-ash);
   }
   .pr-input:focus {
-    border-bottom-color: var(--color-electric-purple);
+    outline: none;
+    background-size: 100% 1px;
+    box-shadow: var(--violet-glow-soft);
   }
+  .pr-input[data-invalid="true"] {
+    border-bottom-color: var(--color-error);
+    animation: pr-shake var(--dur-fast) var(--ease-out) 1;
+  }
+
   .pr-range {
     -webkit-appearance: none;
     appearance: none;
