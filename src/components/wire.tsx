@@ -26,6 +26,7 @@ export function WireImage({
   eager = false,
   imgClassName,
   objectPosition = "center",
+  fill = false,
 }: {
   ratio?: WireRatio;
   label: string;
@@ -35,10 +36,11 @@ export function WireImage({
   eager?: boolean;
   imgClassName?: string;
   objectPosition?: string;
+  fill?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
-  const product = isProductShot(src);
+  const product = isProductShot(src) && !fill;
 
   return (
     <div
