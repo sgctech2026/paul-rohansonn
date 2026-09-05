@@ -90,5 +90,5 @@ export const FOOTER: FooterContent = {
     { label: "Terms", href: "/contact" },
     { label: "Accessibility", href: "/contact" },
   ],
-  announcement: "Free insured shipping on orders over ₱200,000.",
+  announcement: "Free insured shipping on orders over ₱7,500.00.",
 };

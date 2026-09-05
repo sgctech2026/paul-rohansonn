@@ -41,9 +41,9 @@ const STEPS = [
 ];
 
 const OPTIONS = [
-  { tier: "Complete service", frequency: "Every 5 years", price: "From ₱18,000" },
-  { tier: "Partial service", frequency: "Every 2–3 years", price: "From ₱9,000" },
-  { tier: "Strap and battery", frequency: "As needed", price: "From ₱3,500" },
+  { tier: "Complete service", frequency: "Every 5 years", price: "From ₱1,200.00" },
+  { tier: "Partial service", frequency: "Every 2–3 years", price: "From ₱750.00" },
+  { tier: "Strap and battery", frequency: "As needed", price: "From ₱350.00" },
 ];
 
 const SUPPORT: { name: string; link: string; to?: string }[] = [

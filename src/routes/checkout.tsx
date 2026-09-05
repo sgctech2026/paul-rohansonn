@@ -191,8 +191,8 @@ function Page() {
     if (hydrated && itemCount === 0) navigate({ to: "/cart" });
   }, [hydrated, itemCount, navigate]);
 
-  const shipping = delivery === "express" ? 1500 : shippingFor(subtotal);
-  const codFee = payment === "cod" ? 500 : 0;
+  const shipping = delivery === "express" ? 300 : shippingFor(subtotal);
+  const codFee = payment === "cod" ? 100 : 0;
   const total = subtotal + shipping + codFee;
 
   const set = (name: string, value: string) => {
@@ -523,7 +523,7 @@ function Page() {
                     onSelect={() => setDelivery("express")}
                     title="Express delivery"
                     subtext="1–2 business days"
-                    price="₱1,500"
+                    price="₱300.00"
                   />
                 </div>
               </section>

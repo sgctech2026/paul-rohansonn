@@ -27,7 +27,7 @@ export function slugForRef(ref: string) {
 }
 
 export function shippingFor(subtotal: number) {
-  return subtotal >= 200000 ? 0 : 1500;
+  return subtotal >= 7500 ? 0 : 150;
 }
 
 function Page() {

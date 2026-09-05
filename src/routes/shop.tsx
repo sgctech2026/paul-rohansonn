@@ -434,7 +434,7 @@ function FilterGroups({
             aria-label="Minimum price"
             min={PRICE_MIN}
             max={PRICE_MAX}
-            step={5000}
+            step={500}
             value={min}
             onChange={(e) => onPrice(Math.min(Number(e.target.value), max), max)}
             className="pr-range absolute inset-0 w-full"
@@ -444,7 +444,7 @@ function FilterGroups({
             aria-label="Maximum price"
             min={PRICE_MIN}
             max={PRICE_MAX}
-            step={5000}
+            step={500}
             value={max}
             onChange={(e) => onPrice(min, Math.max(Number(e.target.value), min))}
             className="pr-range absolute inset-0 w-full"

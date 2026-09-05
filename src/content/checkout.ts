@@ -46,7 +46,7 @@ export const CHECKOUT_FLOW: CheckoutFlowContent = {
   cart: {
     heading: "Cart",
     freeShippingApplied: "Free insured shipping applied.",
-    freeShippingThreshold: "Free shipping on orders over ₱200,000.",
+    freeShippingThreshold: "Free shipping on orders over ₱7,500.00.",
     assurances: ["Secure checkout", "Insured shipping", "14-day returns"],
     checkout: "Checkout",
     continueShopping: "Continue shopping",
@@ -71,7 +71,7 @@ export const CHECKOUT_FLOW: CheckoutFlowContent = {
       payment: "All prices include VAT.",
     },
     paymentSubtexts: {
-      cod: "Pay the courier on arrival. A ₱500 handling fee applies.",
+      cod: "Pay the courier on arrival. A ₱100.00 handling fee applies.",
       card: "Processed securely. Card details are not stored.",
       gcash: "You will receive payment instructions after placing the order.",
       bank: "Your order is held for 24 hours pending transfer.",
