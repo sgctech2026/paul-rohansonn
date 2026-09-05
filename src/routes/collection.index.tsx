@@ -26,10 +26,12 @@ export function CollectionTile({
   name,
   slug,
   ratio = "16:9",
+  index = 0,
 }: {
   name: string;
   slug: string;
   ratio?: "16:9" | "3:2";
+  index?: number;
 }) {
   const count = collectionCount(slug);
   const copy = COLLECTIONS_CONTENT.index.tiles[slug];
@@ -72,7 +74,7 @@ function Page() {
         <div className="pr-shell">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
             {COLLECTIONS.map((c) => (
-              <CollectionTile key={c.slug} name={c.name} slug={c.slug} />
+              <CollectionTile key={c.slug} name={c.name} slug={c.slug} index={i} />
             ))}
           </div>
         </div>

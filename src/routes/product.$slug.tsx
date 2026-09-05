@@ -555,7 +555,7 @@ function ProductView({ product }: { product: Product }) {
           <h2 className="pr-heading text-h2">{PRODUCT.related.heading}</h2>
           <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-10">
             {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <ProductCard key={p.slug} product={p} index={i} />
             ))}
           </div>
         </div>

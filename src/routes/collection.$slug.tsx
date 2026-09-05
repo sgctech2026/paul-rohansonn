@@ -100,7 +100,7 @@ function Page() {
         </div>
         <div className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-3">
           {items.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+            <ProductCard key={p.slug} product={p} index={i} />
           ))}
         </div>
       </WireSection>
@@ -120,9 +120,9 @@ function Page() {
       <WireSection id="collection-details" label="05 Design details" className="pr-surface-rich">
         <h2 className="text-h2 pr-heading">{DETAIL.details.heading}</h2>
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
-          {copy.details.map((d) => (
+          {copy.details.map((d, i) => (
             <div key={d.title}>
-              <WireImage ratio="1:1" label={d.imageLabel} src={portraitAt(DETAIL.details.items.indexOf(d))} />
+              <WireImage ratio="1:1" label={d.imageLabel} src={portraitAt(i)} />
               <h3 className="text-h3 mt-6">{d.title}</h3>
               <p className="text-body mt-4 text-silver">{d.body}</p>
             </div>
@@ -135,7 +135,7 @@ function Page() {
         <div className="mt-12 flex gap-8 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible">
           {others.map((c) => (
             <div key={c.slug} className="w-[280px] shrink-0 lg:w-auto">
-              <CollectionTile name={c.name} slug={c.slug} ratio="3:2" />
+              <CollectionTile name={c.name} slug={c.slug} ratio="3:2" index={i} />
             </div>
           ))}
         </div>

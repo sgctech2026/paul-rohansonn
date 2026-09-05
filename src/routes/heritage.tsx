@@ -72,7 +72,7 @@ function Rail() {
         aria-label="Design evolution eras"
         className="mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-4"
       >
-        {HERITAGE.evolution.items.map((era) => (
+        {HERITAGE.evolution.items.map((era, index) => (
           <div key={era.phase} className="w-[280px] shrink-0 snap-start lg:w-[400px]">
             <WireImage ratio="4:5" label={era.imageLabel} src={portraitAt(index)} />
             <p className="mt-4 text-caption text-silver">{era.phase}</p>
