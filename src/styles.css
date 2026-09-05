@@ -728,13 +728,13 @@
 }
 @media (hover: hover) {
   .pr-feat:hover .pr-feat-icon { transform: translateY(-2px); }
-  .pr-feat:hover .pr-feat-title { color: var(--platinum); }
+  .pr-feat:hover .pr-feat-title { color: var(--color-platinum); }
 }
 
 /* Spec chips */
 .pr-spec-icon { transition: color var(--dur-fast) var(--ease-out); }
 @media (hover: hover) {
-  .pr-spec:hover .pr-spec-icon { color: var(--platinum); }
+  .pr-spec:hover .pr-spec-icon { color: var(--color-platinum); }
 }
 
 /* Featured watch image lifts when its CTA is hovered/focused */
@@ -758,7 +758,7 @@
   .group:hover .pr-tile-frame,
   .group:focus-visible .pr-tile-frame,
   .group:focus-within .pr-tile-frame {
-    border-color: var(--electric-purple);
+    border-color: var(--color-electric-purple);
     box-shadow: var(--violet-glow-soft);
   }
   .group:hover .pr-tile-frame .pr-img,
