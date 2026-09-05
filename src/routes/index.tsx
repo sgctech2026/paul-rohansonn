@@ -572,13 +572,7 @@ function Index() {
       {/* 04 */}
       <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
         <div className="flex flex-col items-center py-2 lg:py-8">
-          <img
-            src={TEMP.watchParts}
-            alt="Exploded view of the case, movement, and crystal"
-            loading="lazy"
-            className="block aspect-square w-[92vw] object-contain object-center md:w-[88vw] lg:w-[min(70vh,640px)] xl:w-[min(78vh,760px)]"
-          />
-          <h2 className="text-h2 pr-heading mt-12 text-center">{HOME.craftsmanship.heading}</h2>
+          <h2 className="text-h2 pr-heading text-center">{HOME.craftsmanship.heading}</h2>
           <p className="text-body-l mx-auto mt-5 max-w-[60ch] text-center text-silver">
             {HOME.craftsmanship.body}
           </p>
