@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { X } from "lucide-react";
+import { Heart } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
 import { useCart } from "@/context/cart";
@@ -41,7 +41,7 @@ function Page() {
         {items.length === 0 ? (
           <div className="flex flex-col items-center py-40 text-center">
             <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
-              <X size={24} className="text-ash" />
+              <Heart size={32} strokeWidth={1.5} aria-hidden="true" className="text-ash" />
             </div>
             <h3 className="text-h3 pr-heading mt-8 text-platinum">{MISC.wishlist.empty.heading}</h3>
             <p className="text-body mt-3 text-silver">{MISC.wishlist.empty.body}</p>

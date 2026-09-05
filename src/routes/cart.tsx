@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ShoppingBag } from "lucide-react";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage } from "@/components/wire";
 import { formatPHP, useCart } from "@/context/cart";
@@ -41,9 +42,7 @@ function Page() {
         <div className="pr-shell">
           <div className="flex flex-col items-center py-40 text-center">
             <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 text-gunmetal" fill="none" stroke="currentColor" strokeWidth="1">
-                <path d="M5 5 19 19M19 5 5 19" />
-              </svg>
+              <ShoppingBag size={32} strokeWidth={1.5} aria-hidden="true" className="text-ash" />
             </div>
             <h1 className="mt-8 text-[24px] leading-8 text-platinum pr-heading">{CART.empty.heading}</h1>
             <p className="mt-3 text-[14px] leading-6 text-silver">{CART.empty.body}</p>

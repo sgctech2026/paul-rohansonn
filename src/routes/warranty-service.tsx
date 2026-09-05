@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { Headset, MapPin, Wrench, type LucideIcon } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SUPPORT as SUPPORT_CONTENT } from "@/content/support";
 
 const W = SUPPORT_CONTENT.warranty;
+
+const SUPPORT_ICONS: LucideIcon[] = [Headset, Wrench, MapPin];
 
 export const Route = createFileRoute("/warranty-service")({
   head: () => ({
@@ -312,13 +315,13 @@ function Support() {
         <div className="pr-container">
           <h2 className="text-h2 pr-heading">{W.support.heading}</h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
-            {SUPPORT.map((s) => (
+            {SUPPORT.map((s, i) => (
               <div key={s.name}>
-                <div aria-hidden="true" className="relative h-10 w-10 border border-gunmetal">
-                  <svg viewBox="0 0 40 40" className="h-full w-full" preserveAspectRatio="none">
-                    <line x1="0" y1="0" x2="40" y2="40" stroke="#303030" strokeWidth="1" />
-                    <line x1="40" y1="0" x2="0" y2="40" stroke="#303030" strokeWidth="1" />
-                  </svg>
+                <div aria-hidden="true" className="flex h-10 w-10 items-center justify-center text-silver">
+                  {(() => {
+                    const Icon = SUPPORT_ICONS[i] ?? Headset;
+                    return <Icon size={40} strokeWidth={1.5} aria-hidden="true" />;
+                  })()}
                 </div>
                 <p className="mt-6 text-body text-platinum">{s.name}</p>
                 <p className="text-body mt-4 text-silver">{W.support.bodies[s.name]}</p>

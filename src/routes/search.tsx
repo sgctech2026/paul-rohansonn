@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { Search as SearchIcon, X } from "lucide-react";
+import { Search as SearchIcon, SearchX, X } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
 import { MISC } from "@/content/misc";
@@ -94,7 +94,7 @@ function Page() {
         ) : results.length === 0 ? (
           <div className="flex flex-col items-center py-40 text-center">
             <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
-              <X size={24} className="text-ash" />
+              <SearchX size={32} strokeWidth={1.5} aria-hidden="true" className="text-ash" />
             </div>
             <h3 className="text-h3 pr-heading mt-8 text-platinum">{MISC.search.empty.heading}</h3>
             <p className="text-body mt-3 text-silver">{MISC.search.empty.body}</p>
