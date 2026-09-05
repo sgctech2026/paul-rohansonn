@@ -828,3 +828,11 @@
   }
   .pr-quote-out { opacity: 1 !important; }
 }
+
+/* Grids inside a revealed section stagger their children */
+.pr-in[data-shown="true"] .pr-in-stagger > * { opacity: 1; transform: none; }
+.pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(2) { transition-delay: 70ms; }
+.pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(3) { transition-delay: 140ms; }
+.pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(4) { transition-delay: 210ms; }
+.pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(5) { transition-delay: 280ms; }
+.pr-in[data-shown="true"] .pr-in-stagger > *:nth-child(n + 6) { transition-delay: 350ms; }

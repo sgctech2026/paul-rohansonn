@@ -556,7 +556,7 @@ function Index() {
       {/* 02 */}
       <WireSection id="brand-promise" label="Brand promise">
         <h2 className="text-h2 pr-heading mb-10">{HOME.brandPromise.heading}</h2>
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+        <div className="pr-in-stagger grid grid-cols-1 gap-10 md:grid-cols-3">
           {HOME.brandPromise.items.map((item) => (
             <div key={item.heading} className="border-t border-hairline pt-6">
               <h3 className="text-h3">{item.heading}</h3>
@@ -624,7 +624,7 @@ function Index() {
             {HOME.collection.link}
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:gap-6">
+        <div className="pr-in-stagger grid grid-cols-2 gap-4 md:gap-6">
           {HOME.collection.tiles.map((c) => (
             <Link
               key={c.slug}
@@ -676,7 +676,7 @@ function Index() {
             {HOME.onTheWrist.cta}
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
+        <div className="pr-in-stagger grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
           <WireImage ratio="4:5" label="On the wrist 01" src={TEMP.portrait1} />
           <WireImage ratio="9:16" label="On the wrist 02" src={TEMP.portraitSide} className="lg:mt-14" />
           <WireImage
@@ -709,7 +709,7 @@ function Index() {
       {/* 11 */}
       <WireSection id="warranty-service" label="Warranty and service">
         <h2 className="text-h2 pr-heading mb-10">{HOME.warranty.heading}</h2>
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="pr-in-stagger grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {HOME.warranty.items.map((item, i) => {
             const Icon = WARRANTY_ICONS[i] ?? ShieldCheck;
             return (
