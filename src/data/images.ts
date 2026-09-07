@@ -60,6 +60,9 @@ export const PRODUCT_IMG = {
   echelonRossMirror: `${P}Mirror%20Echelon%20Ross.webp`,
   echelonSide: `${P}Echelon%20Side%20view.webp`,
   echelonTrio: `${P}Echelon%20trio.webp`,
+
+  /** Shared presentation box — white studio ground, needs the packaging treatment. */
+  packagingBox: `${P}box%20product.webp`,
 } as const;
 
 // NAMING NOTE: the Product folder filenames say "Echelon Ross", but the SKU is
@@ -73,7 +76,7 @@ export type GallerySlot = { src?: string | undefined; view: string };
  * Four gallery slots per SKU, in order. Slots with no real photograph yet are
  * left undefined so the labelled placeholder frame renders.
  */
-export const PRODUCT_GALLERY: Record<string, GallerySlot[]> = {
+const BASE_GALLERY: Record<string, GallerySlot[]> = {
   "oda-aethereum": [
     { src: PRODUCT_IMG.odaAethereumTop, view: "top view" },
     { src: PRODUCT_IMG.odaAethereumSide, view: "side view" },
@@ -131,6 +134,22 @@ export const PRODUCT_GALLERY: Record<string, GallerySlot[]> = {
   ],
 };
 
+
+/** The presentation box is identical for every SKU. */
+export const PACKAGING_BOX = PRODUCT_IMG.packagingBox;
+export const PACKAGING_LABEL = "In its presentation box";
+
+/**
+ * Every SKU ends on the presentation box: it replaces the trailing placeholder
+ * where one exists, otherwise it is appended as a fifth slot.
+ */
+export const PRODUCT_GALLERY: Record<string, GallerySlot[]> = Object.fromEntries(
+  Object.entries(BASE_GALLERY).map(([slug, slots]) => {
+    const boxSlot: GallerySlot = { src: PACKAGING_BOX, view: "in its presentation box" };
+    const last = slots[slots.length - 1];
+    return [slug, last && !last.src ? [...slots.slice(0, -1), boxSlot] : [...slots, boxSlot]];
+  }),
+);
 
 /** Collection group shots — several watches together, used on collection pages. */
 export const COLLECTION_SIDE: Record<string, string> = {
