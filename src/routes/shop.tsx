@@ -4,7 +4,6 @@ import { Check, ChevronDown, SearchX, SlidersHorizontal, X } from "lucide-react"
 import { SHOP } from "@/content/shop";
 import { ProductCard } from "@/components/ProductCard";
 import { cn } from "@/lib/utils";
-import { formatPHP, useCart } from "@/context/cart";
 import { COLLECTIONS, FINISHES, MOVEMENTS, PRODUCTS, STRAPS } from "@/data/products";
 
 type SortKey = "featured" | "newest" | "name";
