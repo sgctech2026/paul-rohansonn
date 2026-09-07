@@ -243,7 +243,7 @@ export const HOME: HomeContent = {
   },
   finalCta: {
     heading: "Your time starts here",
-    body: "Discover a timepiece designed to move with you.",
+    body: "Wear your ambition. Own your time. Define your legacy.",
     cta: "Shop Paul Rohanson",
   },
 };
