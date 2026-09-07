@@ -1189,9 +1189,6 @@ a:focus-visible > .pr-wordmark {
 }
 
 /* Hero headline + atmospheric wash */
-.pr-hero-glow {
-  display: none;
-}
 @media (min-width: 1024px) {
   .pr-hero-h1 {
     font-size: 60px;
@@ -1208,11 +1205,6 @@ a:focus-visible > .pr-wordmark {
     letter-spacing: -0.025em;
   }
 }
-.pr-hero-h1 .pr-hero-h1-accent {
-  color: var(--color-rose-gold);
-  opacity: 0.92;
-}
-
 /* Hero CTA — outline variant, this hero only */
 .pr-hero-cta {
   background: transparent;
