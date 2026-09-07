@@ -1053,7 +1053,7 @@ a:focus-visible > .pr-wordmark {
 .pr-news-input[aria-invalid="true"] {
   border-bottom-color: var(--color-error);
 }
-.pr-btn-violet {
+.pr-btn-rose {
   background-color: var(--color-rose-gold-deep);
   color: #fff;
   height: 48px;
@@ -1064,14 +1064,14 @@ a:focus-visible > .pr-wordmark {
     box-shadow 240ms var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
-.pr-btn-violet:hover {
+.pr-btn-rose:hover {
   background-color: var(--color-rose-gold);
   box-shadow: 0 0 24px rgba(176, 141, 92, 0.35);
 }
-.pr-btn-violet:active {
+.pr-btn-rose:active {
   transform: scale(0.97);
 }
-.pr-btn-violet:focus-visible {
+.pr-btn-rose:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
