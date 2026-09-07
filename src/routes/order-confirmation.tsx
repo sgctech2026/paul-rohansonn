@@ -168,13 +168,13 @@ function Page() {
                 {i > 0 ? (
                   <span
                     aria-hidden="true"
-                    className={`hidden h-px flex-1 sm:block ${i === 1 ? "bg-rose-gold" : "bg-gunmetal"}`}
+                    className={`hidden h-px flex-1 sm:block ${i === 1 ? "bg-electric-purple" : "bg-gunmetal"}`}
                   />
                 ) : null}
                 <span
                   className={
                     i === 0
-                      ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-gold-deep text-pure-white"
+                      ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-deep-purple text-pure-white"
                       : "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gunmetal"
                   }
                 >

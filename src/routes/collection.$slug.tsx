@@ -92,7 +92,7 @@ function Page() {
             <Link
               to="/product/$slug"
               params={{ slug: featured.slug }}
-              className="mt-6 inline-block border-b border-rose-gold pb-1 text-body text-platinum"
+              className="mt-6 inline-block border-b border-electric-purple pb-1 text-body text-platinum"
             >
               {DETAIL.featured.cta}
             </Link>
