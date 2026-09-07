@@ -38,7 +38,7 @@ export const MISC: MiscContent = {
   search: {
     placeholder: "Search watches",
     prompt: "Start typing to search",
-    suggestions: ["Apex", "Chronograph", "Titanium", "Skeleton"],
+    suggestions: ["ODA", "Echelon", "Cresc", "Leather"],
     empty: {
       heading: "No watches match that search",
       body: "Try a different term or browse the collection.",
