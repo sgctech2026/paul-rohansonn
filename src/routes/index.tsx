@@ -27,7 +27,7 @@ import { useReveal } from "@/hooks/use-reveal";
 
 const CRAFT_ICONS = { cog: Cog, rotate: RotateCw, diamond: Diamond, droplet: Droplet } as const;
 import { TEMP, portraitAt } from "@/data/temp-images";
-import { IMG, COLLECTION_TILE } from "@/data/images";
+import { IMG, HOME_COLLECTION_TILE } from "@/data/images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -554,7 +554,7 @@ function Index() {
                 fill
                 label={c.name}
                 src={
-                  COLLECTION_TILE[c.slug] ?? portraitAt(HOME.collection.tiles.indexOf(c))
+                  HOME_COLLECTION_TILE[c.slug] ?? portraitAt(HOME.collection.tiles.indexOf(c))
                 }
                 className="pr-tile-frame"
               />
