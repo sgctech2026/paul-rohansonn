@@ -37,10 +37,15 @@ import { photoFor } from "./images";
 
 export const TBC = "[TBC]";
 
+/**
+ * The single display order for collections site-wide: ODA, Cresc, Echelon.
+ * Every surface (home tiles, shop rail/filters, footer, related rows) reads
+ * this array — never hardcode the sequence in a component.
+ */
 export const COLLECTIONS = [
   { name: "ODA", slug: "oda", fullName: "ODA — The Last Samurai" },
-  { name: "ECHELON", slug: "echelon", fullName: "ECHELON" },
   { name: "CRESC", slug: "cresc", fullName: "CRESC" },
+  { name: "ECHELON", slug: "echelon", fullName: "ECHELON" },
 ];
 
 export const FINISHES = ["Silver", "Black", "Gold", "Blue"];
@@ -126,34 +131,6 @@ export const PRODUCTS: Product[] = [
     description: "Gold case with rose gold markers on premium leather.",
   }),
   make({
-    slug: "echelon-dusk",
-    ref: "PR-ECH-01",
-    name: "Echelon Dusk",
-    fullName: "Echelon Dusk",
-    collection: "ECHELON",
-    finish: "Silver",
-    description: "Silver case, Japanese automatic, on premium leather.",
-  }),
-  make({
-    slug: "echelon-midnight",
-    ref: "PR-ECH-02",
-    name: "Echelon Midnight",
-    fullName: "Echelon Midnight",
-    collection: "ECHELON",
-    finish: "Blue",
-    dial: "Sapphire blue",
-    description: "Sapphire blue dial and Japanese automatic movement.",
-  }),
-  make({
-    slug: "echelon-amber",
-    ref: "PR-ECH-03",
-    name: "Echelon Amber",
-    fullName: "Echelon Amber",
-    collection: "ECHELON",
-    finish: "Gold",
-    description: "Gold case, Japanese automatic, on premium leather.",
-  }),
-  make({
     slug: "cresc-hyde",
     ref: "PR-CRS-01",
     name: "Cresc Hyde",
@@ -183,5 +160,33 @@ export const PRODUCTS: Product[] = [
     finish: "Gold",
     markers: "Rose gold",
     description: "Gold case with rose gold markers and hands.",
+  }),
+  make({
+    slug: "echelon-dusk",
+    ref: "PR-ECH-01",
+    name: "Echelon Dusk",
+    fullName: "Echelon Dusk",
+    collection: "ECHELON",
+    finish: "Silver",
+    description: "Silver case, Japanese automatic, on premium leather.",
+  }),
+  make({
+    slug: "echelon-midnight",
+    ref: "PR-ECH-02",
+    name: "Echelon Midnight",
+    fullName: "Echelon Midnight",
+    collection: "ECHELON",
+    finish: "Blue",
+    dial: "Sapphire blue",
+    description: "Sapphire blue dial and Japanese automatic movement.",
+  }),
+  make({
+    slug: "echelon-amber",
+    ref: "PR-ECH-03",
+    name: "Echelon Amber",
+    fullName: "Echelon Amber",
+    collection: "ECHELON",
+    finish: "Gold",
+    description: "Gold case, Japanese automatic, on premium leather.",
   }),
 ];
