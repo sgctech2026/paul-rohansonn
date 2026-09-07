@@ -90,7 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       updateQty,
       removeItem,
       clearCart,
-      subtotal: items.reduce((sum, i) => sum + i.price * i.qty, 0),
+      subtotal: items.reduce((sum, i) => sum + (i.price ?? 0) * i.qty, 0),
       itemCount: items.reduce((sum, i) => sum + i.qty, 0),
     };
   }, [items, addItem, updateQty, removeItem, clearCart]);

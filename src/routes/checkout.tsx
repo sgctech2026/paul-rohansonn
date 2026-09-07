@@ -167,7 +167,7 @@ function SummaryItems({ items }: { items: CartItem[] }) {
             <p className="text-[13px] leading-5 text-ash">{item.variant}</p>
             <p className="text-[13px] leading-5 text-silver">×{item.qty}</p>
           </div>
-          <p className="text-[14px] leading-6 text-platinum">{formatPHP(item.price * item.qty)}</p>
+          <p className="text-[14px] leading-6 text-platinum">{formatPHP(item.price === null ? null : item.price * item.qty)}</p>
         </li>
       ))}
     </ul>
