@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage } from "@/components/wire";
+import { PRODUCT_PHOTO } from "@/data/images";
 import { formatPHP, useCart, type CartItem } from "@/context/cart";
 import { shippingFor } from "./cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
@@ -160,7 +161,7 @@ function SummaryItems({ items }: { items: CartItem[] }) {
       {items.map((item) => (
         <li key={item.id} className="flex items-start gap-4">
           <div className="w-16 shrink-0">
-            <WireImage ratio="1:1" label={item.image} src={TEMP.watchMain} />
+            <WireImage ratio="1:1" fill label={item.name} src={PRODUCT_PHOTO[item.id] ?? TEMP.watchMain} />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[14px] leading-6 text-platinum">{item.name}</p>

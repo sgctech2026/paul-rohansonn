@@ -20,6 +20,7 @@ import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
 import { TEMP, portraitAt, galleryAt } from "@/data/temp-images";
+import { PRODUCT_PHOTO } from "@/data/images";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -189,13 +190,24 @@ function ProductView({ product }: { product: Product }) {
                       i === active ? "border-electric-purple" : "border-gunmetal hover:border-silver",
                     )}
                   >
-                    <WireImage ratio="1:1" label={label} src={galleryAt(i)} className="border-0" />
+                    <WireImage
+                      ratio="1:1"
+                      fill
+                      label={i === 0 ? `${product.name} — front view` : label}
+                      src={(i === 0 && product.photo) || galleryAt(i)}
+                      className="border-0"
+                    />
                   </button>
                 ))}
               </div>
 
               <div className="relative flex-1">
-                <WireImage ratio="4:5" label={product.images[active]!} src={galleryAt(active)} />
+                <WireImage
+                  ratio="4:5"
+                  fill
+                  label={active === 0 ? `${product.name} — front view` : product.images[active]!}
+                  src={(active === 0 && product.photo) || galleryAt(active)}
+                />
                 <button
                   type="button"
                   onClick={() => setLightbox(true)}
@@ -212,7 +224,12 @@ function ProductView({ product }: { product: Product }) {
               <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {product.images.map((label, i) => (
                   <div key={label} className="w-full shrink-0 snap-center">
-                    <WireImage ratio="1:1" label={label} src={galleryAt(i)} />
+                    <WireImage
+                      ratio="1:1"
+                      fill
+                      label={i === 0 ? `${product.name} — front view` : label}
+                      src={(i === 0 && product.photo) || galleryAt(i)}
+                    />
                   </div>
                 ))}
               </div>
@@ -822,7 +839,7 @@ function CartDrawer({ onClose }: { onClose: () => void }) {
             items.map((i) => (
               <div key={i.id} className="flex gap-4 border-b border-hairline py-4">
                 <div className="w-16 shrink-0">
-                  <WireImage ratio="1:1" label={i.image} src={TEMP.watchMain} />
+                  <WireImage ratio="1:1" fill label={i.name} src={PRODUCT_PHOTO[i.id] ?? TEMP.watchMain} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-body text-pure-white">{i.name}</p>

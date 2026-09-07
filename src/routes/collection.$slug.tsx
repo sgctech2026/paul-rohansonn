@@ -6,6 +6,7 @@ import { COLLECTIONS, PRODUCTS } from "@/data/products";
 import { COLLECTIONS_CONTENT } from "@/content/collections";
 import { CollectionTile } from "./collection.index";
 import { TEMP, portraitAt } from "@/data/temp-images";
+import { COLLECTION_HERO } from "@/data/images";
 
 export const Route = createFileRoute("/collection/$slug")({
   head: () => ({
@@ -51,7 +52,18 @@ function Page() {
           <WireLabel className="pt-8">01 Collection hero</WireLabel>
         </div>
         <div className="relative mt-6 h-[70vh] w-full overflow-hidden">
-          <WireImage ratio="21:9" label={copy.heroImageLabel} src={TEMP.heroBg} className="h-full" />
+          <WireImage
+            ratio="21:9"
+            fill
+            label={copy.heroImageLabel}
+            src={COLLECTION_HERO[collection.slug] ?? TEMP.heroBg}
+            className="h-full"
+            eager
+          />
+          <div
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent"
+          />
           <div className="absolute bottom-10 left-10 right-10 max-w-[720px]">
             <nav aria-label="Breadcrumb" className="text-caption text-silver">
               <Link to="/" className="hover:text-platinum">
@@ -86,7 +98,12 @@ function Page() {
             </Link>
           </div>
           <div className="lg:col-span-7">
-            <WireImage ratio="4:5" label={DETAIL.featured.imageLabel} src={TEMP.watchMain} />
+            <WireImage
+              ratio="4:5"
+              fill
+              label={`${featured.name} — front view`}
+              src={featured.photo ?? TEMP.watchMain}
+            />
           </div>
         </div>
       </WireSection>

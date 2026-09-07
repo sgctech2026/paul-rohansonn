@@ -28,8 +28,12 @@ export type Product = {
   limited: boolean;
   inStock: boolean;
   description: string;
+  /** Real photograph for this SKU (gallery slot one). */
+  photo?: string | undefined;
   images: string[];
 };
+
+import { photoFor } from "./images";
 
 export const TBC = "[TBC]";
 
@@ -85,6 +89,7 @@ function make(p: Input): Product {
     clasp: TBC,
     limited: false,
     inStock: true,
+    photo: photoFor(p.slug),
     images: IMAGES,
   };
 }
@@ -140,10 +145,10 @@ export const PRODUCTS: Product[] = [
     description: "Sapphire blue dial and Japanese automatic movement.",
   }),
   make({
-    slug: "echelon-ross",
+    slug: "echelon-amber",
     ref: "PR-ECH-03",
-    name: "Echelon Ross",
-    fullName: "Echelon Ross",
+    name: "Echelon Amber",
+    fullName: "Echelon Amber",
     collection: "ECHELON",
     finish: "Gold",
     description: "Gold case, Japanese automatic, on premium leather.",

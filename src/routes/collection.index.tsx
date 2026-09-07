@@ -3,6 +3,7 @@ import { WireImage } from "@/components/wire";
 import { COLLECTIONS, PRODUCTS } from "@/data/products";
 import { COLLECTIONS_CONTENT } from "@/content/collections";
 import { landscapeAt } from "@/data/temp-images";
+import { COLLECTION_TILE } from "@/data/images";
 
 export const Route = createFileRoute("/collection/")({
   head: () => ({
@@ -41,7 +42,7 @@ export function CollectionTile({
         ratio={ratio}
         fill
         label={copy?.imageLabel ?? name}
-        src={landscapeAt(index)}
+        src={COLLECTION_TILE[slug] ?? landscapeAt(index)}
         className="transition-colors duration-200 group-hover:border-electric-purple"
       />
       <h3 className="mt-6 text-h3 pr-heading">{name}</h3>

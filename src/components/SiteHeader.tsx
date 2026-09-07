@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/context/cart";
 import { cn } from "@/lib/utils";
 import { FOOTER } from "@/content/footer";
+import { IMG } from "@/data/images";
 
 const ANNOUNCEMENT_KEY = "pr_announcement_dismissed";
 
@@ -17,14 +18,21 @@ const NAV = [
 
 function Logo({ className }: { className?: string }) {
   return (
-    <span
-      className={cn(
-        "pr-wordmark inline-flex h-7 w-[140px] items-center justify-center border border-gunmetal font-display text-[11px] font-600 uppercase tracking-[0.08em]",
-        className,
-      )}
-      style={{ fontFamily: "Archivo, sans-serif" }}
-    >
-      PAUL ROHANSON
+    <span className={cn("pr-wordmark inline-flex items-center gap-3", className)}>
+      <img
+        src={IMG.logo}
+        alt=""
+        aria-hidden
+        width={36}
+        height={36}
+        className="h-9 w-9 shrink-0 object-contain"
+      />
+      <span
+        className="font-display text-[11px] font-600 uppercase tracking-[0.16em]"
+        style={{ fontFamily: "Archivo, sans-serif" }}
+      >
+        Paul Rohanson
+      </span>
     </span>
   );
 }
@@ -217,7 +225,7 @@ export function SiteHeader() {
             <Menu size={24} />
           </button>
           <Link to="/" aria-label="Paul Rohanson home">
-            <Logo className="w-[120px]" />
+            <Logo />
           </Link>
           <div className="flex items-center gap-4">
             <Link to="/search" aria-label="Search" className="pr-icon-btn">
@@ -251,7 +259,7 @@ export function SiteHeader() {
           className="pr-drawer fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 md:hidden"
         >
           <div className="pr-header-rest -mx-5 flex items-center justify-between px-5 pb-4">
-            <Logo className="w-[120px]" />
+            <Logo />
             <button
               type="button"
               aria-label="Close menu"

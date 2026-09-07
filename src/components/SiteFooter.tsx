@@ -3,6 +3,7 @@ import { Check, ChevronDown, Facebook, Instagram, Twitter, Youtube } from "lucid
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { FOOTER, type FooterLink } from "@/content/footer";
+import { IMG } from "@/data/images";
 
 const COLUMNS = FOOTER.columns;
 
@@ -83,11 +84,20 @@ export function SiteFooter() {
           {/* 1. Brand + newsletter */}
           <div className="grid grid-cols-1 gap-12 border-b border-gunmetal pb-14 md:grid-cols-2 md:pb-20 lg:gap-10 lg:pb-24">
             <div>
-              <span
-                className="inline-flex h-7 w-[140px] items-center justify-center border border-gunmetal text-[11px] uppercase tracking-[0.08em] text-platinum"
-                style={{ fontFamily: "Archivo, sans-serif" }}
-              >
-                PAUL ROHANSON
+              <span className="inline-flex items-center gap-3 text-platinum">
+                <img
+                  src={IMG.logo}
+                  alt="Paul Rohanson"
+                  width={44}
+                  height={44}
+                  className="h-11 w-11 shrink-0 object-contain"
+                />
+                <span
+                  className="text-[12px] uppercase tracking-[0.16em]"
+                  style={{ fontFamily: "Archivo, sans-serif" }}
+                >
+                  Paul Rohanson
+                </span>
               </span>
               <p className="mt-6 max-w-[34ch] text-body text-silver">{FOOTER.tagline}</p>
             </div>
