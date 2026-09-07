@@ -488,21 +488,17 @@ function Index() {
       <FeaturedWatch />
 
       {/* 04 */}
-      <WireSection id="craftsmanship" label="Craftsmanship" className="pr-surface-rich">
-        <div className="flex flex-col items-center py-2 lg:py-8">
-          <img
-            src="https://paulrohanson.b-cdn.net/Home/watchmainviolet(parts).jpg"
-            alt="Exploded view of the case, movement, and crystal"
-            loading="lazy"
-            decoding="async"
-            className="pr-craft-image mb-12 block border-0 bg-transparent object-contain"
-            style={{ objectPosition: "center" }}
-          />
-          <h2 className="text-h2 pr-heading text-center text-white">{HOME.craftsmanship.heading}</h2>
+      <WireSection
+        id="craftsmanship"
+        label="Craftsmanship"
+        className="pr-surface-rich py-[72px] md:py-[96px] lg:py-[96px]"
+      >
+        <div className="flex flex-col items-center">
+          <h2 className="text-h1 pr-heading text-center text-white">{HOME.craftsmanship.heading}</h2>
           <p className="text-body-l mx-auto mt-5 max-w-[60ch] text-center text-silver">
             {HOME.craftsmanship.body}
           </p>
-          <div className="pr-craft-grid mt-12 grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="pr-craft-grid mt-14 grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HOME.craftsmanship.features.map((f) => {
               const Icon = CRAFT_ICONS[f.icon];
               return (
