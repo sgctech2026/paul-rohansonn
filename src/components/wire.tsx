@@ -26,6 +26,7 @@ export function WireImage({
   imgClassName,
   objectPosition = "center",
   fill = false,
+  packaging = false,
 }: {
   ratio?: WireRatio;
   label: string;
@@ -36,6 +37,8 @@ export function WireImage({
   imgClassName?: string;
   objectPosition?: string;
   fill?: boolean;
+  /** White-ground packaging shot: obsidian ground + multiply so the white drops out. */
+  packaging?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
@@ -47,8 +50,10 @@ export function WireImage({
       aria-label={showImage && decorative ? undefined : label}
       aria-hidden={showImage && decorative ? true : undefined}
       className={cn(
-        "relative w-full overflow-hidden bg-graphite",
+        "relative w-full overflow-hidden",
+        packaging && showImage ? "bg-obsidian" : "bg-graphite",
         product && showImage ? "border-0" : "border border-gunmetal",
+        packaging && showImage ? "border-0" : "",
         className,
       )}
       style={{ aspectRatio: product && showImage ? "1 / 1" : RATIO_MAP[ratio] }}
@@ -63,12 +68,13 @@ export function WireImage({
           onError={() => setFailed(true)}
           className={cn(
             "absolute inset-0 h-full w-full",
-            product ? "object-contain" : "pr-img object-cover",
+            packaging || product ? "object-contain" : "pr-img object-cover",
             imgClassName,
           )}
-          style={{ objectPosition }}
+          style={packaging ? { objectPosition, filter: "brightness(118%) contrast(105%)" } : { objectPosition }}
         />
       ) : (
+
 
         <>
           <svg

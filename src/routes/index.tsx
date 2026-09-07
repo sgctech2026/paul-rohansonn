@@ -27,7 +27,7 @@ import { useReveal } from "@/hooks/use-reveal";
 
 const CRAFT_ICONS = { cog: Cog, rotate: RotateCw, diamond: Diamond, droplet: Droplet } as const;
 import { TEMP, portraitAt } from "@/data/temp-images";
-import { IMG, HOME_COLLECTION_TILE } from "@/data/images";
+import { IMG, HOME_COLLECTION_TILE, PACKAGING_BOX } from "@/data/images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -634,7 +634,21 @@ function Index() {
                 <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
               </span>
               <h3 className="text-h3 mt-6">{item.title}</h3>
-              <p className="text-body mt-4 max-w-[40ch] text-silver">{item.body}</p>
+              {item.title === "Secure Delivery" ? (
+                <div className="mt-4 flex items-start gap-4">
+                  <div className="w-24 shrink-0">
+                    <WireImage
+                      ratio="1:1"
+                      packaging
+                      label="Paul Rohanson presentation box"
+                      src={PACKAGING_BOX}
+                    />
+                  </div>
+                  <p className="text-body max-w-[40ch] text-silver">{item.body}</p>
+                </div>
+              ) : (
+                <p className="text-body mt-4 max-w-[40ch] text-silver">{item.body}</p>
+              )}
             </div>
             );
           })}
