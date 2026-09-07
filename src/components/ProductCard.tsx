@@ -24,8 +24,9 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         >
           <WireImage
             ratio="4:5"
-            label={product.images[0]!}
-            src={src ?? TEMP.portrait1}
+            fill
+            label={`${product.name} — front view`}
+            src={product.photo ?? src ?? TEMP.portrait1}
             className="pr-card-frame"
           />
         </Link>
