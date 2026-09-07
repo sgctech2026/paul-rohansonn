@@ -1,11 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  BadgeCheck,
   ChevronLeft,
   ChevronRight,
   Cog,
-  Crosshair,
   Diamond,
   Droplet,
   Gem,
@@ -101,7 +99,7 @@ function HeroFeatureStrip() {
                 i < 3 && "lg:pr-10",
               )}
             >
-              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
+              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Cog} />
               <div>
                 <p className="pr-feat-title text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
                   {f.title}
