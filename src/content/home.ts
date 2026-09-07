@@ -91,7 +91,7 @@ export const HOME: HomeContent = {
     crystal: "Sapphire crystal",
     cta: "DISCOVER THIS MODEL",
     backdropLabel:
-      "Featured backdrop — violet silk folds in deep shadow, heavily out of focus, no product",
+      "Featured backdrop — dark silk folds in deep shadow, heavily out of focus, no product",
     productLabel:
       "Featured product — tonneau case three-quarter, exposed movement, hard key light upper left, deep shadow beneath, cut out on dark ground",
   },
@@ -145,7 +145,7 @@ export const HOME: HomeContent = {
   },
   heritage: {
     heading: "Rooted in performance",
-    body: "Drawn from motorsport — the engineering, the movement, the pursuit of speed — and translated into a timepiece.",
+    body: "Drawn from discipline and mastery — the patience of the craft, the control in every detail — and translated into a timepiece.",
     cta: "Our heritage",
   },
   materials: {

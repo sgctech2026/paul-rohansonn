@@ -546,7 +546,7 @@ function Index() {
 
       {/* 06 */}
       <FullBleedSection id="heritage" label="Heritage" className="pr-surface-wash">
-        <WireImage ratio="16:9" label="Heritage — motorsport archive" src={undefined} />
+        <WireImage ratio="16:9" label="Heritage — workshop archive" src={undefined} />
         <div className="pr-shell mt-14 text-center">
           <h2 className="text-h2 pr-heading">{HOME.heritage.heading}</h2>
           <p className="text-body-l mx-auto mt-6 max-w-[60ch] text-silver">{HOME.heritage.body}</p>
