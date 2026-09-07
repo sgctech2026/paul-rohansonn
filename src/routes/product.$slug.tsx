@@ -19,8 +19,8 @@ import { formatPHP, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
-import { portraitAt, galleryAt } from "@/data/temp-images";
-import { PRODUCT_PHOTO } from "@/data/images";
+import { portraitAt } from "@/data/temp-images";
+import { PRODUCT_PHOTO, PRODUCT_GALLERY, type GallerySlot } from "@/data/images";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -73,6 +73,15 @@ function ProductView({ product }: { product: Product }) {
   const index = PRODUCTS.findIndex((p) => p.slug === product.slug);
   const prev = PRODUCTS[(index - 1 + PRODUCTS.length) % PRODUCTS.length]!;
   const next = PRODUCTS[(index + 1) % PRODUCTS.length]!;
+
+  const gallery = useMemo(
+    () =>
+      (PRODUCT_GALLERY[product.slug] ?? product.images.map((v): GallerySlot => ({ view: v }))).map((slot) => ({
+        src: slot.src,
+        label: `${product.name} — ${slot.view}`,
+      })),
+    [product],
+  );
 
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
@@ -178,7 +187,7 @@ function ProductView({ product }: { product: Product }) {
           <div className="lg:col-span-7">
             <div className="hidden gap-5 lg:flex">
               <div className="sticky top-[120px] flex w-20 shrink-0 flex-col gap-3">
-                {product.images.map((label, i) => (
+                {gallery.map(({ src, label }, i) => (
                   <button
                     key={label}
                     type="button"
@@ -193,8 +202,8 @@ function ProductView({ product }: { product: Product }) {
                     <WireImage
                       ratio="1:1"
                       fill
-                      label={i === 0 ? `${product.name} — front view` : label}
-                      src={(i === 0 && product.photo) || galleryAt(i)}
+                      label={label}
+                      src={src}
                       className="border-0"
                     />
                   </button>
@@ -205,8 +214,9 @@ function ProductView({ product }: { product: Product }) {
                 <WireImage
                   ratio="4:5"
                   fill
-                  label={active === 0 ? `${product.name} — front view` : product.images[active]!}
-                  src={(active === 0 && product.photo) || galleryAt(active)}
+                  label={gallery[active]!.label}
+                  src={gallery[active]!.src}
+                  eager={active === 0}
                 />
                 <button
                   type="button"
@@ -222,19 +232,20 @@ function ProductView({ product }: { product: Product }) {
             {/* Mobile carousel */}
             <div className="lg:hidden">
               <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {product.images.map((label, i) => (
+                {gallery.map(({ src, label }, i) => (
                   <div key={label} className="w-full shrink-0 snap-center">
                     <WireImage
                       ratio="1:1"
                       fill
-                      label={i === 0 ? `${product.name} — front view` : label}
-                      src={(i === 0 && product.photo) || galleryAt(i)}
+                      label={label}
+                      src={src}
+                      eager={i === 0}
                     />
                   </div>
                 ))}
               </div>
               <div className="mt-4 flex justify-center gap-2">
-                {product.images.map((label, i) => (
+                {gallery.map(({ label }, i) => (
                   <span
                     key={label}
                     aria-hidden
@@ -595,7 +606,7 @@ function ProductView({ product }: { product: Product }) {
 
       {lightbox && (
         <Lightbox
-          images={product.images}
+          images={gallery}
           index={active}
           onIndex={setActive}
           onClose={() => setLightbox(false)}
@@ -760,7 +771,7 @@ function Lightbox({
   onIndex,
   onClose,
 }: {
-  images: string[];
+  images: { src?: string | undefined; label: string }[];
   index: number;
   onIndex: (i: number) => void;
   onClose: () => void;
@@ -797,7 +808,12 @@ function Lightbox({
         <ChevronLeft size={28} />
       </button>
       <div className="h-[90vh] max-w-[90vw]">
-        <WireImage ratio="4:5" label={images[index]!} src={galleryAt(index)} className="h-full w-auto" />
+        <WireImage
+          ratio="4:5"
+          label={images[index]!.label}
+          src={images[index]!.src}
+          className="h-full w-auto"
+        />
       </div>
       <button
         type="button"

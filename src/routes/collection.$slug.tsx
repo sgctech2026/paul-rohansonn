@@ -6,7 +6,7 @@ import { COLLECTIONS, PRODUCTS } from "@/data/products";
 import { COLLECTIONS_CONTENT } from "@/content/collections";
 import { CollectionTile } from "./collection.index";
 import { TEMP, portraitAt } from "@/data/temp-images";
-import { COLLECTION_HERO } from "@/data/images";
+import { COLLECTION_HERO, COLLECTION_SIDE } from "@/data/images";
 
 export const Route = createFileRoute("/collection/$slug")({
   head: () => ({
@@ -125,7 +125,7 @@ function Page() {
       <WireSection id="collection-story" label="04 Collection story">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <WireImage ratio="3:2" label={copy.storyImageLabel} src={undefined} />
+            <WireImage ratio="3:2" label={copy.storyImageLabel} src={COLLECTION_SIDE[collection.slug]} />
           </div>
           <div className="lg:col-span-5 lg:mt-24">
             <h2 className="text-h1 pr-heading">{DETAIL.story.heading}</h2>
