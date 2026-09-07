@@ -102,7 +102,7 @@ function Page() {
               ratio="4:5"
               fill
               label={`${featured.name} — front view`}
-              src={featured.photo ?? TEMP.watchMain}
+              src={featured.photo}
             />
           </div>
         </div>
@@ -125,7 +125,7 @@ function Page() {
       <WireSection id="collection-story" label="04 Collection story">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <WireImage ratio="3:2" label={copy.storyImageLabel} src={TEMP.landscape2} />
+            <WireImage ratio="3:2" label={copy.storyImageLabel} src={undefined} />
           </div>
           <div className="lg:col-span-5 lg:mt-24">
             <h2 className="text-h1 pr-heading">{DETAIL.story.heading}</h2>

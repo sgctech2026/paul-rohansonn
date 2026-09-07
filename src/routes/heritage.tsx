@@ -102,7 +102,7 @@ function Page() {
 
       <WireSection id="heritage-origin" label="02 Origin">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <WireImage ratio="4:5" label={HERITAGE.origin.imageLabel} src={TEMP.portrait1} />
+          <WireImage ratio="4:5" label={HERITAGE.origin.imageLabel} src={undefined} />
           <div>
             <p className="text-h3 !text-ash">{HERITAGE.origin.marker}</p>
             <h2 className="text-h1 pr-heading mt-6">{HERITAGE.origin.heading}</h2>
@@ -115,7 +115,7 @@ function Page() {
         <div className="pr-shell">
           <WireLabel className="mb-6">03 Motorsport inspiration</WireLabel>
           <div className="mx-auto w-full lg:w-10/12">
-            <WireImage ratio="16:9" label={HERITAGE.motorsport.imageLabel} src={TEMP.landscapeSide} />
+            <WireImage ratio="16:9" label={HERITAGE.motorsport.imageLabel} src={undefined} />
             <div className="mt-12 flex flex-col items-center text-center">
               <h2 className="text-h1 pr-heading">{HERITAGE.motorsport.heading}</h2>
               <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HERITAGE.motorsport.body}</p>
@@ -167,7 +167,7 @@ function Page() {
       <WireSection id="heritage-engineering" label="06 Engineering" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} src={TEMP.landscape2} />
+            <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} src={undefined} />
           </div>
           <div className="lg:col-span-6">
             <h2 className="text-h1 pr-heading">{HERITAGE.engineering.heading}</h2>

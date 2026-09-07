@@ -44,7 +44,7 @@ function Page() {
         <div className="pr-shell">
           <WireLabel className="mb-6">02 Full-bleed image</WireLabel>
         </div>
-        <WireImage ratio="21:9" label={ABOUT.fullBleed.imageLabel} src={TEMP.heroBg} />
+        <WireImage ratio="21:9" label={ABOUT.fullBleed.imageLabel} src={undefined} />
       </section>
 
       <WireSection id="about-philosophy" label="03 Philosophy" className="pr-surface-rich">
@@ -54,7 +54,7 @@ function Page() {
             <p className="text-body-l mt-8 text-silver">{ABOUT.philosophy.body}</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7 lg:mt-24">
-            <WireImage ratio="4:5" label={ABOUT.philosophy.imageLabel} src={TEMP.portrait2} />
+            <WireImage ratio="4:5" label={ABOUT.philosophy.imageLabel} src={undefined} />
           </div>
         </div>
       </WireSection>

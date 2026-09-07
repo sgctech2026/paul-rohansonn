@@ -89,7 +89,7 @@ function Page() {
                 items.map((item) => (
                   <li key={item.id} className="flex items-start gap-4">
                     <div className="w-16 shrink-0">
-                      <WireImage ratio="1:1" fill label={item.name} src={PRODUCT_PHOTO[item.id] ?? TEMP.watchMain} />
+                      <WireImage ratio="1:1" fill label={item.name} src={PRODUCT_PHOTO[item.id]} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-[14px] leading-6 text-platinum">{item.name}</p>

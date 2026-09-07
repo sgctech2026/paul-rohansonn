@@ -283,7 +283,7 @@ function FeaturedWatch() {
               <WireImage
                 ratio="4:3"
                 label={HOME.featured.productLabel}
-                src={TEMP.watchMain}
+                src={IMG.odaAethereum}
                 className="border-0 bg-transparent"
               />
             </div>
@@ -570,7 +570,7 @@ function Index() {
 
       {/* 06 */}
       <FullBleedSection id="heritage" label="Heritage" className="pr-surface-wash">
-        <WireImage ratio="16:9" label="Heritage — motorsport archive" src={TEMP.landscapeSide} />
+        <WireImage ratio="16:9" label="Heritage — motorsport archive" src={undefined} />
         <div className="pr-shell mt-14 text-center">
           <h2 className="text-h2 pr-heading">{HOME.heritage.heading}</h2>
           <p className="text-body-l mx-auto mt-6 max-w-[60ch] text-silver">{HOME.heritage.body}</p>
@@ -593,12 +593,12 @@ function Index() {
           </Link>
         </div>
         <div className="pr-in-stagger grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
-          <WireImage ratio="4:5" label="On the wrist 01" src={TEMP.portrait1} />
-          <WireImage ratio="9:16" label="On the wrist 02" src={TEMP.portraitSide} className="lg:mt-14" />
+          <WireImage ratio="4:5" label="On the wrist 01" src={undefined} />
+          <WireImage ratio="9:16" label="On the wrist 02" src={undefined} className="lg:mt-14" />
           <WireImage
             ratio="4:5"
             label="On the wrist 03"
-            src={TEMP.portrait2}
+            src={undefined}
             className="col-span-2 lg:col-span-1 lg:mt-28"
           />
         </div>
