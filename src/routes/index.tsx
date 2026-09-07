@@ -75,7 +75,7 @@ function FullBleedSection({
 
 const WARRANTY_ICONS: LucideIcon[] = [ShieldCheck, Truck, Headset, Wrench];
 
-const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldCheck];
+const HERO_FEATURE_ICONS: LucideIcon[] = [Cog, Gem, Watch, Droplet];
 
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
   return (
@@ -101,7 +101,7 @@ function HeroFeatureStrip() {
                 i < 3 && "lg:pr-10",
               )}
             >
-              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
+              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Cog} />
               <div>
                 <p className="pr-feat-title text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
                   {f.title}
@@ -116,36 +116,22 @@ function HeroFeatureStrip() {
   );
 }
 
-const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Home/bghero.webp";
+/**
+ * Hero background: the Echelon trio photograph is a full scene with its own
+ * dark studio ground, so it is the background layer at object-fit cover.
+ * There is no separate cut-out product layer.
+ */
+const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Product/Echelon%20trio.webp";
 
 const HERO_RADIAL =
-  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 80%)";
-
-const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
-
-function HeroProduct({ className }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={`pr-hero-product-fade ${className ?? ""}`}>
-      <img
-        src={HERO_PRODUCT}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full border-0 bg-transparent object-contain shadow-none"
-        style={{ objectPosition: "center", opacity: 1 }}
-      />
-    </div>
-  );
-}
+  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(11,11,13,0.55) 0%, rgba(11,11,13,0) 80%)";
 
 function Hero() {
   const content = (
     <div className="pr-hero-content relative max-w-[400px] xl:max-w-[460px]">
       <div aria-hidden="true" className="pr-hero-glow" />
       <p
-        className="text-caption font-500 text-rose-gold"
+        className="text-caption font-500 text-silver"
         style={{ letterSpacing: "0.18em" }}
       >
         {HOME.hero.eyebrow}
