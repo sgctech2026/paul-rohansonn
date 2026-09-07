@@ -75,7 +75,7 @@ function FullBleedSection({
 
 const WARRANTY_ICONS: LucideIcon[] = [ShieldCheck, Truck, Headset, Wrench];
 
-const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldCheck];
+const HERO_FEATURE_ICONS: LucideIcon[] = [Cog, Gem, Watch, Droplet];
 
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
   return (
@@ -116,34 +116,14 @@ function HeroFeatureStrip() {
   );
 }
 
-const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Home/bghero.webp";
+const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Product/Echelon%20trio.webp";
 
 const HERO_RADIAL =
-  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 80%)";
-
-const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
-
-function HeroProduct({ className }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={`pr-hero-product-fade ${className ?? ""}`}>
-      <img
-        src={HERO_PRODUCT}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full border-0 bg-transparent object-contain shadow-none"
-        style={{ objectPosition: "center", opacity: 1 }}
-      />
-    </div>
-  );
-}
+  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(11,11,13,0.55) 0%, rgba(11,11,13,0) 80%)";
 
 function Hero() {
   const content = (
     <div className="pr-hero-content relative max-w-[400px] xl:max-w-[460px]">
-      <div aria-hidden="true" className="pr-hero-glow" />
       <p
         className="text-caption font-500 text-rose-gold"
         style={{ letterSpacing: "0.18em" }}
@@ -152,7 +132,7 @@ function Hero() {
       </p>
       <h1 className="pr-hero-h1 text-display-l lg:text-display-xl mt-4 font-600">
         <span className="block text-white">{HOME.hero.headingLine1}</span>
-        <span className="pr-hero-h1-accent block">{HOME.hero.headingLine2}</span>
+        <span className="block text-platinum">{HOME.hero.headingLine2}</span>
       </h1>
       <p className="text-body mt-6 max-w-[46ch] text-silver">{HOME.hero.body}</p>
       <Link
@@ -182,12 +162,11 @@ function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
+              "linear-gradient(to top, rgba(11,11,13,0.92) 0%, rgba(11,11,13,0.92) 42%, rgba(11,11,13,0) 100%)",
           }}
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
         <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
-          <HeroProduct className="relative mx-auto aspect-square w-[78vw] md:w-[72vw]" />
           {content}
         </div>
       </div>
@@ -207,11 +186,10 @@ function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to right, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.70) 34%, rgba(8,8,8,0) 58%)",
+              "linear-gradient(to right, rgba(11,11,13,0.94) 0%, rgba(11,11,13,0.70) 34%, rgba(11,11,13,0) 58%)",
           }}
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
-        <HeroProduct className="pr-hero-product absolute" />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>
@@ -269,7 +247,7 @@ function FeaturedWatch() {
         aria-hidden="true"
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(to right, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 55%)",
+          background: "linear-gradient(to right, rgba(11,11,13,1) 0%, rgba(11,11,13,0) 55%)",
         }}
       />
       <div className="pr-shell relative">
