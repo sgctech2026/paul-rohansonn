@@ -28,8 +28,12 @@ export type Product = {
   limited: boolean;
   inStock: boolean;
   description: string;
+  /** Real photograph for this SKU (gallery slot one). */
+  photo?: string;
   images: string[];
 };
+
+import { photoFor } from "./images";
 
 export const TBC = "[TBC]";
 
@@ -85,6 +89,7 @@ function make(p: Input): Product {
     clasp: TBC,
     limited: false,
     inStock: true,
+    photo: photoFor(p.slug),
     images: IMAGES,
   };
 }
