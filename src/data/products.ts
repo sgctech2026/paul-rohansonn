@@ -29,7 +29,7 @@ export type Product = {
   inStock: boolean;
   description: string;
   /** Real photograph for this SKU (gallery slot one). */
-  photo?: string;
+  photo?: string | undefined;
   images: string[];
 };
 
