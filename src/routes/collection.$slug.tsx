@@ -47,7 +47,11 @@ function Page() {
 
   return (
     <>
-      <section aria-label="01 Collection hero" className="relative">
+      <section
+        aria-label="01 Collection hero"
+        className="relative"
+        style={collection.slug === "echelon" ? { backgroundColor: "var(--color-sapphire)" } : undefined}
+      >
         <div className="pr-shell">
           <WireLabel className="pt-8">01 Collection hero</WireLabel>
         </div>
