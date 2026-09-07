@@ -133,14 +133,14 @@ export const HOME: HomeContent = {
         description: "Samurai discipline, drawn as a watch.",
       },
       {
-        name: "ECHELON",
-        slug: "echelon",
-        description: "Made for people who keep pushing further.",
-      },
-      {
         name: "CRESC",
         slug: "cresc",
         description: "Precision, purpose and determination.",
+      },
+      {
+        name: "ECHELON",
+        slug: "echelon",
+        description: "Made for people who keep pushing further.",
       },
     ],
   },
