@@ -3,6 +3,7 @@ import { Check, ChevronDown, Facebook, Instagram, Twitter, Youtube } from "lucid
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { FOOTER, type FooterLink } from "@/content/footer";
+import { IMG } from "@/data/images";
 
 const COLUMNS = FOOTER.columns;
 
