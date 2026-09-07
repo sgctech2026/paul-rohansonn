@@ -14,10 +14,23 @@ export type CollectionDetailCopy = {
 
 export type CollectionsContent = {
   index: {
-    heading: string;
-    body: string;
-    tiles: Record<string, { description: string; imageLabel: string }>;
-  };
+    heading: "The collections",
+    body: "Three families, each built from a single idea and executed three ways.",
+    tiles: {
+      oda: {
+        description: "Samurai discipline, drawn as a watch.",
+        imageLabel: shot("ODA — The Last Samurai"),
+      },
+      echelon: {
+        description: "Made for people who keep pushing further.",
+        imageLabel: shot("Echelon"),
+      },
+      cresc: {
+        description: "Precision, purpose and determination.",
+        imageLabel: shot("Cresc"),
+      },
+    },
+  },
   detail: {
     featured: { label: string; body: string; cta: string; imageLabel: string };
     grid: { heading: string };
@@ -74,104 +87,74 @@ export const COLLECTIONS_CONTENT: CollectionsContent = {
       button: "View all collections",
     },
     bySlug: {
-      "apex-series": {
-        heroBody: "Three references, one geometry, resolved at three sizes.",
-        heroImageLabel: "Apex Series — hero, wide crop, watch small in frame, negative space left of centre",
+      oda: {
+        heroBody: "Three references shaped by the warrior's path.",
+        heroImageLabel: "ODA — hero, wide crop, watch small in frame, negative space left of centre",
         storyBody:
-          "The brief was a single line running from lug to lug, uninterrupted. Everything else on the case was drawn to keep out of its way.",
-        storyImageLabel:
-          "Apex Series — story, environmental shot, watch on a work surface, tools out of focus",
+          "ODA is built on samurai discipline. Every part is held to the same standard: precision in the making, resilience in the wearing, mastery as the point of the whole exercise.",
+        storyImageLabel: "ODA — story, environmental shot, watch on a work surface, tools out of focus",
         details: [
           {
             title: "Dial",
-            body: "Flat, matte, and cleared of everything but hands and markers.",
+            body: "Rose gold markers set against a quiet dial.",
             imageLabel: "Detail 01 — extreme macro, single element filling the frame",
           },
           {
-            title: "Case",
-            body: "One profile drawn once, then scaled across three sizes.",
+            title: "Movement",
+            body: "Japanese automatic mechanical, visible through the caseback.",
             imageLabel: "Detail 02 — extreme macro, single element filling the frame",
           },
           {
-            title: "Finish",
-            body: "Brushed flanks against a polished bevel to hold the line.",
+            title: "Strap",
+            body: "Premium leather, stitched to sit flat on the wrist.",
             imageLabel: "Detail 03 — extreme macro, single element filling the frame",
           },
         ],
       },
-      "velocity-series": {
-        heroBody: "Chronographs laid out to be read while moving.",
-        heroImageLabel: "Velocity Series — hero, wide crop, watch small in frame, negative space left of centre",
+      echelon: {
+        heroBody: "Built for visionaries.",
+        heroImageLabel: "Echelon — hero, wide crop, watch small in frame, negative space left of centre",
         storyBody:
-          "The dial was laid out backwards, starting from what needs to be read first and working outward until nothing was left to remove.",
-        storyImageLabel:
-          "Velocity Series — story, environmental shot, watch on a work surface, tools out of focus",
+          "Echelon is made for people who are not finished yet. Every tick is a reminder to push further.",
+        storyImageLabel: "Echelon — story, environmental shot, watch on a work surface, tools out of focus",
         details: [
           {
             title: "Dial",
-            body: "A running scale placed where the eye lands first.",
+            body: "Three readings: silver, sapphire blue and gold.",
             imageLabel: "Detail 01 — extreme macro, single element filling the frame",
           },
           {
-            title: "Case",
-            body: "Short lugs and a low profile so it stays put at speed.",
+            title: "Movement",
+            body: "Japanese automatic mechanical, wound by the wrist.",
             imageLabel: "Detail 02 — extreme macro, single element filling the frame",
           },
           {
-            title: "Finish",
-            body: "Bead-blasted surfaces that kill glare under hard light.",
+            title: "Crystal",
+            body: "Sapphire, flat and clear at an angle.",
             imageLabel: "Detail 03 — extreme macro, single element filling the frame",
           },
         ],
       },
-      "racing-chronograph": {
-        heroBody: "Timing instruments, built to the discipline they came from.",
-        heroImageLabel:
-          "Racing Chronograph — hero, wide crop, watch small in frame, negative space left of centre",
+      cresc: {
+        heroBody: "Precision, purpose and determination.",
+        heroImageLabel: "Cresc — hero, wide crop, watch small in frame, negative space left of centre",
         storyBody:
-          "Built to the constraints of a timing instrument — two registers, a legible scale, and a pusher action you can feel through a glove.",
-        storyImageLabel:
-          "Racing Chronograph — story, environmental shot, watch on a work surface, tools out of focus",
+          "Cresc is drawn around three ideas held together: precision in how it is made, purpose in how it is worn, determination in why it exists. Hyde, Liszt and Ross each take that in their own direction.",
+        storyImageLabel: "Cresc — story, environmental shot, watch on a work surface, tools out of focus",
         details: [
           {
             title: "Dial",
-            body: "Two registers only, set on a contrasting track.",
+            body: "Rose gold markers and hands across all three references.",
             imageLabel: "Detail 01 — extreme macro, single element filling the frame",
           },
           {
             title: "Case",
-            body: "Pushers sized to be worked without looking down.",
+            body: "Silver, blue and gold, with the same profile throughout.",
             imageLabel: "Detail 02 — extreme macro, single element filling the frame",
           },
           {
-            title: "Finish",
-            body: "Matte top surfaces, polished edges to mark the geometry.",
-            imageLabel: "Detail 03 — extreme macro, single element filling the frame",
-          },
-        ],
-      },
-      "skeleton-series": {
-        heroBody: "The movement is the dial.",
-        heroImageLabel:
-          "Skeleton Series — hero, wide crop, watch small in frame, negative space left of centre",
-        storyBody:
-          "Once the movement is visible, the finishing has nowhere to hide. The bridges were redrawn to be looked at.",
-        storyImageLabel:
-          "Skeleton Series — story, environmental shot, watch on a work surface, tools out of focus",
-        details: [
-          {
-            title: "Dial",
-            body: "Openworked to the bridges, with markers carried on a ring.",
-            imageLabel: "Detail 01 — extreme macro, single element filling the frame",
-          },
-          {
-            title: "Case",
-            body: "Sapphire front and back so the calibre reads from either side.",
-            imageLabel: "Detail 02 — extreme macro, single element filling the frame",
-          },
-          {
-            title: "Finish",
-            body: "Every bridge edge chamfered by hand and left visible.",
+            title: "Strap",
+            body: "Premium leather, finished by hand.",
             imageLabel: "Detail 03 — extreme macro, single element filling the frame",
           },
         ],
