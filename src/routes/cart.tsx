@@ -6,7 +6,6 @@ import { PRODUCT_PHOTO } from "@/data/images";
 import { formatPHP, useCart } from "@/context/cart";
 import { PRODUCTS } from "@/data/products";
 import { CHECKOUT_FLOW } from "@/content/checkout";
-import { TEMP } from "@/data/temp-images";
 
 const CART = CHECKOUT_FLOW.cart;
 
@@ -84,7 +83,7 @@ function Page() {
                 return (
                   <li key={item.id} className="relative flex gap-5 border-b border-hairline py-8">
                     <Link to="/product/$slug" params={{ slug }} className="block w-24 shrink-0 sm:w-[120px]">
-                      <WireImage ratio="1:1" fill label={item.name} src={PRODUCT_PHOTO[item.id] ?? TEMP.watchMain} />
+                      <WireImage ratio="1:1" fill label={item.name} src={PRODUCT_PHOTO[item.id]} />
                     </Link>
 
                     <div className="min-w-0 flex-1 pr-10">

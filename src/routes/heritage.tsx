@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireImage, WireLabel, WireSection } from "@/components/wire";
 import { HERITAGE } from "@/content/heritage";
-import { TEMP, portraitAt, landscapeAt } from "@/data/temp-images";
+import { portraitAt, landscapeAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/heritage")({
   head: () => ({
@@ -92,7 +92,7 @@ function Page() {
           <WireLabel className="pt-8">01 Hero</WireLabel>
         </div>
         <div className="relative mt-6 h-[60vh] w-full overflow-hidden lg:h-[80vh]">
-          <WireImage ratio="21:9" label={HERITAGE.hero.imageLabel} src={TEMP.heroBg} className="h-full" />
+          <WireImage ratio="21:9" label={HERITAGE.hero.imageLabel} src={undefined} className="h-full" />
           <div className="absolute bottom-10 left-10 right-10 max-w-[600px]">
             <h1 className="text-display-l pr-heading lg:text-display-xl">{HERITAGE.hero.heading}</h1>
             <p className="text-body-l mt-6 text-silver">{HERITAGE.hero.body}</p>
@@ -102,7 +102,7 @@ function Page() {
 
       <WireSection id="heritage-origin" label="02 Origin">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <WireImage ratio="4:5" label={HERITAGE.origin.imageLabel} src={TEMP.portrait1} />
+          <WireImage ratio="4:5" label={HERITAGE.origin.imageLabel} src={undefined} />
           <div>
             <p className="text-h3 !text-ash">{HERITAGE.origin.marker}</p>
             <h2 className="text-h1 pr-heading mt-6">{HERITAGE.origin.heading}</h2>
@@ -115,7 +115,7 @@ function Page() {
         <div className="pr-shell">
           <WireLabel className="mb-6">03 Motorsport inspiration</WireLabel>
           <div className="mx-auto w-full lg:w-10/12">
-            <WireImage ratio="16:9" label={HERITAGE.motorsport.imageLabel} src={TEMP.landscapeSide} />
+            <WireImage ratio="16:9" label={HERITAGE.motorsport.imageLabel} src={undefined} />
             <div className="mt-12 flex flex-col items-center text-center">
               <h2 className="text-h1 pr-heading">{HERITAGE.motorsport.heading}</h2>
               <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HERITAGE.motorsport.body}</p>
@@ -167,7 +167,7 @@ function Page() {
       <WireSection id="heritage-engineering" label="06 Engineering" className="pr-surface-rich">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} src={TEMP.landscape2} />
+            <WireImage ratio="3:2" label={HERITAGE.engineering.imageLabel} src={undefined} />
           </div>
           <div className="lg:col-span-6">
             <h2 className="text-h1 pr-heading">{HERITAGE.engineering.heading}</h2>

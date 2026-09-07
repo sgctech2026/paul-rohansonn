@@ -19,7 +19,7 @@ import { formatPHP, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
-import { TEMP, portraitAt, galleryAt } from "@/data/temp-images";
+import { portraitAt, galleryAt } from "@/data/temp-images";
 import { PRODUCT_PHOTO } from "@/data/images";
 
 export const Route = createFileRoute("/product/$slug")({
@@ -426,7 +426,7 @@ function ProductView({ product }: { product: Product }) {
       <section className="pr-surface-wash pr-shell py-24">
         <div className="pr-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} src={TEMP.watchParts} />
+            <WireImage ratio="3:2" label={PRODUCT.movement.imageLabel} src={undefined} />
           </div>
           <div className="lg:col-span-6">
             <h2 className="pr-heading text-h2">{PRODUCT.movement.heading}</h2>
@@ -469,7 +469,7 @@ function ProductView({ product }: { product: Product }) {
           <h2 className="pr-heading text-h2">{PRODUCT.dimensions.heading}</h2>
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <WireImage ratio="16:9" label={PRODUCT.dimensions.imageLabel} src={TEMP.landscapeSide} />
+              <WireImage ratio="16:9" label={PRODUCT.dimensions.imageLabel} src={undefined} />
             </div>
             <div className="lg:col-span-4">
               <dl>
@@ -839,7 +839,7 @@ function CartDrawer({ onClose }: { onClose: () => void }) {
             items.map((i) => (
               <div key={i.id} className="flex gap-4 border-b border-hairline py-4">
                 <div className="w-16 shrink-0">
-                  <WireImage ratio="1:1" fill label={i.name} src={PRODUCT_PHOTO[i.id] ?? TEMP.watchMain} />
+                  <WireImage ratio="1:1" fill label={i.name} src={PRODUCT_PHOTO[i.id]} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-body text-pure-white">{i.name}</p>
