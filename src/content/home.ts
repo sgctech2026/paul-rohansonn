@@ -88,7 +88,7 @@ export const HOME: HomeContent = {
   },
   featured: {
     eyebrow: "FEATURED TIMEPIECE",
-    sku: "apex-01",
+    sku: "oda-aethereum",
     crystal: "Sapphire crystal",
     cta: "DISCOVER THIS MODEL",
     backdropLabel:
@@ -102,13 +102,13 @@ export const HOME: HomeContent = {
     features: [
       {
         icon: "cog",
-        title: "Skeleton movement",
-        body: "Open-worked design reveals the mechanics within.",
+        title: "Rose gold markers",
+        body: "Applied markers and hands that catch the light.",
       },
       {
         icon: "rotate",
-        title: "Automatic movement",
-        body: "Self-winding, powered by the motion of the wrist.",
+        title: "Japanese automatic",
+        body: "Mechanical movement, wound by the motion of the wrist.",
       },
       {
         icon: "diamond",
@@ -117,7 +117,7 @@ export const HOME: HomeContent = {
       },
       {
         icon: "droplet",
-        title: "Water resistant 50m",
+        title: "Water resistant 30m",
         body: "Sealed and tested as a complete system.",
       },
     ],
@@ -128,24 +128,19 @@ export const HOME: HomeContent = {
     exploreLabel: "Explore",
     tiles: [
       {
-        name: "Apex Series",
-        slug: "apex-series",
-        description: "Clean geometry built around a single, deliberate line.",
+        name: "ODA",
+        slug: "oda",
+        description: "Samurai discipline, drawn as a watch.",
       },
       {
-        name: "Velocity Series",
-        slug: "velocity-series",
-        description: "Motion made legible on the dial.",
+        name: "ECHELON",
+        slug: "echelon",
+        description: "Made for people who keep pushing further.",
       },
       {
-        name: "Racing Chronograph",
-        slug: "racing-chronograph",
-        description: "Timing instruments shaped by the circuit.",
-      },
-      {
-        name: "Skeleton Series",
-        slug: "skeleton-series",
-        description: "The movement, left in full view.",
+        name: "CRESC",
+        slug: "cresc",
+        description: "Precision, purpose and determination.",
       },
     ],
   },
