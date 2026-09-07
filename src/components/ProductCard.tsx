@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { formatPHP, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import type { Product } from "@/data/products";
-import { TEMP, portraitAt } from "@/data/temp-images";
+import { portraitAt } from "@/data/temp-images";
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const src = portraitAt(index);
@@ -26,7 +26,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             ratio="4:5"
             fill
             label={`${product.name} — front view`}
-            src={product.photo ?? src ?? TEMP.portrait1}
+            src={product.photo ?? src}
             className="pr-card-frame"
           />
         </Link>

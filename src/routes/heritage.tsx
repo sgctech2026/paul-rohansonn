@@ -92,7 +92,7 @@ function Page() {
           <WireLabel className="pt-8">01 Hero</WireLabel>
         </div>
         <div className="relative mt-6 h-[60vh] w-full overflow-hidden lg:h-[80vh]">
-          <WireImage ratio="21:9" label={HERITAGE.hero.imageLabel} src={TEMP.heroBg} className="h-full" />
+          <WireImage ratio="21:9" label={HERITAGE.hero.imageLabel} src={undefined} className="h-full" />
           <div className="absolute bottom-10 left-10 right-10 max-w-[600px]">
             <h1 className="text-display-l pr-heading lg:text-display-xl">{HERITAGE.hero.heading}</h1>
             <p className="text-body-l mt-6 text-silver">{HERITAGE.hero.body}</p>

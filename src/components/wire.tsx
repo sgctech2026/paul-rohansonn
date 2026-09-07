@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/use-reveal";
-import { isProductShot } from "@/data/temp-images";
 
 
 export type WireRatio = "1:1" | "4:5" | "4:3" | "3:4" | "3:2" | "16:9" | "21:9" | "9:16";
@@ -31,7 +30,7 @@ export function WireImage({
   ratio?: WireRatio;
   label: string;
   className?: string;
-  src?: string;
+  src?: string | undefined;
   decorative?: boolean;
   eager?: boolean;
   imgClassName?: string;
@@ -40,7 +39,7 @@ export function WireImage({
 }) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
-  const product = isProductShot(src) && !fill;
+  const product = false;
 
   return (
     <div
