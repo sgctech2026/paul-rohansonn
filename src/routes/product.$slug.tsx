@@ -197,7 +197,7 @@ function ProductView({ product }: { product: Product }) {
                     aria-pressed={i === active}
                     className={cn(
                       "border",
-                      i === active ? "border-electric-purple" : "border-gunmetal hover:border-silver",
+                      i === active ? "border-rose-gold" : "border-gunmetal hover:border-silver",
                     )}
                   >
                     <WireImage
@@ -257,7 +257,7 @@ function ProductView({ product }: { product: Product }) {
                     aria-hidden
                     className={cn(
                       "h-[6px] w-[6px] rounded-full",
-                      i === 0 ? "bg-electric-purple" : "bg-gunmetal",
+                      i === 0 ? "bg-rose-gold" : "bg-gunmetal",
                     )}
                   />
                 ))}
@@ -280,7 +280,7 @@ function ProductView({ product }: { product: Product }) {
               <p className="text-h3 mt-4 text-platinum">{formatPHP(product.price)}</p>
 
               {product.limited && (
-                <span className="mt-4 inline-block border border-gunmetal px-2 py-1 text-[11px] leading-none text-electric-purple">
+                <span className="mt-4 inline-block border border-gunmetal px-2 py-1 text-[11px] leading-none text-rose-gold">
                   Limited edition
                 </span>
               )}
@@ -400,10 +400,10 @@ function ProductView({ product }: { product: Product }) {
                 aria-pressed={wished}
                 className={cn(
                   "mt-6 flex items-center gap-2 text-caption",
-                  wished ? "text-electric-purple" : "text-silver hover:text-platinum",
+                  wished ? "text-rose-gold" : "text-silver hover:text-platinum",
                 )}
               >
-                <Heart size={16} className={cn(wished && "fill-electric-purple")} />
+                <Heart size={16} className={cn(wished && "fill-rose-gold")} />
                 Save to wishlist
               </button>
 
@@ -562,7 +562,7 @@ function ProductView({ product }: { product: Product }) {
                 <span className="w-3 text-caption text-silver">{label}</span>
                 <div className="h-[2px] flex-1 bg-hairline">
                   <div
-                    className="h-full bg-electric-purple"
+                    className="h-full bg-rose-gold"
                     style={{ width: `${((count as number) / 24) * 100}%` }}
                   />
                 </div>
@@ -668,7 +668,7 @@ function VariantPill({
       className={cn(
         "flex h-10 items-center rounded-[2px] border px-5 text-[14px] transition-colors duration-200",
         selected
-          ? "border-electric-purple text-pure-white ring-1 ring-inset ring-electric-purple"
+          ? "border-rose-gold text-pure-white ring-1 ring-inset ring-rose-gold"
           : "border-gunmetal text-silver hover:text-platinum",
       )}
     >

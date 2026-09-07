@@ -75,7 +75,7 @@ function FullBleedSection({
 
 const WARRANTY_ICONS: LucideIcon[] = [ShieldCheck, Truck, Headset, Wrench];
 
-const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldCheck];
+const HERO_FEATURE_ICONS: LucideIcon[] = [Cog, Gem, Watch, Droplet];
 
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
   return (
@@ -101,7 +101,7 @@ function HeroFeatureStrip() {
                 i < 3 && "lg:pr-10",
               )}
             >
-              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
+              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Cog} />
               <div>
                 <p className="pr-feat-title text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
                   {f.title}
@@ -116,36 +116,22 @@ function HeroFeatureStrip() {
   );
 }
 
-const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Home/bghero.webp";
+/**
+ * Hero background: the Echelon trio photograph is a full scene with its own
+ * dark studio ground, so it is the background layer at object-fit cover.
+ * There is no separate cut-out product layer.
+ */
+const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Product/Echelon%20trio.webp";
 
 const HERO_RADIAL =
-  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 80%)";
-
-const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
-
-function HeroProduct({ className }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={`pr-hero-product-fade ${className ?? ""}`}>
-      <img
-        src={HERO_PRODUCT}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full border-0 bg-transparent object-contain shadow-none"
-        style={{ objectPosition: "center", opacity: 1 }}
-      />
-    </div>
-  );
-}
+  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(11,11,13,0.55) 0%, rgba(11,11,13,0) 80%)";
 
 function Hero() {
   const content = (
     <div className="pr-hero-content relative max-w-[400px] xl:max-w-[460px]">
       <div aria-hidden="true" className="pr-hero-glow" />
       <p
-        className="text-caption font-500 text-electric-purple"
+        className="text-caption font-500 text-silver"
         style={{ letterSpacing: "0.18em" }}
       >
         {HOME.hero.eyebrow}
@@ -288,7 +274,7 @@ function FeaturedWatch() {
               />
             </div>
             <div className="order-2 max-w-[480px] lg:order-1 lg:col-span-5">
-              <p className="text-caption text-electric-purple" style={{ letterSpacing: "0.12em" }}>
+              <p className="text-caption text-rose-gold" style={{ letterSpacing: "0.12em" }}>
                 {HOME.featured.eyebrow}
               </p>
               <h2 className="text-h1 lg:text-display-l mt-4 text-white">{product.name}</h2>
@@ -455,7 +441,7 @@ function Testimonials() {
               onClick={() => setActive(i)}
               className={cn(
                 "pr-dot h-1.5 w-1.5 rounded-full",
-                i === active ? "bg-electric-purple" : "bg-gunmetal",
+                i === active ? "bg-rose-gold" : "bg-gunmetal",
               )}
             />
           ))}
@@ -536,7 +522,7 @@ function Index() {
           <h2 className="text-h2 pr-heading">{HOME.collection.heading}</h2>
           <Link
             to="/collection"
-            className="text-body border-b border-electric-purple pb-1 text-platinum"
+            className="text-body border-b border-rose-gold pb-1 text-platinum"
           >
             {HOME.collection.link}
           </Link>
@@ -560,7 +546,7 @@ function Index() {
               />
               <p className="pr-card-name text-body-l mt-4 inline-block text-pure-white">{c.name}</p>
               <p className="text-body mt-3 text-silver">{c.description}</p>
-              <span className="text-caption mt-auto inline-block self-start border-b border-electric-purple pb-1 pt-3 text-platinum">
+              <span className="text-caption mt-auto inline-block self-start border-b border-rose-gold pb-1 pt-3 text-platinum">
                 {HOME.collection.exploreLabel}
               </span>
             </Link>
@@ -698,7 +684,7 @@ function HomeFaq() {
     <Link
       to="/contact"
       className={cn(
-        "text-body inline-block border-b border-electric-purple pb-1 text-platinum hover:text-pure-white",
+        "text-body inline-block border-b border-rose-gold pb-1 text-platinum hover:text-pure-white",
         className
       )}
     >

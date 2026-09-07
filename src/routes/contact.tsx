@@ -116,7 +116,7 @@ function Intro({ query, setQuery }: { query: string; setQuery: (v: string) => vo
               placeholder="Search questions"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="h-14 w-full rounded-[2px] border border-gunmetal bg-transparent pl-12 pr-4 text-[14px] text-platinum placeholder:text-ash focus:border-electric-purple focus:outline-none"
+              className="h-14 w-full rounded-[2px] border border-gunmetal bg-transparent pl-12 pr-4 text-[14px] text-platinum placeholder:text-ash focus:border-rose-gold focus:outline-none"
             />
           </div>
         </div>
@@ -171,7 +171,7 @@ function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void;
                   type="button"
                   onClick={() => goTo(id)}
                   className={`snap-start whitespace-nowrap rounded-[2px] border px-4 py-2 text-caption ${
-                    isActive ? "border-electric-purple text-pure-white" : "border-hairline text-silver hover:text-platinum"
+                    isActive ? "border-rose-gold text-pure-white" : "border-hairline text-silver hover:text-platinum"
                   }`}
                 >
                   {c}
@@ -194,7 +194,7 @@ function Faq({ groups, clear, searching }: { groups: Group[]; clear: () => void;
                       aria-current={isActive ? "true" : undefined}
                       className={`block w-full border-b border-hairline py-4 pl-4 text-left text-body ${
                         isActive
-                          ? "border-l-2 border-l-electric-purple text-pure-white"
+                          ? "border-l-2 border-l-rose-gold text-pure-white"
                           : "text-silver hover:text-platinum"
                       }`}
                     >
@@ -335,7 +335,7 @@ function ContactForm() {
 
   const fieldClass = (err?: string) =>
     `h-12 w-full rounded-[2px] border-0 border-b bg-transparent text-[14px] text-platinum placeholder:text-ash focus:outline-none ${
-      err ? "border-error" : "border-gunmetal focus:border-electric-purple"
+      err ? "border-error" : "border-gunmetal focus:border-rose-gold"
     }`;
 
   if (sent) {
@@ -434,7 +434,7 @@ function ContactForm() {
             aria-describedby={errors.message ? "cf-message-error" : undefined}
             onChange={(e) => set("message", e.target.value)}
             className={`mt-2 w-full rounded-[2px] border-0 border-b bg-transparent py-2 text-[14px] text-platinum placeholder:text-ash focus:outline-none ${
-              errors.message ? "border-error" : "border-gunmetal focus:border-electric-purple"
+              errors.message ? "border-error" : "border-gunmetal focus:border-rose-gold"
             }`}
           />
           {errors.message ? (
@@ -450,7 +450,7 @@ function ContactForm() {
             type="checkbox"
             checked={copy}
             onChange={(e) => setCopy(e.target.checked)}
-            className="h-4 w-4 rounded-[2px] border border-gunmetal bg-transparent accent-[var(--color-deep-purple)]"
+            className="h-4 w-4 rounded-[2px] border border-gunmetal bg-transparent accent-[var(--color-rose-gold-deep)]"
           />
           <label htmlFor="cf-copy" className="text-caption text-silver">
             Send me a copy of this message
@@ -459,7 +459,7 @@ function ContactForm() {
 
         <button
           type="submit"
-          className="h-14 w-full rounded-[2px] bg-deep-purple px-8 text-[14px] text-pure-white sm:w-auto"
+          className="h-14 w-full rounded-[2px] bg-rose-gold-deep px-8 text-[14px] text-pure-white sm:w-auto"
         >
           {C.form.button}
         </button>

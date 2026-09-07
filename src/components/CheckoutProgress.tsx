@@ -31,9 +31,9 @@ export function CheckoutProgress({ current }: { current: StepKey }) {
               <span
                 className={
                   done
-                    ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-deep-purple text-pure-white"
+                    ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-gold-deep text-pure-white"
                     : isCurrent
-                      ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-2 ring-electric-purple ring-inset"
+                      ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-2 ring-rose-gold ring-inset"
                       : "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gunmetal"
                 }
               >
