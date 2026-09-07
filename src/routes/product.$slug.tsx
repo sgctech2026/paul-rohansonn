@@ -20,7 +20,7 @@ import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
 import { portraitAt } from "@/data/temp-images";
-import { PRODUCT_PHOTO, PRODUCT_GALLERY, type GallerySlot } from "@/data/images";
+import { PRODUCT_PHOTO, PRODUCT_GALLERY, PACKAGING_BOX, PACKAGING_LABEL, type GallerySlot } from "@/data/images";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -78,7 +78,8 @@ function ProductView({ product }: { product: Product }) {
     () =>
       (PRODUCT_GALLERY[product.slug] ?? product.images.map((v): GallerySlot => ({ view: v }))).map((slot) => ({
         src: slot.src,
-        label: `${product.name} — ${slot.view}`,
+        label: slot.src === PACKAGING_BOX ? PACKAGING_LABEL : `${product.name} — ${slot.view}`,
+        packaging: slot.src === PACKAGING_BOX,
       })),
     [product],
   );
@@ -187,7 +188,7 @@ function ProductView({ product }: { product: Product }) {
           <div className="lg:col-span-7">
             <div className="hidden gap-5 lg:flex">
               <div className="sticky top-[120px] flex w-20 shrink-0 flex-col gap-3">
-                {gallery.map(({ src, label }, i) => (
+                {gallery.map(({ src, label, packaging }, i) => (
                   <button
                     key={label}
                     type="button"
@@ -204,6 +205,7 @@ function ProductView({ product }: { product: Product }) {
                       fill
                       label={label}
                       src={src}
+                      packaging={packaging}
                       className="border-0"
                     />
                   </button>
@@ -216,6 +218,7 @@ function ProductView({ product }: { product: Product }) {
                   fill
                   label={gallery[active]!.label}
                   src={gallery[active]!.src}
+                  packaging={gallery[active]!.packaging}
                   eager={active === 0}
                 />
                 {gallery[active]!.src ? (
@@ -234,13 +237,14 @@ function ProductView({ product }: { product: Product }) {
             {/* Mobile carousel */}
             <div className="lg:hidden">
               <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {gallery.map(({ src, label }, i) => (
+                {gallery.map(({ src, label, packaging }, i) => (
                   <div key={label} className="w-full shrink-0 snap-center">
                     <WireImage
                       ratio="1:1"
                       fill
                       label={label}
                       src={src}
+                      packaging={packaging}
                       eager={i === 0}
                     />
                   </div>
@@ -508,7 +512,17 @@ function ProductView({ product }: { product: Product }) {
       <section className="pr-shell pb-24">
         <div className="pr-container border-t border-hairline">
           <Accordion title={PRODUCT.accordions[0]!.title} defaultOpen>
-            <p className="text-body text-silver">{PRODUCT.accordions[0]!.body}</p>
+            <div className="flex items-start gap-5">
+              <div className="w-20 shrink-0">
+                <WireImage
+                  ratio="1:1"
+                  packaging
+                  label="Paul Rohanson presentation box"
+                  src={PACKAGING_BOX}
+                />
+              </div>
+              <p className="text-body text-silver">{PRODUCT.accordions[0]!.body}</p>
+            </div>
           </Accordion>
           <Accordion title={PRODUCT.accordions[1]!.title}>
             <p className="text-body text-silver">{PRODUCT.accordions[1]!.body}</p>

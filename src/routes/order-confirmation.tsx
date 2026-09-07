@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage } from "@/components/wire";
-import { PRODUCT_PHOTO } from "@/data/images";
+import { PRODUCT_PHOTO, PACKAGING_BOX } from "@/data/images";
 import { formatPHP, type CartItem } from "@/context/cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
 
@@ -100,6 +100,19 @@ function Page() {
                 ))
               )}
             </ul>
+            <div className="mt-6 flex items-center gap-4">
+              <div className="w-[120px] shrink-0">
+                <WireImage
+                  ratio="1:1"
+                  packaging
+                  label="Paul Rohanson presentation box"
+                  src={PACKAGING_BOX}
+                />
+              </div>
+              <p className="text-[14px] leading-6 text-silver">
+                Every timepiece ships in its presentation box.
+              </p>
+            </div>
             <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
               <div className="flex justify-between">
                 <dt className="text-silver">Subtotal</dt>
