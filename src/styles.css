@@ -9,18 +9,19 @@
  */
 
 @theme inline {
-  --color-obsidian: #080808;
-  --color-rich-black: #111111;
-  --color-graphite: #1c1c1c;
-  --color-gunmetal: #303030;
-  --color-hairline: #242424;
+  --color-obsidian: #0b0b0d;
+  --color-rich-black: #131316;
+  --color-graphite: #1e1e22;
+  --color-gunmetal: #34343a;
+  --color-hairline: #26262b;
   --color-ash: #6b6b6b;
   --color-silver: #b8b8b8;
   --color-platinum: #e5e5e5;
   --color-pure-white: #ffffff;
   --color-rose-gold-deep: #8A6B42;
-  --color-rose-gold: #7a3fb0;
-  --color-focus: #9b6fd4;
+  --color-rose-gold: #b08d5c;
+  --color-focus: #c9a87a;
+  --color-sapphire: #1b2a4a;
   --color-error: #e06a6a;
   --color-success: #5fbf8f;
 
@@ -79,13 +80,14 @@
  * appear on hover, focus, drag or active states.
  */
 :root {
-  --rose-glow-soft: 0 0 24px rgba(176, 141, 92, 0.18);
-  --rose-glow-hard: 0 0 32px rgba(176, 141, 92, 0.32);
+  /* No glows anywhere: borders and colour changes carry the feedback. */
+  --rose-glow-soft: none;
+  --rose-glow-hard: none;
   --rose-line: rgba(176, 141, 92, 0.45);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 160ms;
-  --dur-base: 240ms;
-  --dur-slow: 420ms;
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 560ms;
 }
 
 
@@ -330,7 +332,6 @@
   .pr-btn-secondary:hover:not(:disabled),
   .pr-btn-secondary:focus-visible:not(:disabled) {
     border-color: var(--color-rose-gold);
-    box-shadow: var(--rose-glow-soft);
   }
   .pr-btn-secondary:hover:not(:disabled)::before,
   .pr-btn-secondary:focus-visible:not(:disabled)::before {
@@ -386,7 +387,6 @@
   .pr-input:focus {
     outline: none;
     background-size: 100% 1px;
-    box-shadow: var(--rose-glow-soft);
   }
   .pr-input[data-invalid="true"] {
     border-bottom-color: var(--color-error);
@@ -534,8 +534,8 @@
   background-color: var(--color-obsidian);
   background-image: radial-gradient(
     ellipse 120% 80% at 50% 0%,
-    rgba(138, 107, 66, 0.16) 0%,
-    rgba(138, 107, 66, 0.06) 45%,
+    rgba(138, 107, 66, 0.08) 0%,
+    rgba(138, 107, 66, 0.03) 45%,
     transparent 75%
   );
 }
@@ -544,8 +544,8 @@
   background-color: var(--color-obsidian);
   background-image: radial-gradient(
     ellipse 120% 80% at 50% 0%,
-    rgba(138, 107, 66, 0.28) 0%,
-    rgba(138, 107, 66, 0.1) 45%,
+    rgba(138, 107, 66, 0.14) 0%,
+    rgba(138, 107, 66, 0.05) 45%,
     transparent 75%
   );
 }
@@ -558,9 +558,9 @@
 }
 
 @keyframes pr-badge-pop {
-  0% { transform: scale(1); box-shadow: 0 0 0 rgba(176, 141, 92, 0); }
+  0% { transform: scale(1);  }
   40% { transform: scale(1.3); box-shadow: var(--rose-glow-hard); }
-  100% { transform: scale(1); box-shadow: 0 0 0 rgba(176, 141, 92, 0); }
+  100% { transform: scale(1);  }
 }
 .pr-badge-pop {
   animation: pr-badge-pop var(--dur-slow) var(--ease-out) 1;
@@ -585,7 +585,7 @@
 /* Section entrance — one reveal per section, fires once */
 .pr-in {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition:
     opacity var(--dur-slow) var(--ease-out),
     transform var(--dur-slow) var(--ease-out);
@@ -596,7 +596,7 @@
 }
 .pr-in-stagger > * {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition:
     opacity var(--dur-slow) var(--ease-out),
     transform var(--dur-slow) var(--ease-out);
@@ -635,7 +635,6 @@
 .group:hover .pr-card-frame,
 .group:focus-within .pr-card-frame {
   border-color: var(--color-rose-gold);
-  box-shadow: var(--rose-glow-soft);
 }
 .group:hover .pr-card-frame .pr-img,
 .group:focus-within .pr-card-frame .pr-img {
@@ -794,7 +793,6 @@
   .group:focus-visible .pr-tile-frame,
   .group:focus-within .pr-tile-frame {
     border-color: var(--color-rose-gold);
-    box-shadow: var(--rose-glow-soft);
   }
   .group:hover .pr-tile-frame .pr-img,
   .group:focus-within .pr-tile-frame .pr-img {
@@ -904,7 +902,7 @@
   position: relative;
   overflow: hidden;
   background-image: none;
-  background-color: #8A6B42;
+  background-color: var(--color-rose-gold-deep);
   height: 32px;
   transition: height var(--dur-base) var(--ease-out);
 }
@@ -1047,7 +1045,6 @@ a:focus-visible > .pr-wordmark {
 .pr-news-input:focus,
 .pr-news-input:focus-visible {
   border-bottom-color: var(--color-rose-gold);
-  box-shadow: 0 0 16px rgba(176, 141, 92, 0.25);
   outline: none;
 }
 .pr-news-input[aria-invalid="true"] {
@@ -1066,7 +1063,6 @@ a:focus-visible > .pr-wordmark {
 }
 .pr-btn-rose:hover {
   background-color: var(--color-rose-gold);
-  box-shadow: 0 0 24px rgba(176, 141, 92, 0.35);
 }
 .pr-btn-rose:active {
   transform: scale(0.97);
@@ -1114,15 +1110,15 @@ a:focus-visible > .pr-wordmark {
   border-radius: 2px;
   background: radial-gradient(
     ellipse 130% 160% at 50% 0%,
-    rgba(138, 107, 66, 0.34) 0%,
-    rgba(138, 107, 66, 0.12) 45%,
+    rgba(138, 107, 66, 0.17) 0%,
+    rgba(138, 107, 66, 0.06) 45%,
     transparent 82%
   );
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(16px);
   transition:
-    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (min-width: 768px) {
   .pr-cta-card {
@@ -1137,12 +1133,7 @@ a:focus-visible > .pr-wordmark {
   width: 0;
   height: 1px;
   transform: translateX(-50%);
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--color-rose-gold) 50%,
-    transparent 100%
-  );
+  background: rgba(176, 141, 92, 0.25);
   transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1) 200ms;
 }
 .pr-cta-card[data-shown="true"] {
@@ -1203,7 +1194,7 @@ a:focus-visible > .pr-wordmark {
   pointer-events: none;
   background: radial-gradient(
     ellipse 60% 60% at 35% 50%,
-    rgba(176, 141, 92, 0.14) 0%,
+    rgba(176, 141, 92, 0.07) 0%,
     transparent 70%
   );
 }
@@ -1224,8 +1215,7 @@ a:focus-visible > .pr-wordmark {
   }
 }
 .pr-hero-h1 .pr-hero-h1-accent {
-  color: var(--color-rose-gold);
-  opacity: 0.92;
+  color: var(--color-platinum);
 }
 
 /* Hero CTA — outline variant, this hero only */
@@ -1247,7 +1237,6 @@ a:focus-visible > .pr-wordmark {
 .pr-hero-cta:hover {
   border-color: var(--color-rose-gold);
   background-color: rgba(176, 141, 92, 0.1);
-  box-shadow: 0 0 24px rgba(176, 141, 92, 0.22);
 }
 .pr-hero-cta:hover .pr-hero-cta-chev {
   transform: translateX(4px);
@@ -1294,7 +1283,7 @@ a:focus-visible > .pr-wordmark {
   background: linear-gradient(
     180deg,
     rgba(138, 107, 66, 0.14) 0%,
-    rgba(138, 107, 66, 0.04) 55%,
+    rgba(138, 107, 66, 0.02) 55%,
     transparent 100%
   );
   transition:
@@ -1308,12 +1297,7 @@ a:focus-visible > .pr-wordmark {
   position: absolute;
   inset: -1px -1px auto -1px;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--color-rose-gold) 55%, transparent) 50%,
-    transparent 100%
-  );
+  background: rgba(176, 141, 92, 0.25);
   transition: background 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1321,20 +1305,15 @@ a:focus-visible > .pr-wordmark {
   border-color: rgba(176, 141, 92, 0.45);
   background: linear-gradient(
     180deg,
-    rgba(138, 107, 66, 0.22) 0%,
-    rgba(138, 107, 66, 0.04) 55%,
+    rgba(138, 107, 66, 0.11) 0%,
+    rgba(138, 107, 66, 0.02) 55%,
     transparent 100%
   );
   transform: translateY(-2px);
 }
 
 .pr-promise-card:hover::before {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-rose-gold) 50%,
-    transparent 100%
-  );
+  background: rgba(176, 141, 92, 0.25);
 }
 
 @media (max-width: 1024px) {
