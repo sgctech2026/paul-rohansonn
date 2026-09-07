@@ -20,7 +20,7 @@ import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
 import { portraitAt } from "@/data/temp-images";
-import { PRODUCT_PHOTO, PRODUCT_GALLERY } from "@/data/images";
+import { PRODUCT_PHOTO, PRODUCT_GALLERY, type GallerySlot } from "@/data/images";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -76,7 +76,7 @@ function ProductView({ product }: { product: Product }) {
 
   const gallery = useMemo(
     () =>
-      (PRODUCT_GALLERY[product.slug] ?? product.images.map((v) => ({ view: v }))).map((slot) => ({
+      (PRODUCT_GALLERY[product.slug] ?? product.images.map((v): GallerySlot => ({ view: v }))).map((slot) => ({
         src: slot.src,
         label: `${product.name} — ${slot.view}`,
       })),
