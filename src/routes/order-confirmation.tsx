@@ -4,7 +4,6 @@ import { WireImage } from "@/components/wire";
 import { PRODUCT_PHOTO } from "@/data/images";
 import { formatPHP, type CartItem } from "@/context/cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
-import { TEMP } from "@/data/temp-images";
 
 const CONFIRMATION = CHECKOUT_FLOW.confirmation;
 

@@ -19,7 +19,7 @@ import { formatPHP, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
-import { TEMP, portraitAt, galleryAt } from "@/data/temp-images";
+import { portraitAt, galleryAt } from "@/data/temp-images";
 import { PRODUCT_PHOTO } from "@/data/images";
 
 export const Route = createFileRoute("/product/$slug")({

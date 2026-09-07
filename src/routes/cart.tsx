@@ -6,7 +6,6 @@ import { PRODUCT_PHOTO } from "@/data/images";
 import { formatPHP, useCart } from "@/context/cart";
 import { PRODUCTS } from "@/data/products";
 import { CHECKOUT_FLOW } from "@/content/checkout";
-import { TEMP } from "@/data/temp-images";
 
 const CART = CHECKOUT_FLOW.cart;
 

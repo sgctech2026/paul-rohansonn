@@ -27,8 +27,7 @@ import { useReveal } from "@/hooks/use-reveal";
 
 const CRAFT_ICONS = { cog: Cog, rotate: RotateCw, diamond: Diamond, droplet: Droplet } as const;
 import { TEMP, portraitAt } from "@/data/temp-images";
-import { IMG } from "@/data/images";
-import { COLLECTION_TILE } from "@/data/images";
+import { IMG, COLLECTION_TILE } from "@/data/images";
 
 export const Route = createFileRoute("/")({
   head: () => ({

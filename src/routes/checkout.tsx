@@ -6,7 +6,6 @@ import { PRODUCT_PHOTO } from "@/data/images";
 import { formatPHP, useCart, type CartItem } from "@/context/cart";
 import { shippingFor } from "./cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
-import { TEMP } from "@/data/temp-images";
 
 const CO = CHECKOUT_FLOW.checkout;
 

@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireImage, WireLabel, WireSection } from "@/components/wire";
 import { HERITAGE } from "@/content/heritage";
-import { TEMP, portraitAt, landscapeAt } from "@/data/temp-images";
+import { portraitAt, landscapeAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/heritage")({
   head: () => ({

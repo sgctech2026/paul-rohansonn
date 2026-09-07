@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WireImage, WireLabel, WireSection } from "@/components/wire";
 import { ABOUT } from "@/content/about";
-import { TEMP, landscapeAt } from "@/data/temp-images";
+import { landscapeAt } from "@/data/temp-images";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
