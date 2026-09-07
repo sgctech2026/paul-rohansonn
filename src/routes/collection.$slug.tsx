@@ -41,7 +41,7 @@ function Page() {
 
   const copy = DETAIL.bySlug[collection.slug]!;
   const items = PRODUCTS.filter((p) => p.collectionSlug === collection.slug);
-  const featured = [...items].sort((a, b) => b.price - a.price)[0]!;
+  const featured = items[0]!;
   const others = COLLECTIONS.filter((c) => c.slug !== collection.slug);
 
   return (
