@@ -14,23 +14,10 @@ export type CollectionDetailCopy = {
 
 export type CollectionsContent = {
   index: {
-    heading: "The collections",
-    body: "Three families, each built from a single idea and executed three ways.",
-    tiles: {
-      oda: {
-        description: "Samurai discipline, drawn as a watch.",
-        imageLabel: shot("ODA — The Last Samurai"),
-      },
-      echelon: {
-        description: "Made for people who keep pushing further.",
-        imageLabel: shot("Echelon"),
-      },
-      cresc: {
-        description: "Precision, purpose and determination.",
-        imageLabel: shot("Cresc"),
-      },
-    },
-  },
+    heading: string;
+    body: string;
+    tiles: Record<string, { description: string; imageLabel: string }>;
+  };
   detail: {
     featured: { label: string; body: string; cta: string; imageLabel: string };
     grid: { heading: string };
