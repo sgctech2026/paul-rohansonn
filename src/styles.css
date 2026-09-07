@@ -4,7 +4,7 @@
 
 /*
  * Paul Rohanson — dark-mode luxury watch wireframe design system.
- * All colors are tokens. Purple is FUNCTIONAL ONLY (CTA, active, focus,
+ * All colors are tokens. Rose gold is FUNCTIONAL ONLY (CTA, active, focus,
  * selected, badge). No gradients, no shadows, no glows.
  */
 
@@ -75,9 +75,8 @@
 }
 
 /* ── Interaction / motion system ──────────────────────────────────
- * Violet is what the site does when touched, not what it looks like
- * at rest. These glows are the only shadows on the site and only ever
- * appear on hover, focus, drag or active states.
+ * Rose gold is what the site does when touched, not what it looks like
+ * at rest. Feedback is carried by borders and colour only — no glows.
  */
 :root {
   --rose-line: rgba(176, 141, 92, 0.45);
@@ -519,7 +518,7 @@
 }
 
 /* ── Background rhythm ─────────────────────────────────────────────
- * Surface scale: obsidian (default) · rich-black · violet washes.
+ * Surface scale: obsidian (default) · rich-black · rose gold washes.
  * The wash enters from the section's top edge and dissolves before the
  * bottom so consecutive sections never band.
  */
@@ -556,7 +555,7 @@
 
 @keyframes pr-badge-pop {
   0% { transform: scale(1); box-shadow: 0 0 0 rgba(176, 141, 92, 0); }
-  40% { transform: scale(1.3); box-shadow: var(--violet-glow-hard); }
+  40% { transform: scale(1.3); }
   100% { transform: scale(1); box-shadow: 0 0 0 rgba(176, 141, 92, 0); }
 }
 .pr-badge-pop {
@@ -980,7 +979,7 @@ a:hover > .pr-wordmark,
 a:focus-visible > .pr-wordmark {
   color: var(--color-pure-white);
 }
-/* Icon buttons: contained violet disc on hover */
+/* Icon buttons: contained rose gold disc on hover */
 .pr-icon-btn {
   position: relative;
 }
