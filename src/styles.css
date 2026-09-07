@@ -1367,12 +1367,6 @@ a:focus-visible > .pr-wordmark {
 }
 
 /* ---- Craftsmanship (section 04) ---- */
-.pr-craft-image {
-  width: min(72vh, 720px);
-  max-width: 100%;
-  aspect-ratio: 1 / 1;
-}
-
 .pr-craft-card {
   padding: 28px;
 }
@@ -1386,26 +1380,14 @@ a:focus-visible > .pr-wordmark {
 }
 
 @media (max-width: 1024px) {
-  .pr-craft-image {
-    width: min(64vh, 640px);
-  }
   .pr-craft-grid {
     gap: 20px;
   }
 }
 
 @media (max-width: 768px) {
-  .pr-craft-image {
-    width: 88vw;
-  }
   .pr-craft-grid {
     gap: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .pr-craft-image {
-    width: 92vw;
   }
 }
 
