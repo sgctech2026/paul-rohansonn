@@ -31,28 +31,24 @@ export type CollectionsContent = {
 };
 
 const shot = (name: string) =>
-  `${name} — hero watch three-quarter, dark ground, single key light, consistent framing across all four tiles`;
+  `${name} — hero watch three-quarter, dark ground, single key light, consistent framing across all tiles`;
 
 export const COLLECTIONS_CONTENT: CollectionsContent = {
   index: {
     heading: "The collections",
-    body: "Four families, each built from a single idea and executed three ways.",
+    body: "Three families, each built from a single idea and executed three ways.",
     tiles: {
-      "apex-series": {
-        description: "Clean geometry built around a single, deliberate line.",
-        imageLabel: shot("Apex Series"),
+      oda: {
+        description: "Samurai discipline, drawn as a watch.",
+        imageLabel: shot("ODA — The Last Samurai"),
       },
-      "velocity-series": {
-        description: "Motion made legible on the dial.",
-        imageLabel: shot("Velocity Series"),
+      echelon: {
+        description: "Made for people who keep pushing further.",
+        imageLabel: shot("Echelon"),
       },
-      "racing-chronograph": {
-        description: "Timing instruments shaped by the circuit.",
-        imageLabel: shot("Racing Chronograph"),
-      },
-      "skeleton-series": {
-        description: "The movement, left in full view.",
-        imageLabel: shot("Skeleton Series"),
+      cresc: {
+        description: "Precision, purpose and determination.",
+        imageLabel: shot("Cresc"),
       },
     },
   },
