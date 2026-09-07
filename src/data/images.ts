@@ -151,4 +151,10 @@ export const COLLECTION_HERO: Record<string, string> = {
   cresc: IMG.crescHero,
 };
 
+/** Home page collection tiles — Echelon uses the trio shot, it shows the range. */
+export const HOME_COLLECTION_TILE: Record<string, string> = {
+  ...COLLECTION_TILE,
+  echelon: PRODUCT_IMG.echelonTrio,
+};
+
 export const photoFor = (slug: string) => PRODUCT_PHOTO[slug];
