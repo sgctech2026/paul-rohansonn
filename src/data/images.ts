@@ -62,6 +62,11 @@ export const PRODUCT_IMG = {
   echelonTrio: `${P}Echelon%20trio.webp`,
 } as const;
 
+// NAMING NOTE: the Product folder filenames say "Echelon Ross", but the SKU is
+// sold as "Echelon Amber" (slug echelon-amber, ref PR-ECH-03). "Ross" is already
+// used by a gold Cresc piece, so the display name is Amber everywhere. The
+// echelonRoss* paths below are internal filenames, not an error.
+
 export type GallerySlot = { src?: string | undefined; view: string };
 
 /**
@@ -72,20 +77,20 @@ export const PRODUCT_GALLERY: Record<string, GallerySlot[]> = {
   "oda-aethereum": [
     { src: PRODUCT_IMG.odaAethereumTop, view: "top view" },
     { src: PRODUCT_IMG.odaAethereumSide, view: "side view" },
-    { view: "detail" },
-    { view: "reflection" },
+    { src: IMG.odaAethereum, view: "detail" },
+    { view: "caseback" },
   ],
   "oda-obsidian": [
     { src: PRODUCT_IMG.odaObsidianTop, view: "top view" },
     { src: PRODUCT_IMG.odaObsidianSide, view: "side view" },
     { src: PRODUCT_IMG.odaObsidianMirror, view: "reflection" },
-    { view: "detail" },
+    { view: "caseback" },
   ],
   "oda-auryn": [
     { src: PRODUCT_IMG.odaAurynTop, view: "top view" },
     { src: PRODUCT_IMG.odaAurynSide, view: "side view" },
     { src: PRODUCT_IMG.odaAurynMirror, view: "reflection" },
-    { view: "detail" },
+    { view: "caseback" },
   ],
   "cresc-hyde": [
     { src: PRODUCT_IMG.crescHydeTop, view: "top view" },
@@ -100,10 +105,10 @@ export const PRODUCT_GALLERY: Record<string, GallerySlot[]> = {
     { src: PRODUCT_IMG.crescLisztMirror, view: "reflection" },
   ],
   "cresc-ross": [
-    { view: "top view" },
+    { src: IMG.crescRoss, view: "top view" },
     { view: "side view" },
     { view: "detail" },
-    { view: "reflection" },
+    { view: "caseback" },
   ],
   "echelon-dusk": [
     { src: PRODUCT_IMG.echelonDuskTop, view: "top view" },
@@ -115,15 +120,17 @@ export const PRODUCT_GALLERY: Record<string, GallerySlot[]> = {
     { src: IMG.echelonMidnight, view: "top view" },
     { view: "side view" },
     { view: "detail" },
-    { view: "reflection" },
+    { view: "caseback" },
   ],
+  // Echelon Amber — photographed under the internal filename "Echelon Ross".
   "echelon-amber": [
-    { view: "top view" },
-    { view: "side view" },
-    { view: "detail" },
-    { view: "reflection" },
+    { src: PRODUCT_IMG.echelonRossTop, view: "top view" },
+    { src: PRODUCT_IMG.echelonRossSide, view: "side view" },
+    { src: PRODUCT_IMG.echelonRossTopZoom, view: "detail" },
+    { src: PRODUCT_IMG.echelonRossMirror, view: "reflection" },
   ],
 };
+
 
 /** Collection group shots — several watches together, used on collection pages. */
 export const COLLECTION_SIDE: Record<string, string> = {

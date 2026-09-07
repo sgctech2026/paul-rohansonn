@@ -218,14 +218,16 @@ function ProductView({ product }: { product: Product }) {
                   src={gallery[active]!.src}
                   eager={active === 0}
                 />
-                <button
-                  type="button"
-                  onClick={() => setLightbox(true)}
-                  aria-label="Zoom image"
-                  className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-[2px] border border-gunmetal bg-obsidian/60 text-silver"
-                >
-                  <Search size={18} />
-                </button>
+                {gallery[active]!.src ? (
+                  <button
+                    type="button"
+                    onClick={() => setLightbox(true)}
+                    aria-label="Zoom image"
+                    className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-[2px] border border-gunmetal bg-obsidian/60 text-silver"
+                  >
+                    <Search size={18} />
+                  </button>
+                ) : null}
               </div>
             </div>
 
