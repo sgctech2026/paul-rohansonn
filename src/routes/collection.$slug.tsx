@@ -47,11 +47,7 @@ function Page() {
 
   return (
     <>
-      <section
-        aria-label="01 Collection hero"
-        className="relative"
-        style={collection.slug === "echelon" ? { backgroundColor: "var(--color-sapphire)" } : undefined}
-      >
+      <section aria-label="01 Collection hero" className="relative">
         <div className="pr-shell">
           <WireLabel className="pt-8">01 Collection hero</WireLabel>
         </div>
@@ -96,7 +92,7 @@ function Page() {
             <Link
               to="/product/$slug"
               params={{ slug: featured.slug }}
-              className="mt-6 inline-block border-b border-rose-gold pb-1 text-body text-platinum"
+              className="mt-6 inline-block border-b border-electric-purple pb-1 text-body text-platinum"
             >
               {DETAIL.featured.cta}
             </Link>

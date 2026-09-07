@@ -42,11 +42,11 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           aria-label={`Add ${product.name} to wishlist`}
           aria-pressed={wished}
           onClick={() => toggle(product.slug)}
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[2px] border border-gunmetal bg-obsidian/60 transition-colors duration-200 hover:border-rose-gold focus-visible:border-rose-gold"
+          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[2px] border border-gunmetal bg-obsidian/60 transition-colors duration-200 hover:border-electric-purple focus-visible:border-electric-purple"
         >
           <Heart
             size={16}
-            className={cn(wished ? "fill-rose-gold text-rose-gold" : "text-silver")}
+            className={cn(wished ? "fill-electric-purple text-electric-purple" : "text-silver")}
           />
         </button>
 

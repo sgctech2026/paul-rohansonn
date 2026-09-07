@@ -71,7 +71,7 @@ function Page() {
             value={q}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={MISC.search.placeholder}
-            className="h-14 w-full rounded-[2px] border border-gunmetal bg-transparent pl-12 pr-4 text-body text-pure-white placeholder:text-ash focus:border-rose-gold focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
+            className="h-14 w-full rounded-[2px] border border-gunmetal bg-transparent pl-12 pr-4 text-body text-pure-white placeholder:text-ash focus:border-electric-purple focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-purple"
           />
         </div>
 
@@ -84,7 +84,7 @@ function Page() {
                   key={s}
                   type="button"
                   onClick={() => setQuery(s)}
-                  className="h-9 rounded-[2px] border border-gunmetal px-4 text-caption text-silver hover:text-platinum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-gold"
+                  className="h-9 rounded-[2px] border border-gunmetal px-4 text-caption text-silver hover:text-platinum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-purple"
                 >
                   {s}
                 </button>

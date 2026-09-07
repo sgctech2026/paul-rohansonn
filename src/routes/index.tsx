@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  BadgeCheck,
   ChevronLeft,
   ChevronRight,
   Cog,
+  Crosshair,
   Diamond,
   Droplet,
   Gem,
@@ -73,7 +75,7 @@ function FullBleedSection({
 
 const WARRANTY_ICONS: LucideIcon[] = [ShieldCheck, Truck, Headset, Wrench];
 
-const HERO_FEATURE_ICONS: LucideIcon[] = [Cog, Gem, Watch, Droplet];
+const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldCheck];
 
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
   return (
@@ -99,7 +101,7 @@ function HeroFeatureStrip() {
                 i < 3 && "lg:pr-10",
               )}
             >
-              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Cog} />
+              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
               <div>
                 <p className="pr-feat-title text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
                   {f.title}
@@ -114,23 +116,43 @@ function HeroFeatureStrip() {
   );
 }
 
-const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Product/Echelon%20trio.webp";
+const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Home/bghero.webp";
 
 const HERO_RADIAL =
-  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(11,11,13,0.55) 0%, rgba(11,11,13,0) 80%)";
+  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 80%)";
+
+const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
+
+function HeroProduct({ className }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`pr-hero-product-fade ${className ?? ""}`}>
+      <img
+        src={HERO_PRODUCT}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 h-full w-full border-0 bg-transparent object-contain shadow-none"
+        style={{ objectPosition: "center", opacity: 1 }}
+      />
+    </div>
+  );
+}
 
 function Hero() {
   const content = (
     <div className="pr-hero-content relative max-w-[400px] xl:max-w-[460px]">
+      <div aria-hidden="true" className="pr-hero-glow" />
       <p
-        className="text-caption font-500 text-rose-gold"
+        className="text-caption font-500 text-electric-purple"
         style={{ letterSpacing: "0.18em" }}
       >
         {HOME.hero.eyebrow}
       </p>
       <h1 className="pr-hero-h1 text-display-l lg:text-display-xl mt-4 font-600">
         <span className="block text-white">{HOME.hero.headingLine1}</span>
-        <span className="block text-platinum">{HOME.hero.headingLine2}</span>
+        <span className="pr-hero-h1-accent block">{HOME.hero.headingLine2}</span>
       </h1>
       <p className="text-body mt-6 max-w-[46ch] text-silver">{HOME.hero.body}</p>
       <Link
@@ -160,11 +182,12 @@ function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(11,11,13,0.92) 0%, rgba(11,11,13,0.92) 42%, rgba(11,11,13,0) 100%)",
+              "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
           }}
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
         <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
+          <HeroProduct className="relative mx-auto aspect-square w-[78vw] md:w-[72vw]" />
           {content}
         </div>
       </div>
@@ -184,10 +207,11 @@ function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to right, rgba(11,11,13,0.94) 0%, rgba(11,11,13,0.70) 34%, rgba(11,11,13,0) 58%)",
+              "linear-gradient(to right, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.70) 34%, rgba(8,8,8,0) 58%)",
           }}
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
+        <HeroProduct className="pr-hero-product absolute" />
         <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
           <div className="pr-container">{content}</div>
         </div>
@@ -245,7 +269,7 @@ function FeaturedWatch() {
         aria-hidden="true"
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(to right, rgba(11,11,13,1) 0%, rgba(11,11,13,0) 55%)",
+          background: "linear-gradient(to right, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 55%)",
         }}
       />
       <div className="pr-shell relative">
@@ -264,7 +288,7 @@ function FeaturedWatch() {
               />
             </div>
             <div className="order-2 max-w-[480px] lg:order-1 lg:col-span-5">
-              <p className="text-caption text-rose-gold" style={{ letterSpacing: "0.12em" }}>
+              <p className="text-caption text-electric-purple" style={{ letterSpacing: "0.12em" }}>
                 {HOME.featured.eyebrow}
               </p>
               <h2 className="text-h1 lg:text-display-l mt-4 text-white">{product.name}</h2>
@@ -431,7 +455,7 @@ function Testimonials() {
               onClick={() => setActive(i)}
               className={cn(
                 "pr-dot h-1.5 w-1.5 rounded-full",
-                i === active ? "bg-rose-gold" : "bg-gunmetal",
+                i === active ? "bg-electric-purple" : "bg-gunmetal",
               )}
             />
           ))}
@@ -512,7 +536,7 @@ function Index() {
           <h2 className="text-h2 pr-heading">{HOME.collection.heading}</h2>
           <Link
             to="/collection"
-            className="text-body border-b border-rose-gold pb-1 text-platinum"
+            className="text-body border-b border-electric-purple pb-1 text-platinum"
           >
             {HOME.collection.link}
           </Link>
@@ -536,7 +560,7 @@ function Index() {
               />
               <p className="pr-card-name text-body-l mt-4 inline-block text-pure-white">{c.name}</p>
               <p className="text-body mt-3 text-silver">{c.description}</p>
-              <span className="text-caption mt-auto inline-block self-start border-b border-rose-gold pb-1 pt-3 text-platinum">
+              <span className="text-caption mt-auto inline-block self-start border-b border-electric-purple pb-1 pt-3 text-platinum">
                 {HOME.collection.exploreLabel}
               </span>
             </Link>
@@ -546,7 +570,7 @@ function Index() {
 
       {/* 06 */}
       <FullBleedSection id="heritage" label="Heritage" className="pr-surface-wash">
-        <WireImage ratio="16:9" label="Heritage — workshop archive" src={undefined} />
+        <WireImage ratio="16:9" label="Heritage — motorsport archive" src={undefined} />
         <div className="pr-shell mt-14 text-center">
           <h2 className="text-h2 pr-heading">{HOME.heritage.heading}</h2>
           <p className="text-body-l mx-auto mt-6 max-w-[60ch] text-silver">{HOME.heritage.body}</p>
@@ -674,7 +698,7 @@ function HomeFaq() {
     <Link
       to="/contact"
       className={cn(
-        "text-body inline-block border-b border-rose-gold pb-1 text-platinum hover:text-pure-white",
+        "text-body inline-block border-b border-electric-purple pb-1 text-platinum hover:text-pure-white",
         className
       )}
     >

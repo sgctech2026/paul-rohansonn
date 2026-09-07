@@ -51,23 +51,24 @@ export type HomeContent = {
 
 export const HOME: HomeContent = {
   hero: {
-    eyebrow: "PAUL ROHANSON",
-    headingLine1: "WEAR YOUR AMBITION",
-    headingLine2: "DEFINE YOUR LEGACY",
-    body: "Precision, resilience, and the quiet confidence of those who know that true power lies in control.",
-    primaryCta: "EXPLORE THE COLLECTION",
+    eyebrow: "ENGINEERED FOR EXCELLENCE.",
+    headingLine1: "TIMEPIECES",
+    headingLine2: "BEYOND TIME.",
+    body: "Where motorsport engineering meets horological mastery. Built for those who drive beyond limits.",
+    primaryCta: "EXPLORE COLLECTION",
     backgroundLabel:
-      "Hero photograph — three dress watches on leather cushions against a deep charcoal ground, lit from above left",
-    midLabel: "",
-    productLabel: "",
+      "Hero environment — violet and slate sky at dusk, horizontal motion streaks sweeping right to left, wet asphalt reflection at the base, deep shadow in the upper left corner, no vehicles, no product",
+    midLabel:
+      "Hero mid-ground — low silhouette of a generic sports car in motion, three-quarter front, heavy motion blur on the wheels and background, no visible badge, grille, or number plate, lit from the left",
+    productLabel:
+      "Hero product — tonneau case, three-quarter angle tilted 15\u00b0 left, exposed skeleton movement with violet bridges, brushed steel case, black rubber strap curving away, hard key light from upper left, soft fill from the right, cut out on transparent ground with a grounded shadow beneath",
     features: [
-      { title: "JAPANESE AUTOMATIC", body: "High-precision mechanical movement." },
-      { title: "ROSE GOLD DETAILING", body: "Markers and hands in rose gold." },
-      { title: "PREMIUM LEATHER", body: "Full-grain strap, built to age well." },
-      { title: "30M WATER RESISTANT", body: "Sealed for everyday wear." },
+      { title: "PRECISION ENGINEERED", body: "Built with uncompromising accuracy and performance." },
+      { title: "BOLD & DISTINCTIVE", body: "Striking design inspired by performance and power." },
+      { title: "PREMIUM QUALITY", body: "The finest materials crafted for lasting excellence." },
+      { title: "BUILT TO ENDURE", body: "Engineered to perform, designed to last generations." },
     ],
   },
-
   brandPromise: {
     heading: "Built for the moment",
     items: [
@@ -91,7 +92,7 @@ export const HOME: HomeContent = {
     crystal: "Sapphire crystal",
     cta: "DISCOVER THIS MODEL",
     backdropLabel:
-      "Featured backdrop — dark silk folds in deep shadow, heavily out of focus, no product",
+      "Featured backdrop — violet silk folds in deep shadow, heavily out of focus, no product",
     productLabel:
       "Featured product — tonneau case three-quarter, exposed movement, hard key light upper left, deep shadow beneath, cut out on dark ground",
   },
@@ -145,7 +146,7 @@ export const HOME: HomeContent = {
   },
   heritage: {
     heading: "Rooted in performance",
-    body: "Drawn from discipline and mastery — the patience of the craft, the control in every detail — and translated into a timepiece.",
+    body: "Drawn from motorsport — the engineering, the movement, the pursuit of speed — and translated into a timepiece.",
     cta: "Our heritage",
   },
   materials: {
