@@ -140,10 +140,10 @@ export const PRODUCTS: Product[] = [
     description: "Sapphire blue dial and Japanese automatic movement.",
   }),
   make({
-    slug: "echelon-ross",
+    slug: "echelon-amber",
     ref: "PR-ECH-03",
-    name: "Echelon Ross",
-    fullName: "Echelon Ross",
+    name: "Echelon Amber",
+    fullName: "Echelon Amber",
     collection: "ECHELON",
     finish: "Gold",
     description: "Gold case, Japanese automatic, on premium leather.",
