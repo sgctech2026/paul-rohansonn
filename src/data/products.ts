@@ -1,229 +1,182 @@
 export type Product = {
   slug: string;
   ref: string;
+  /** Display name, "<Collection> <Variant>". */
   name: string;
+  /** Full formal name. */
+  fullName: string;
   collection: string;
   collectionSlug: string;
-  price: number;
-  caseSize: number;
+  finish: string;
+  /** null until pricing is supplied — render "Price on request". */
+  price: number | null;
   movement: string;
-  material: string;
   waterResistance: string;
   strap: string;
+  crystal: string;
+  dial: string;
+  markers: string;
+  /** Not yet supplied — rendered as "[TBC]". */
+  caseSize: string;
+  caseThickness: string;
+  material: string;
+  powerReserve: string;
+  calibre: string;
+  weight: string;
+  lugWidth: string;
+  clasp: string;
   limited: boolean;
   inStock: boolean;
   description: string;
   images: string[];
 };
 
+export const TBC = "[TBC]";
+
 export const COLLECTIONS = [
-  { name: "Apex Series", slug: "apex-series" },
-  { name: "Velocity Series", slug: "velocity-series" },
-  { name: "Racing Chronograph", slug: "racing-chronograph" },
-  { name: "Skeleton Series", slug: "skeleton-series" },
+  { name: "ODA", slug: "oda", fullName: "ODA — The Last Samurai" },
+  { name: "ECHELON", slug: "echelon", fullName: "ECHELON" },
+  { name: "CRESC", slug: "cresc", fullName: "CRESC" },
 ];
 
-export const CASE_SIZES = [38, 40, 41, 42, 44];
-export const MOVEMENTS = ["Automatic", "Automatic chronograph", "Hand-wound skeleton"];
-export const MATERIALS = ["Steel", "Titanium", "Carbon", "Ceramic"];
+export const FINISHES = ["Silver", "Black", "Gold", "Blue"];
+export const MOVEMENTS = ["Japanese automatic mechanical"];
+export const STRAPS = ["Premium leather"];
+
+export const BRAND_TAGLINE = "Wear your ambition. Own your time. Define your legacy.";
 
 const IMAGES = [
-  "Front — dead-on, black background, even soft light, crown at 3 o'clock",
-  "Three-quarter — 30° left, single hard key light raking across the dial",
-  "Caseback — movement visible, macro, shallow depth of field",
-  "On the wrist — cropped forearm, natural light, dark sleeve, no face",
+  "Front — dead-on, black background, even soft light, crown at 3 o'clock, rose gold markers catching light",
+  "Three-quarter — 30° left, single hard key light across the dial, leather strap curving away",
+  "Caseback — exhibition back, Japanese automatic movement visible, macro",
+  "On the wrist — cropped forearm, natural light, leather strap and cuff, no face",
 ];
 
-function make(p: Omit<Product, "images" | "collectionSlug" | "slug"> & { slug: string }): Product {
+type Input = {
+  slug: string;
+  ref: string;
+  name: string;
+  fullName: string;
+  collection: string;
+  finish: string;
+  description: string;
+  dial?: string;
+  markers?: string;
+};
+
+function make(p: Input): Product {
   return {
     ...p,
     collectionSlug: COLLECTIONS.find((c) => c.name === p.collection)!.slug,
+    price: null,
+    movement: "Japanese automatic mechanical",
+    waterResistance: "30m",
+    strap: "Premium leather",
+    crystal: "Sapphire",
+    dial: p.dial ?? TBC,
+    markers: p.markers ?? TBC,
+    caseSize: TBC,
+    caseThickness: TBC,
+    material: TBC,
+    powerReserve: TBC,
+    calibre: TBC,
+    weight: TBC,
+    lugWidth: TBC,
+    clasp: TBC,
+    limited: false,
+    inStock: true,
     images: IMAGES,
   };
 }
 
 export const PRODUCTS: Product[] = [
   make({
-    slug: "apex-01",
-    ref: "PR-A01",
-    name: "Apex 01",
-    collection: "Apex Series",
-    price: 6990,
-    caseSize: 38,
-    movement: "Automatic",
-    material: "Steel",
-    waterResistance: "50m",
-    strap: "Steel bracelet",
-    limited: false,
-    inStock: true,
-    description: "A clean three-hand dial built around a single unbroken line.",
+    slug: "oda-aethereum",
+    ref: "PR-ODA-01",
+    name: "ODA Aethereum",
+    fullName: "ODA Aethereum — The Last Samurai",
+    collection: "ODA",
+    finish: "Silver",
+    markers: "Rose gold",
+    description: "Silver case with rose gold markers on premium leather.",
   }),
   make({
-    slug: "apex-02",
-    ref: "PR-A02",
-    name: "Apex 02",
-    collection: "Apex Series",
-    price: 7490,
-    caseSize: 40,
-    movement: "Automatic",
-    material: "Titanium",
-    waterResistance: "100m",
-    strap: "Titanium bracelet",
-    limited: false,
-    inStock: true,
-    description: "The same geometry in a smaller case, sized for a slimmer wrist.",
+    slug: "oda-obsidian",
+    ref: "PR-ODA-02",
+    name: "ODA Obsidian",
+    fullName: "ODA Obsidian — The Last Samurai",
+    collection: "ODA",
+    finish: "Black",
+    markers: "Rose gold",
+    description: "Blackened case with rose gold markers on premium leather.",
   }),
   make({
-    slug: "apex-03",
-    ref: "PR-A03",
-    name: "Apex 03",
-    collection: "Apex Series",
-    price: 7990,
-    caseSize: 41,
-    movement: "Automatic",
-    material: "Ceramic",
-    waterResistance: "200m",
-    strap: "Rubber strap",
-    limited: false,
-    inStock: false,
-    description: "A brushed titanium execution with a matte anthracite dial.",
+    slug: "oda-auryn",
+    ref: "PR-ODA-03",
+    name: "ODA Auryn",
+    fullName: "ODA Auryn — The Last Samurai",
+    collection: "ODA",
+    finish: "Gold",
+    markers: "Rose gold",
+    description: "Gold case with rose gold markers on premium leather.",
   }),
   make({
-    slug: "velocity-01",
-    ref: "PR-V01",
-    name: "Velocity 01",
-    collection: "Velocity Series",
-    price: 7990,
-    caseSize: 40,
-    movement: "Automatic",
-    material: "Steel",
-    waterResistance: "100m",
-    strap: "Leather strap",
-    limited: false,
-    inStock: true,
-    description: "A tachymeter bezel and a dial laid out for reading speed.",
+    slug: "echelon-dusk",
+    ref: "PR-ECH-01",
+    name: "Echelon Dusk",
+    fullName: "Echelon Dusk",
+    collection: "ECHELON",
+    finish: "Silver",
+    description: "Silver case, Japanese automatic, on premium leather.",
   }),
   make({
-    slug: "velocity-02",
-    ref: "PR-V02",
-    name: "Velocity 02",
-    collection: "Velocity Series",
-    price: 8490,
-    caseSize: 42,
-    movement: "Automatic chronograph",
-    material: "Titanium",
-    waterResistance: "100m",
-    strap: "Rubber strap",
-    limited: true,
-    inStock: true,
-    description: "Contrasting subdials on a vertically brushed surface.",
+    slug: "echelon-midnight",
+    ref: "PR-ECH-02",
+    name: "Echelon Midnight",
+    fullName: "Echelon Midnight",
+    collection: "ECHELON",
+    finish: "Blue",
+    dial: "Sapphire blue",
+    description: "Sapphire blue dial and Japanese automatic movement.",
   }),
   make({
-    slug: "velocity-03",
-    ref: "PR-V03",
-    name: "Velocity 03",
-    collection: "Velocity Series",
-    price: 8990,
-    caseSize: 44,
-    movement: "Automatic",
-    material: "Carbon",
-    waterResistance: "200m",
-    strap: "Rubber strap",
-    limited: false,
-    inStock: true,
-    description: "A lightweight carbon case built for weight above all else.",
+    slug: "echelon-ross",
+    ref: "PR-ECH-03",
+    name: "Echelon Ross",
+    fullName: "Echelon Ross",
+    collection: "ECHELON",
+    finish: "Gold",
+    description: "Gold case, Japanese automatic, on premium leather.",
   }),
   make({
-    slug: "racing-01",
-    ref: "PR-C01",
-    name: "Racing Chronograph 01",
-    collection: "Racing Chronograph",
-    price: 8990,
-    caseSize: 41,
-    movement: "Automatic chronograph",
-    material: "Steel",
-    waterResistance: "50m",
-    strap: "Leather strap",
-    limited: false,
-    inStock: true,
-    description: "A two-register chronograph with a pulsation scale.",
+    slug: "cresc-hyde",
+    ref: "PR-CRS-01",
+    name: "Cresc Hyde",
+    fullName: "Cresc Hyde",
+    collection: "CRESC",
+    finish: "Silver",
+    markers: "Rose gold",
+    description: "Silver case with rose gold markers and hands.",
   }),
   make({
-    slug: "racing-02",
-    ref: "PR-C02",
-    name: "Racing Chronograph 02",
-    collection: "Racing Chronograph",
-    price: 9490,
-    caseSize: 42,
-    movement: "Automatic chronograph",
-    material: "Carbon",
-    waterResistance: "100m",
-    strap: "Rubber strap",
-    limited: false,
-    inStock: true,
-    description: "Column-wheel timing under a domed sapphire crystal.",
+    slug: "cresc-liszt",
+    ref: "PR-CRS-02",
+    name: "Cresc Liszt",
+    fullName: "Cresc Liszt",
+    collection: "CRESC",
+    finish: "Blue",
+    dial: "Blue",
+    markers: "Rose gold",
+    description: "Blue dial with rose gold markers and hands.",
   }),
   make({
-    slug: "racing-03",
-    ref: "PR-C03",
-    name: "Racing Chronograph 03",
-    collection: "Racing Chronograph",
-    price: 9990,
-    caseSize: 44,
-    movement: "Automatic chronograph",
-    material: "Ceramic",
-    waterResistance: "200m",
-    strap: "Steel bracelet",
-    limited: true,
-    inStock: true,
-    description: "A ceramic bezel and a lume-filled minute track.",
-  }),
-  make({
-    slug: "skeleton-01",
-    ref: "PR-S01",
-    name: "Skeleton 01",
-    collection: "Skeleton Series",
-    price: 9990,
-    caseSize: 38,
-    movement: "Hand-wound skeleton",
-    material: "Titanium",
-    waterResistance: "50m",
-    strap: "Leather strap",
-    limited: false,
-    inStock: true,
-    description: "The movement left exposed on both sides of the case.",
-  }),
-  make({
-    slug: "skeleton-02",
-    ref: "PR-S02",
-    name: "Skeleton 02",
-    collection: "Skeleton Series",
-    price: 10490,
-    caseSize: 40,
-    movement: "Hand-wound skeleton",
-    material: "Carbon",
-    waterResistance: "50m",
-    strap: "Leather strap",
-    limited: false,
-    inStock: true,
-    description: "An openworked bridge structure finished by hand.",
-  }),
-  make({
-    slug: "skeleton-03",
-    ref: "PR-S03",
-    name: "Skeleton 03",
-    collection: "Skeleton Series",
-    price: 10990,
-    caseSize: 41,
-    movement: "Hand-wound skeleton",
-    material: "Ceramic",
-    waterResistance: "100m",
-    strap: "Rubber strap",
-    limited: false,
-    inStock: true,
-    description: "A hand-wound skeleton in a 38mm case.",
+    slug: "cresc-ross",
+    ref: "PR-CRS-03",
+    name: "Cresc Ross",
+    fullName: "Cresc Ross",
+    collection: "CRESC",
+    finish: "Gold",
+    markers: "Rose gold",
+    description: "Gold case with rose gold markers and hands.",
   }),
 ];
-
-export const PRICE_MIN = 6990;
-export const PRICE_MAX = 10990;
