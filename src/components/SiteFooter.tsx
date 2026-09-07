@@ -21,7 +21,7 @@ function LinkList({ links }: { links: FooterLink[] }) {
         <li key={l.label}>
           <Link
             to={l.href}
-            className="text-[14px] leading-[2] text-silver underline-offset-4 transition-colors duration-150 ease-out hover:text-platinum hover:underline hover:decoration-electric-purple hover:decoration-1"
+            className="text-[14px] leading-[2] text-silver underline-offset-4 transition-colors duration-150 ease-out hover:text-platinum hover:underline hover:decoration-rose-gold hover:decoration-1"
           >
             {l.label}
           </Link>
@@ -43,7 +43,7 @@ function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={s.label}
-            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-gunmetal bg-rich-black text-silver transition-colors duration-150 ease-out hover:border-electric-purple hover:text-platinum"
+            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-gunmetal bg-rich-black text-silver transition-colors duration-150 ease-out hover:border-rose-gold hover:text-platinum"
           >
             <Icon size={16} aria-hidden="true" />
           </a>

@@ -164,7 +164,7 @@ function ShopPage() {
                 >
                   {c.name}
                   {active && (
-                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-electric-purple" />
+                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-rose-gold" />
                   )}
                 </button>
               );
@@ -206,7 +206,7 @@ function ShopPage() {
               <SlidersHorizontal size={24} className="h-6 w-6" aria-hidden />
               Filters
               {activeFilterCount > 0 && (
-                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-electric-purple px-1 text-[11px] leading-none text-pure-white">
+                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-rose-gold px-1 text-[11px] leading-none text-pure-white">
                   {activeFilterCount}
                 </span>
               )}
@@ -258,7 +258,7 @@ function ShopPage() {
                     </p>
                     <div className="h-[2px] w-[240px] bg-hairline">
                       <div
-                        className="h-full bg-electric-purple"
+                        className="h-full bg-rose-gold"
                         style={{ width: `${(visible.length / filtered.length) * 100}%` }}
                       />
                     </div>
@@ -324,7 +324,7 @@ function Checkbox({
         aria-hidden
         className={cn(
           "flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border border-gunmetal peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--color-focus)]",
-          checked && "border-electric-purple bg-electric-purple",
+          checked && "border-rose-gold bg-rose-gold",
         )}
       >
         {checked && <Check size={12} className="text-pure-white" />}
@@ -576,7 +576,7 @@ function SortMenu({ value, onChange }: { value: SortKey; onChange: (k: SortKey) 
                   onMouseEnter={() => setIndex(i)}
                   className={cn(
                     "w-full border-l px-4 py-2 text-left text-[14px] transition-colors duration-200",
-                    selected ? "border-electric-purple text-platinum" : "border-transparent text-silver",
+                    selected ? "border-rose-gold text-platinum" : "border-transparent text-silver",
                     i === index && "bg-graphite",
                   )}
                 >
