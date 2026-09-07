@@ -1,3 +1,5 @@
+import packagingBoxAsset from "@/assets/presentation-box.png.asset.json";
+
 // Real photography. URLs copied verbatim from the supplied set — the ODA
 // aethereum and obsidian filenames contain a double space (%20%20); do not
 // normalise them.
@@ -135,8 +137,12 @@ const BASE_GALLERY: Record<string, GallerySlot[]> = {
 };
 
 
-/** The presentation box is identical for every SKU. */
-export const PACKAGING_BOX = PRODUCT_IMG.packagingBox;
+/**
+ * The presentation box is identical for every SKU. The supplied file has a white
+ * studio ground, which no blend mode can hide on an obsidian page, so we ship a
+ * background-removed cut-out instead and render it plainly on --obsidian.
+ */
+export const PACKAGING_BOX = packagingBoxAsset.url;
 export const PACKAGING_LABEL = "In its presentation box";
 
 /**

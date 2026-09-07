@@ -71,15 +71,7 @@ export function WireImage({
             packaging || product ? "object-contain" : "pr-img object-cover",
             imgClassName,
           )}
-          style={
-            packaging
-              ? {
-                  objectPosition,
-                  mixBlendMode: "multiply",
-                  filter: "brightness(118%) contrast(105%)",
-                }
-              : { objectPosition }
-          }
+          style={packaging ? { objectPosition, filter: "brightness(118%) contrast(105%)" } : { objectPosition }}
         />
       ) : (
 
