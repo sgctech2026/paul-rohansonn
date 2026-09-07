@@ -41,10 +41,9 @@ export const FOOTER: FooterContent = {
       heading: "Shop",
       links: [
         { label: "All watches", href: "/shop" },
-        { label: "Apex Series", href: "/collection/apex-series" },
-        { label: "Velocity Series", href: "/collection/velocity-series" },
-        { label: "Racing Chronograph", href: "/collection/racing-chronograph" },
-        { label: "Skeleton Series", href: "/collection/skeleton-series" },
+        { label: "ODA", href: "/collection/oda" },
+        { label: "ECHELON", href: "/collection/echelon" },
+        { label: "CRESC", href: "/collection/cresc" },
       ],
     },
     {

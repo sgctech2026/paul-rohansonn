@@ -26,7 +26,7 @@ export const Route = createFileRoute("/product/$slug")({
     const product = PRODUCTS.find((p) => p.slug === params.slug);
     const title = product ? `${product.name} (${product.ref}) — Paul Rohanson` : "Watch not found — Paul Rohanson";
     const description = product
-      ? `${product.name}, ${product.collection}. ${product.caseSize}mm ${product.material} case, ${product.movement}, ${product.waterResistance} water resistance.`
+      ? `${product.fullName}. ${product.description} ${product.movement}, ${product.waterResistance} water resistance.`
       : "This timepiece could not be found.";
     return {
       meta: [
@@ -42,8 +42,8 @@ export const Route = createFileRoute("/product/$slug")({
   component: ProductPage,
 });
 
-const STRAPS = ["Steel bracelet", "Rubber", "Leather"];
-const SIZES = ["40mm", "42mm"];
+const STRAPS = ["Premium leather"];
+const SIZES = ["[TBC]"];
 
 function ProductPage() {
   const { slug } = Route.useParams();
@@ -266,7 +266,7 @@ function ProductView({ product }: { product: Product }) {
                       key={s}
                       label={s}
                       selected={strap === s}
-                      disabled={s === "Rubber" && product.material === "Steel"}
+                      disabled={false}
                       onSelect={() => setStrap(s)}
                     />
                   ))}
@@ -860,16 +860,20 @@ function specRows(p: Product): [string, string][] {
   return [
     ["Reference", p.ref],
     ["Collection", p.collection],
+    ["Finish", p.finish],
     ["Movement", p.movement],
-    ["Power reserve", "72 hours"],
+    ["Calibre", p.calibre],
+    ["Power reserve", p.powerReserve],
     ["Case material", p.material],
-    ["Case size", `${p.caseSize}mm`],
-    ["Case thickness", "11.8mm"],
-    ["Crystal", "Sapphire"],
-    ["Dial", "Matte black"],
+    ["Case size", p.caseSize],
+    ["Case thickness", p.caseThickness],
+    ["Crystal", p.crystal],
+    ["Dial", p.dial],
+    ["Markers and hands", p.markers],
     ["Water resistance", p.waterResistance],
     ["Strap", p.strap],
-    ["Clasp", "Folding"],
-    ["Weight", "142g"],
+    ["Lug width", p.lugWidth],
+    ["Clasp", p.clasp],
+    ["Weight", p.weight],
   ];
 }

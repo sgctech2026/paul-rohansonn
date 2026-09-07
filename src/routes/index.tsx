@@ -544,7 +544,7 @@ function Index() {
             {HOME.collection.link}
           </Link>
         </div>
-        <div className="pr-in-stagger grid grid-cols-2 gap-4 md:gap-6">
+        <div className="pr-in-stagger grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-3">
           {HOME.collection.tiles.map((c) => (
             <Link
               key={c.slug}

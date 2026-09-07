@@ -21,7 +21,7 @@ export type AboutContent = {
 export const ABOUT: AboutContent = {
   intro: {
     heading: "Built with intent",
-    body: "Paul Rohanson makes mechanical watches for people who care how something is made. Every reference starts as a set of constraints — a case size, a movement, a way it should sit on the wrist — and nothing is added that does not serve them.",
+    body: "Wear your ambition. Own your time. Define your legacy. Paul Rohanson makes mechanical watches for people who care how something is made. Every reference starts as a set of constraints — a case size, a movement, a way it should sit on the wrist — and nothing is added that does not serve them.",
   },
   fullBleed: {
     imageLabel: "Atelier — wide interior, benches in a row, low ambient light, no people",

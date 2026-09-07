@@ -13,7 +13,7 @@ export type CartItem = {
   name: string;
   ref: string;
   variant: string;
-  price: number;
+  price: number | null;
   qty: number;
   image: string;
 };
@@ -32,7 +32,10 @@ const STORAGE_KEY = "pr_cart";
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-export function formatPHP(value: number) {
+export const PRICE_ON_REQUEST = "Price on request";
+
+export function formatPHP(value: number | null | undefined) {
+  if (value === null || value === undefined) return PRICE_ON_REQUEST;
   return `₱${value.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
@@ -87,7 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       updateQty,
       removeItem,
       clearCart,
-      subtotal: items.reduce((sum, i) => sum + i.price * i.qty, 0),
+      subtotal: items.reduce((sum, i) => sum + (i.price ?? 0) * i.qty, 0),
       itemCount: items.reduce((sum, i) => sum + i.qty, 0),
     };
   }, [items, addItem, updateQty, removeItem, clearCart]);

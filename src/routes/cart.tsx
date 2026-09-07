@@ -132,7 +132,7 @@ function Page() {
                         </div>
 
                         <div className="text-right">
-                          <p className="text-[16px] leading-6 text-platinum">{formatPHP(item.price * item.qty)}</p>
+                          <p className="text-[16px] leading-6 text-platinum">{formatPHP(item.price === null ? null : item.price * item.qty)}</p>
                           {item.qty > 1 ? (
                             <p className="mt-1 text-[13px] leading-5 text-ash">{formatPHP(item.price)} each</p>
                           ) : null}

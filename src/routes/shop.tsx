@@ -4,36 +4,23 @@ import { Check, ChevronDown, SearchX, SlidersHorizontal, X } from "lucide-react"
 import { SHOP } from "@/content/shop";
 import { ProductCard } from "@/components/ProductCard";
 import { cn } from "@/lib/utils";
-import { formatPHP, useCart } from "@/context/cart";
-import {
-  CASE_SIZES,
-  COLLECTIONS,
-  MATERIALS,
-  MOVEMENTS,
-  PRICE_MAX,
-  PRICE_MIN,
-  PRODUCTS,
-} from "@/data/products";
+import { COLLECTIONS, FINISHES, MOVEMENTS, PRODUCTS, STRAPS } from "@/data/products";
 
-type SortKey = "featured" | "price-asc" | "price-desc" | "newest" | "case-size";
+type SortKey = "featured" | "newest" | "name";
 
 const SORTS: { key: SortKey; label: string }[] = [
   { key: "featured", label: "Featured" },
-  { key: "price-asc", label: "Price: low to high" },
-  { key: "price-desc", label: "Price: high to low" },
   { key: "newest", label: "Newest" },
-  { key: "case-size", label: "Case size" },
+  { key: "name", label: "Name: A to Z" },
 ];
 
 type ShopSearch = {
   collection?: string | undefined;
   collections?: string | undefined;
-  size?: string | undefined;
+  finish?: string | undefined;
   movement?: string | undefined;
-  material?: string | undefined;
+  strap?: string | undefined;
   availability?: string | undefined;
-  min?: number | undefined;
-  max?: number | undefined;
   sort?: SortKey | undefined;
   shown?: number | undefined;
 };
@@ -51,12 +38,10 @@ export const Route = createFileRoute("/shop")({
     return {
       collection: str(search['collection']),
       collections: str(search['collections']),
-      size: str(search['size']),
+      finish: str(search['finish']),
       movement: str(search['movement']),
-      material: str(search['material']),
+      strap: str(search['strap']),
       availability: str(search['availability']),
-      min: num(search['min']),
-      max: num(search['max']),
       sort: SORTS.some((s) => s.key === sort) ? sort : undefined,
       shown: num(search['shown']),
     };
@@ -99,46 +84,36 @@ function ShopPage() {
 
   const activeCollection = search.collection ?? "all";
   const collections = listOf(search['collections']);
-  const sizes = listOf(search['size']);
+  const finishes = listOf(search['finish']);
   const movements = listOf(search['movement']);
-  const materials = listOf(search['material']);
+  const straps = listOf(search['strap']);
   const availability = listOf(search['availability']);
-  const min = search.min ?? PRICE_MIN;
-  const max = search.max ?? PRICE_MAX;
   const sort: SortKey = search.sort ?? "featured";
 
   const activeFilterCount =
-    collections.length +
-    sizes.length +
-    movements.length +
-    materials.length +
-    availability.length +
-    (search.min !== undefined || search.max !== undefined ? 1 : 0);
+    collections.length + finishes.length + movements.length + straps.length + availability.length;
 
   const filtered = useMemo(() => {
     let list = PRODUCTS.filter((p) => {
       if (activeCollection !== "all" && p.collectionSlug !== activeCollection) return false;
       if (collections.length && !collections.includes(p.collectionSlug)) return false;
-      if (sizes.length && !sizes.includes(String(p.caseSize))) return false;
+      if (finishes.length && !finishes.includes(p.finish)) return false;
       if (movements.length && !movements.includes(p.movement)) return false;
-      if (materials.length && !materials.includes(p.material)) return false;
+      if (straps.length && !straps.includes(p.strap)) return false;
       if (availability.length) {
         const ok =
           (availability.includes("in-stock") && p.inStock) ||
           (availability.includes("limited") && p.limited);
         if (!ok) return false;
       }
-      if (p.price < min || p.price > max) return false;
       return true;
     });
 
     list = [...list];
-    if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
     if (sort === "newest") list.reverse();
-    if (sort === "case-size") list.sort((a, b) => a.caseSize - b.caseSize);
+    if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [activeCollection, collections, sizes, movements, materials, availability, min, max, sort]);
+  }, [activeCollection, collections, finishes, movements, straps, availability, sort]);
 
   const shown = Math.min(search.shown ?? PAGE_SIZE, filtered.length);
   const visible = filtered.slice(0, shown);
@@ -159,14 +134,11 @@ function ShopPage() {
   const filterGroups = (
     <FilterGroups
       collections={collections}
-      sizes={sizes}
+      finishes={finishes}
       movements={movements}
-      materials={materials}
+      straps={straps}
       availability={availability}
-      min={min}
-      max={max}
       onToggle={toggle}
-      onPrice={(lo, hi) => setSearch({ min: lo, max: hi })}
     />
   );
 
@@ -386,27 +358,19 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 function FilterGroups({
   collections,
-  sizes,
+  finishes,
   movements,
-  materials,
+  straps,
   availability,
-  min,
-  max,
   onToggle,
-  onPrice,
 }: {
   collections: string[];
-  sizes: string[];
+  finishes: string[];
   movements: string[];
-  materials: string[];
+  straps: string[];
   availability: string[];
-  min: number;
-  max: number;
   onToggle: (key: keyof ShopSearch, current: string[], value: string) => void;
-  onPrice: (min: number, max: number) => void;
 }) {
-  const pct = (v: number) => ((v - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
-
   return (
     <div className="border-t border-hairline">
       <Group title="Collection">
@@ -421,65 +385,14 @@ function FilterGroups({
         ))}
       </Group>
 
-      <Group title="Price">
-        <p className="mb-4 text-caption text-ash">{SHOP.filters.priceHelper}</p>
-        <div className="relative h-6">
-          <div className="absolute top-1/2 h-[2px] w-full -translate-y-1/2 bg-gunmetal" />
-          <div
-            className="absolute top-1/2 h-[2px] -translate-y-1/2 bg-electric-purple"
-            style={{ left: `${pct(min)}%`, right: `${100 - pct(max)}%` }}
-          />
-          <input
-            type="range"
-            aria-label="Minimum price"
-            min={PRICE_MIN}
-            max={PRICE_MAX}
-            step={500}
-            value={min}
-            onChange={(e) => onPrice(Math.min(Number(e.target.value), max), max)}
-            className="pr-range absolute inset-0 w-full"
-          />
-          <input
-            type="range"
-            aria-label="Maximum price"
-            min={PRICE_MIN}
-            max={PRICE_MAX}
-            step={500}
-            value={max}
-            onChange={(e) => onPrice(min, Math.max(Number(e.target.value), min))}
-            className="pr-range absolute inset-0 w-full"
-          />
-        </div>
-        <div className="mt-6 flex items-center gap-4">
-          <input
-            aria-label="Minimum price value"
-            className="pr-input w-full"
-            value={formatPHP(min)}
-            onChange={(e) => {
-              const n = Number(e.target.value.replace(/[^\d.]/g, ""));
-              if (Number.isFinite(n)) onPrice(Math.min(n, max), max);
-            }}
-          />
-          <span className="text-ash">—</span>
-          <input
-            aria-label="Maximum price value"
-            className="pr-input w-full"
-            value={formatPHP(max)}
-            onChange={(e) => {
-              const n = Number(e.target.value.replace(/[^\d.]/g, ""));
-              if (Number.isFinite(n)) onPrice(min, Math.max(n, min));
-            }}
-          />
-        </div>
-      </Group>
-
-      <Group title="Case size">
-        {CASE_SIZES.map((s) => (
+      <Group title="Finish">
+        {FINISHES.map((f) => (
           <Checkbox
-            key={s}
-            label={`${s}mm`}
-            checked={sizes.includes(String(s))}
-            onChange={() => onToggle("size", sizes, String(s))}
+            key={f}
+            label={f}
+            count={PRODUCTS.filter((p) => p.finish === f).length}
+            checked={finishes.includes(f)}
+            onChange={() => onToggle("finish", finishes, f)}
           />
         ))}
       </Group>
@@ -495,13 +408,13 @@ function FilterGroups({
         ))}
       </Group>
 
-      <Group title="Material">
-        {MATERIALS.map((m) => (
+      <Group title="Strap">
+        {STRAPS.map((s) => (
           <Checkbox
-            key={m}
-            label={m}
-            checked={materials.includes(m)}
-            onChange={() => onToggle("material", materials, m)}
+            key={s}
+            label={s}
+            checked={straps.includes(s)}
+            onChange={() => onToggle("strap", straps, s)}
           />
         ))}
       </Group>
