@@ -60,6 +60,10 @@ function Page() {
             className="h-full"
             eager
           />
+          <div
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent"
+          />
           <div className="absolute bottom-10 left-10 right-10 max-w-[720px]">
             <nav aria-label="Breadcrumb" className="text-caption text-silver">
               <Link to="/" className="hover:text-platinum">
