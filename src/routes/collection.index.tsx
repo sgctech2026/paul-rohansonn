@@ -43,7 +43,7 @@ export function CollectionTile({
         fill
         label={copy?.imageLabel ?? name}
         src={COLLECTION_TILE[slug] ?? landscapeAt(index)}
-        className="transition-colors duration-200 group-hover:border-electric-purple"
+        className="transition-colors duration-200 group-hover:border-gold"
       />
       <h3 className="mt-6 text-h3 pr-heading">{name}</h3>
       <p className="mt-1 text-caption text-ash">

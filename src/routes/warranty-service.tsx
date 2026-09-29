@@ -165,7 +165,7 @@ function Process() {
                   <span
                     className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border text-caption ${
                       i === 0
-                        ? "border-electric-purple bg-electric-purple text-pure-white"
+                        ? "border-gold bg-gold text-pure-white"
                         : "border-gunmetal text-silver"
                     }`}
                   >
@@ -188,7 +188,7 @@ function Process() {
                 ) : null}
                 <span
                   className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-caption ${
-                    i === 0 ? "border-electric-purple bg-electric-purple text-pure-white" : "border-gunmetal text-silver"
+                    i === 0 ? "border-gold bg-gold text-pure-white" : "border-gunmetal text-silver"
                   }`}
                 >
                   {s.n}
@@ -285,7 +285,7 @@ function Register() {
                         aria-describedby={err ? `${id}-error` : undefined}
                         onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
                         className={`h-12 w-full border-0 border-b bg-transparent text-[14px] text-platinum placeholder:text-ash focus:outline-none ${
-                          err ? "border-error" : "border-gunmetal focus:border-electric-purple"
+                          err ? "border-error" : "border-gunmetal focus:border-gold"
                         }`}
                       />
                       {err ? (

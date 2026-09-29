@@ -90,7 +90,7 @@ function Page() {
                       <Link
                         to="/product/$slug"
                         params={{ slug }}
-                        className="block text-[16px] leading-6 text-pure-white hover:text-electric-purple"
+                        className="block text-[16px] leading-6 text-pure-white hover:text-gold"
                       >
                         {item.name}
                       </Link>
@@ -100,7 +100,7 @@ function Page() {
                         <Link
                           to="/product/$slug"
                           params={{ slug }}
-                          className="ml-3 text-electric-purple underline underline-offset-4"
+                          className="ml-3 text-gold underline underline-offset-4"
                         >
                           Edit
                         </Link>
@@ -110,7 +110,7 @@ function Page() {
                         <div className="flex items-center border border-gunmetal" style={{ borderRadius: 2 }}>
                           <button
                             type="button"
-                            className="h-9 w-9 text-silver hover:text-electric-purple disabled:text-gunmetal"
+                            className="h-9 w-9 text-silver hover:text-gold disabled:text-gunmetal"
                             aria-label={`Decrease quantity of ${item.name}`}
                             disabled={item.qty <= 1}
                             onClick={() => updateQty(item.id, Math.max(1, item.qty - 1))}
@@ -122,7 +122,7 @@ function Page() {
                           </span>
                           <button
                             type="button"
-                            className="h-9 w-9 text-silver hover:text-electric-purple disabled:text-gunmetal"
+                            className="h-9 w-9 text-silver hover:text-gold disabled:text-gunmetal"
                             aria-label={`Increase quantity of ${item.name}`}
                             disabled={item.qty >= 5}
                             onClick={() => updateQty(item.id, Math.min(5, item.qty + 1))}
@@ -144,7 +144,7 @@ function Page() {
                       type="button"
                       onClick={() => removeItem(item.id)}
                       aria-label={`Remove ${item.name} from cart`}
-                      className="absolute right-0 top-8 flex h-8 w-8 items-center justify-center text-silver hover:text-electric-purple"
+                      className="absolute right-0 top-8 flex h-8 w-8 items-center justify-center text-silver hover:text-gold"
                     >
                       ✕
                     </button>
@@ -155,7 +155,7 @@ function Page() {
 
             <Link
               to="/shop"
-              className="mt-8 inline-flex items-center gap-2 text-[14px] leading-6 text-silver hover:text-electric-purple"
+              className="mt-8 inline-flex items-center gap-2 text-[14px] leading-6 text-silver hover:text-gold"
             >
               <span aria-hidden="true">‹</span> {CART.continueShopping}
             </Link>

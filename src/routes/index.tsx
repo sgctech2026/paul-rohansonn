@@ -119,7 +119,7 @@ function HeroFeatureStrip() {
 const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Home/bghero.webp";
 
 const HERO_RADIAL =
-  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 80%)";
+  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(10,8,6,0.55) 0%, rgba(10,8,6,0) 80%)";
 
 const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
 
@@ -145,7 +145,7 @@ function Hero() {
     <div className="pr-hero-content relative max-w-[400px] xl:max-w-[460px]">
       <div aria-hidden="true" className="pr-hero-glow" />
       <p
-        className="text-caption font-500 text-electric-purple"
+        className="text-caption font-500 text-gold"
         style={{ letterSpacing: "0.18em" }}
       >
         {HOME.hero.eyebrow}
@@ -182,7 +182,7 @@ function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
+              "linear-gradient(to top, rgba(10,8,6,0.92) 0%, rgba(10,8,6,0.92) 42%, rgba(10,8,6,0) 100%)",
           }}
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
@@ -207,7 +207,7 @@ function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to right, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.70) 34%, rgba(8,8,8,0) 58%)",
+              "linear-gradient(to right, rgba(10,8,6,0.94) 0%, rgba(10,8,6,0.70) 34%, rgba(10,8,6,0) 58%)",
           }}
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
@@ -269,7 +269,7 @@ function FeaturedWatch() {
         aria-hidden="true"
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(to right, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 55%)",
+          background: "linear-gradient(to right, rgba(10,8,6,1) 0%, rgba(10,8,6,0) 55%)",
         }}
       />
       <div className="pr-shell relative">
@@ -288,7 +288,7 @@ function FeaturedWatch() {
               />
             </div>
             <div className="order-2 max-w-[480px] lg:order-1 lg:col-span-5">
-              <p className="text-caption text-electric-purple" style={{ letterSpacing: "0.12em" }}>
+              <p className="text-caption text-gold" style={{ letterSpacing: "0.12em" }}>
                 {HOME.featured.eyebrow}
               </p>
               <h2 className="text-h1 lg:text-display-l mt-4 text-white">{product.name}</h2>
@@ -455,7 +455,7 @@ function Testimonials() {
               onClick={() => setActive(i)}
               className={cn(
                 "pr-dot h-1.5 w-1.5 rounded-full",
-                i === active ? "bg-electric-purple" : "bg-gunmetal",
+                i === active ? "bg-gold" : "bg-gunmetal",
               )}
             />
           ))}
@@ -536,7 +536,7 @@ function Index() {
           <h2 className="text-h2 pr-heading">{HOME.collection.heading}</h2>
           <Link
             to="/collection"
-            className="text-body border-b border-electric-purple pb-1 text-platinum"
+            className="text-body border-b border-gold pb-1 text-platinum"
           >
             {HOME.collection.link}
           </Link>
@@ -560,7 +560,7 @@ function Index() {
               />
               <p className="pr-card-name text-body-l mt-4 inline-block text-pure-white">{c.name}</p>
               <p className="text-body mt-3 text-silver">{c.description}</p>
-              <span className="text-caption mt-auto inline-block self-start border-b border-electric-purple pb-1 pt-3 text-platinum">
+              <span className="text-caption mt-auto inline-block self-start border-b border-gold pb-1 pt-3 text-platinum">
                 {HOME.collection.exploreLabel}
               </span>
             </Link>
@@ -698,7 +698,7 @@ function HomeFaq() {
     <Link
       to="/contact"
       className={cn(
-        "text-body inline-block border-b border-electric-purple pb-1 text-platinum hover:text-pure-white",
+        "text-body inline-block border-b border-gold pb-1 text-platinum hover:text-pure-white",
         className
       )}
     >

@@ -104,7 +104,7 @@ function Field({
 
 function inputClass(error?: boolean) {
   return `h-12 w-full border-0 border-b bg-transparent text-[14px] text-platinum placeholder:text-ash focus:outline-none ${
-    error ? "border-error" : "border-gunmetal focus:border-electric-purple"
+    error ? "border-error" : "border-gunmetal focus:border-gold"
   }`;
 }
 
@@ -126,7 +126,7 @@ function RadioRow({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={`border ${checked ? "border-electric-purple" : "border-gunmetal"}`} style={{ borderRadius: 2 }}>
+    <div className={`border ${checked ? "border-gold" : "border-gunmetal"}`} style={{ borderRadius: 2 }}>
       <label className="flex min-h-[72px] cursor-pointer items-center gap-4 p-6">
         <input
           type="radio"
@@ -138,10 +138,10 @@ function RadioRow({
         <span
           aria-hidden="true"
           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-            checked ? "border-electric-purple" : "border-gunmetal"
+            checked ? "border-gold" : "border-gunmetal"
           }`}
         >
-          {checked ? <span className="h-2.5 w-2.5 rounded-full bg-electric-purple" /> : null}
+          {checked ? <span className="h-2.5 w-2.5 rounded-full bg-gold" /> : null}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] leading-6 text-platinum">{title}</span>
@@ -469,7 +469,7 @@ function Page() {
                   </Field>
                 </div>
                 <label className="mt-6 flex items-center gap-3 text-[14px] leading-6 text-silver">
-                  <input type="checkbox" className="h-4 w-4 accent-[var(--color-electric-purple)]" />
+                  <input type="checkbox" className="h-4 w-4 accent-[var(--color-gold)]" />
                   Email me about new releases
                 </label>
               </section>
@@ -484,7 +484,7 @@ function Page() {
                   <textarea
                     id="f-notes"
                     rows={3}
-                    className="w-full border-0 border-b border-gunmetal bg-transparent py-3 text-[14px] text-platinum placeholder:text-ash focus:border-electric-purple focus:outline-none"
+                    className="w-full border-0 border-b border-gunmetal bg-transparent py-3 text-[14px] text-platinum placeholder:text-ash focus:border-gold focus:outline-none"
                     placeholder="Gate code, landmark, preferred delivery time"
                     value={values["notes"] ?? ""}
                     onChange={(e) => set("notes", e.target.value)}
@@ -495,7 +495,7 @@ function Page() {
                     type="checkbox"
                     checked={sameBilling}
                     onChange={(e) => setSameBilling(e.target.checked)}
-                    className="h-4 w-4 accent-[var(--color-electric-purple)]"
+                    className="h-4 w-4 accent-[var(--color-gold)]"
                   />
                   Billing address is the same as shipping
                 </label>
@@ -636,7 +636,7 @@ function Page() {
               </button>
               <p className="mt-4 text-[13px] leading-5 text-ash">
                 {CO.terms.before}
-                <Link to="/warranty-service" className="text-electric-purple underline underline-offset-4">
+                <Link to="/warranty-service" className="text-gold underline underline-offset-4">
                   {CO.terms.link}
                 </Link>
                 {CO.terms.after}

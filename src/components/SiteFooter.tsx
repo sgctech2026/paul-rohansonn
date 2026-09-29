@@ -21,7 +21,7 @@ function LinkList({ links }: { links: FooterLink[] }) {
         <li key={l.label}>
           <Link
             to={l.href}
-            className="text-[14px] leading-[2] text-silver underline-offset-4 transition-colors duration-150 ease-out hover:text-platinum hover:underline hover:decoration-electric-purple hover:decoration-1"
+            className="text-[14px] leading-[2] text-silver underline-offset-4 transition-colors duration-150 ease-out hover:text-platinum hover:underline hover:decoration-gold hover:decoration-1"
           >
             {l.label}
           </Link>
@@ -43,7 +43,7 @@ function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={s.label}
-            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-gunmetal bg-rich-black text-silver transition-colors duration-150 ease-out hover:border-electric-purple hover:text-platinum"
+            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-gunmetal bg-rich-black text-silver transition-colors duration-150 ease-out hover:border-gold hover:text-platinum"
           >
             <Icon size={16} aria-hidden="true" />
           </a>
@@ -94,7 +94,7 @@ export function SiteFooter() {
                 />
                 <span
                   className="text-[12px] uppercase tracking-[0.16em]"
-                  style={{ fontFamily: "Archivo, sans-serif" }}
+                  style={{ fontFamily: "Cormorant Garamond, serif" }}
                 >
                   Paul Rohanson
                 </span>
@@ -105,7 +105,7 @@ export function SiteFooter() {
             <div className="pr-news-block">
               <h2
                 className="text-h3 tracking-[0.06em] text-pure-white"
-                style={{ fontFamily: "Archivo, sans-serif", fontWeight: 600, lineHeight: 1.2 }}
+                style={{ fontFamily: "Cormorant Garamond, serif", fontWeight: 600, lineHeight: 1.2 }}
               >
                 {FOOTER.newsletter.heading}
               </h2>

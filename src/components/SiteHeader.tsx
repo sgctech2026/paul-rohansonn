@@ -29,7 +29,7 @@ function Logo({ className }: { className?: string }) {
       />
       <span
         className="font-display text-[11px] font-600 uppercase tracking-[0.16em]"
-        style={{ fontFamily: "Archivo, sans-serif" }}
+        style={{ fontFamily: "Cormorant Garamond, serif" }}
       >
         Paul Rohanson
       </span>
@@ -176,7 +176,7 @@ export function SiteHeader() {
                 className={cn(
                   "text-[14px]",
                   isActive(item.to)
-                    ? "text-pure-white underline decoration-electric-purple decoration-2 underline-offset-[6px]"
+                    ? "text-pure-white underline decoration-gold decoration-2 underline-offset-[6px]"
                     : "pr-link text-silver hover:text-platinum",
                 )}
               >
@@ -201,7 +201,7 @@ export function SiteHeader() {
                 <span
                   key={`d-${bumpKey}`}
                   className={cn(
-                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white",
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-pure-white",
                     bumpKey > 0 && "pr-badge-pop",
                   )}
                 >
@@ -237,7 +237,7 @@ export function SiteHeader() {
                 <span
                   key={`m-${bumpKey}`}
                   className={cn(
-                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-electric-purple text-[11px] leading-none text-pure-white",
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-pure-white",
                     bumpKey > 0 && "pr-badge-pop",
                   )}
                 >
