@@ -97,7 +97,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50">
       <div className="pr-announce" data-collapsed={scrolled ? "true" : undefined}>
-        <div className="pr-shell flex h-8 items-center justify-between gap-4 text-[11px] tracking-[0.06em] text-silver">
+        <div className="pr-shell flex h-8 items-center justify-between gap-4 text-[13px] tracking-[0.06em] text-silver">
           <span className="inline-flex items-center gap-2">
             <Truck size={14} aria-hidden className="shrink-0" />
             <span className="hidden sm:inline">{FOOTER.announcement}</span>
@@ -148,7 +148,7 @@ export function SiteHeader() {
                 to={item.to}
                 data-active={isActive(item.to) ? "true" : undefined}
                 className={cn(
-                  "text-[13px] tracking-[0.1em]",
+                   "text-[15px] tracking-[0.06em]",
                   isActive(item.to)
                     ? "text-platinum underline decoration-gold decoration-1 underline-offset-[8px]"
                     : "pr-link text-silver hover:text-platinum",
@@ -175,7 +175,7 @@ export function SiteHeader() {
                 <span
                   key={`d-${bumpKey}`}
                   className={cn(
-                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-obsidian",
+                     "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[13px] leading-none text-obsidian",
                     bumpKey > 0 && "pr-badge-pop",
                   )}
                 >
@@ -211,7 +211,7 @@ export function SiteHeader() {
                 <span
                   key={`m-${bumpKey}`}
                   className={cn(
-                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-obsidian",
+                     "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[13px] leading-none text-obsidian",
                     bumpKey > 0 && "pr-badge-pop",
                   )}
                 >

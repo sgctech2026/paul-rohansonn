@@ -125,9 +125,9 @@ function Hero() {
         <div className="pr-container w-full">
           <div className="max-w-[480px]">
             <p className="pr-eyebrow">{HOME.hero.eyebrow}</p>
-            <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[52px] md:whitespace-nowrap lg:text-[64px]">
+            <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[40px] md:whitespace-nowrap lg:text-[68px]">
               <span className="block text-platinum">{HOME.hero.line1}</span>
-              <span className="block text-gold">{HOME.hero.line2}</span>
+              <span className="pr-hero-gold block">{HOME.hero.line2}</span>
               <span className="block text-platinum">{HOME.hero.line3}</span>
             </h1>
             <p className="pr-lux-body mt-6">{HOME.hero.body}</p>
@@ -186,8 +186,8 @@ function TrustStrip() {
               >
                 <Icon size={22} strokeWidth={1.25} className="shrink-0 text-gold" aria-hidden />
                 <div>
-                  <p className="text-[12px] tracking-[0.1em] text-platinum">{t.title}</p>
-                  <p className="mt-0.5 text-[11px] text-silver">{t.body}</p>
+                  <p className="text-[14px] tracking-[0.1em] text-platinum">{t.title}</p>
+                  <p className="mt-0.5 text-[13px] text-silver">{t.body}</p>
                 </div>
               </div>
             );
@@ -208,10 +208,10 @@ function IconCard({ item, centred }: { item: IconItem; centred?: boolean }) {
       )}
     >
       <Icon size={24} strokeWidth={1.25} className="text-gold" aria-hidden />
-      <h3 className={cn("mt-5 text-platinum", centred ? "text-[13px]" : "text-[15px]")}>
+      <h3 className="mt-5 text-[18px] text-platinum">
         {item.title}
       </h3>
-      <p className={cn("mt-2 leading-[1.6] text-silver", centred ? "text-[12px]" : "text-[13px]")}>
+      <p className="mt-2 text-[15px] leading-[1.6] text-silver">
         {item.body}
       </p>
     </div>
@@ -226,7 +226,7 @@ function Why() {
         <div className="pr-container grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-10">
           <Reveal className="xl:col-span-5">
             <p className="pr-eyebrow">{w.eyebrow}</p>
-            <h2 className="pr-lux-h mt-5 text-[34px] leading-[1.15] lg:text-[44px]">
+            <h2 className="pr-lux-h mt-5 text-[26px] leading-[1.15] lg:text-[36px]">
               <span className="block">{w.headingLine1}</span>
               <span className="block">{w.headingLine2}</span>
             </h2>
@@ -262,7 +262,7 @@ function Featured() {
         </div>
         <Reveal className="flex flex-col justify-center px-5 py-16 md:px-10 md:py-20 xl:p-20">
           <p className="pr-eyebrow">{f.eyebrow}</p>
-          <h2 className="pr-lux-h mt-5 text-[32px] leading-[1.15] lg:text-[40px]">{f.heading}</h2>
+          <h2 className="pr-lux-h mt-5 text-[30px] leading-[1.15] lg:text-[46px]">{f.heading}</h2>
           <p className="mt-3 text-[14px] tracking-[0.12em] text-gold">{f.subheading}</p>
           <p className="pr-lux-body mt-6">{f.body}</p>
           <div className="mt-8 grid max-w-[520px] grid-cols-1 gap-6 sm:grid-cols-2">
@@ -272,8 +272,8 @@ function Featured() {
                 <div key={s.title} className="flex items-start gap-3">
                   <Icon size={20} strokeWidth={1.25} className="mt-0.5 shrink-0 text-gold" aria-hidden />
                   <div>
-                    <p className="text-[13px] text-platinum">{s.title}</p>
-                    <p className="mt-0.5 text-[12px] text-silver">{s.body}</p>
+                    <p className="text-[15px] text-platinum">{s.title}</p>
+                    <p className="mt-0.5 text-[14px] text-silver">{s.body}</p>
                   </div>
                 </div>
               );
@@ -299,7 +299,7 @@ function Craftsmanship() {
         <div className="pr-container text-center">
           <Reveal>
             <p className="pr-eyebrow">{c.eyebrow}</p>
-            <h2 className="pr-lux-h pr-flank mt-5 text-[30px] leading-[1.2] lg:text-[40px]">
+            <h2 className="pr-lux-h pr-flank mt-5 text-[26px] leading-[1.2] lg:text-[36px]">
               <span>{c.heading}</span>
             </h2>
             <p className="pr-lux-body mx-auto mt-6 max-w-[62ch]">{c.body}</p>
@@ -322,10 +322,10 @@ function Collection() {
       <div className="pr-shell">
         <div className="pr-container">
           <div className="mb-10 flex items-baseline justify-between gap-6">
-            <h2 className="pr-lux-h text-[26px] lg:text-[32px]">{c.heading}</h2>
+            <h2 className="pr-lux-h text-[26px] lg:text-[36px]">{c.heading}</h2>
             <Link
               to="/collection"
-              className="group inline-flex items-center gap-2 text-[12px] tracking-[0.16em] text-gold"
+              className="group inline-flex items-center gap-2 text-[13px] tracking-[0.08em] text-gold"
             >
               {c.link}
               <ArrowRight size={14} className="pr-arrow" aria-hidden />
@@ -353,8 +353,8 @@ function Collection() {
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[14px] tracking-[0.1em] text-platinum">{t.name}</p>
-                    <p className="mt-1 text-[12px] text-silver">{t.description}</p>
+                    <p className="text-[15px] tracking-[0.08em] text-platinum">{t.name}</p>
+                    <p className="mt-1 text-[15px] text-silver">{t.description}</p>
                   </div>
                   <ArrowRight size={16} className="pr-arrow mt-0.5 shrink-0 text-gold" aria-hidden />
                 </div>
@@ -385,7 +385,7 @@ function Closing() {
       <div className="pr-shell relative flex min-h-[420px] items-center py-16">
         <Reveal className="pr-container grid w-full grid-cols-1 items-center gap-10 md:grid-cols-[auto_1fr] md:gap-16">
           <div>
-            <h2 className="pr-lux-h text-[34px] leading-[1.15] lg:text-[44px]">
+            <h2 className="pr-lux-h text-[26px] leading-[1.15] lg:text-[36px]">
               <span className="block">{c.headingLine1}</span>
               <span className="block">{c.headingLine2}</span>
             </h2>
