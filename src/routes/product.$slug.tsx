@@ -280,7 +280,7 @@ function ProductView({ product }: { product: Product }) {
               <p className="text-h3 mt-4 text-platinum">{formatPHP(product.price)}</p>
 
               {product.limited && (
-                <span className="mt-4 inline-block border border-gunmetal px-2 py-1 text-[11px] leading-none text-gold">
+                 <span className="mt-4 inline-block border border-gunmetal px-2 py-1 text-[13px] leading-none text-gold">
                   Limited edition
                 </span>
               )}

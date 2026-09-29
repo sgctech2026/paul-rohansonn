@@ -55,7 +55,7 @@ function SocialLinks() {
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-6 text-[12px] font-semibold uppercase leading-4 tracking-[0.1em] text-pure-white">
+    <h2 className="mb-6 text-[13px] font-semibold uppercase leading-5 tracking-[0.1em] text-pure-white">
       {children}
     </h2>
   );
@@ -147,7 +147,7 @@ export function SiteFooter() {
                 </p>
               )}
               {!joined && (
-                <p className="mt-2 text-[11px] leading-4 text-ash">{FOOTER.newsletter.consent}</p>
+             <p className="mt-2 text-[13px] leading-5 text-silver">{FOOTER.newsletter.consent}</p>
               )}
             </div>
 
@@ -185,7 +185,7 @@ export function SiteFooter() {
                     onClick={() => setOpen(isOpen ? null : col.heading)}
                     className="flex w-full items-center justify-between py-4 text-left"
                   >
-                    <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-pure-white">
+                 <span className="text-[13px] font-semibold uppercase tracking-[0.1em] text-pure-white">
                       {col.heading}
                     </span>
                     <ChevronDown
@@ -206,12 +206,12 @@ export function SiteFooter() {
 
           {/* 3. Payment methods */}
           <div className="border-t border-gunmetal py-8">
-            <p className="text-[11px] leading-4 tracking-[0.1em] text-ash">{FOOTER.paymentsLabel}</p>
+             <p className="text-[13px] leading-5 tracking-[0.1em] text-silver">{FOOTER.paymentsLabel}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {FOOTER.payments.map((p) => (
                 <span
                   key={p}
-                  className="inline-flex h-8 items-center rounded-[2px] border border-gunmetal bg-rich-black px-3 text-[11px] leading-4 text-silver"
+                   className="inline-flex h-8 items-center rounded-[2px] border border-gunmetal bg-rich-black px-3 text-[13px] leading-4 text-silver"
                 >
                   {p}
                 </span>
@@ -222,13 +222,13 @@ export function SiteFooter() {
           {/* 4. Bottom bar — these links duplicate the LEGAL column and share the
               same stand-in destinations. */}
           <div className="flex flex-col gap-4 border-t border-gunmetal py-8 md:flex-row md:items-center md:justify-between">
-            <p className="text-[12px] leading-5 text-silver">{FOOTER.copyright}</p>
+             <p className="text-[13px] leading-5 text-silver">{FOOTER.copyright}</p>
             <div className="flex flex-wrap gap-6">
               {FOOTER.bottomLinks.map((l) => (
                 <Link
                   key={l.label}
                   to={l.href}
-                  className="text-[12px] leading-5 text-silver transition-colors duration-150 ease-out hover:text-platinum"
+                   className="text-[13px] leading-5 text-silver transition-colors duration-150 ease-out hover:text-platinum"
                 >
                   {l.label}
                 </Link>
