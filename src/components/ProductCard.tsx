@@ -32,7 +32,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         </Link>
 
         {(product.limited || !product.inStock) && (
-          <span className="absolute left-3 top-3 border border-gunmetal bg-obsidian/60 px-2 py-1 text-[11px] leading-none text-silver">
+           <span className="absolute left-3 top-3 border border-gunmetal bg-obsidian/60 px-2 py-1 text-[13px] leading-none text-silver">
             {!product.inStock ? "Out of stock" : "Limited edition"}
           </span>
         )}

@@ -206,7 +206,7 @@ function ShopPage() {
               <SlidersHorizontal size={24} className="h-6 w-6" aria-hidden />
               Filters
               {activeFilterCount > 0 && (
-                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[11px] leading-none text-pure-white">
+                 <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[13px] leading-none text-obsidian">
                   {activeFilterCount}
                 </span>
               )}

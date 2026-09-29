@@ -55,7 +55,7 @@ function SocialLinks() {
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-6 text-[12px] font-semibold uppercase leading-4 tracking-[0.1em] text-pure-white">
+    <h2 className="mb-6 text-[13px] font-semibold uppercase leading-5 tracking-[0.1em] text-pure-white">
       {children}
     </h2>
   );
