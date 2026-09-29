@@ -144,7 +144,7 @@ function Hero() {
         ))}
       </h1>
       <p className="pr-lux-body pr-hero-copy-item mt-6">{slide.body}</p>
-      {inert ? (
+      {inert || phase === "out" ? (
         <span className="pr-outline pr-hero-copy-item mt-9">{slide.cta}<ArrowRight size={14} className="pr-arrow" aria-hidden /></span>
       ) : (
         <Link to="/collection/$slug" params={{ slug: slide.href.split("/").at(-1) ?? "oda" }} className="pr-outline pr-hero-copy-item mt-9">
@@ -180,7 +180,7 @@ function Hero() {
             <div className="pr-hero-sizers" aria-hidden="true">
               {SLIDES.map((slide) => <div key={slide.href} className="pr-hero-sizer">{renderCopy(slide, true)}</div>)}
             </div>
-            <div className="pr-hero-current" data-phase={phase} data-reduced={reduced} aria-live="polite" aria-atomic="true">
+            <div className="pr-hero-current" data-phase={phase} data-reduced={reduced} aria-live="polite" aria-atomic="true" aria-busy={phase === "out"}>
               {renderCopy(SLIDES[copyIndex] ?? SLIDES[0])}
             </div>
           </div>
