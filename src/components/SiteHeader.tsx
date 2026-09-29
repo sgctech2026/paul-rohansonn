@@ -45,21 +45,13 @@ export function SiteHeader() {
   const [collectionOpen, setCollectionOpen] = useState(false);
   const [panelMounted, setPanelMounted] = useState(false);
   const [collectionExpanded, setCollectionExpanded] = useState(false);
-  const [activeCollection, setActiveCollection] = useState(0);
-  const [shownCollection, setShownCollection] = useState(0);
-  const [previousCollection, setPreviousCollection] = useState<number | null>(null);
-  const [copyReady, setCopyReady] = useState(true);
   const [motionReduced, setMotionReduced] = useState(false);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const previewEndTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const shownRef = useRef(0);
-  const activeRef = useRef(0);
   const prevCount = useRef(itemCount);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -92,6 +84,18 @@ export function SiteHeader() {
     return () => media.removeEventListener("change", update);
   }, []);
 
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const closeOnMobile = () => {
+      if (!media.matches) {
+        setCollectionOpen(false);
+        setPanelMounted(false);
+      }
+    };
+    media.addEventListener("change", closeOnMobile);
+    return () => media.removeEventListener("change", closeOnMobile);
+  }, []);
+
   const clearTimer = (timer: React.RefObject<ReturnType<typeof setTimeout> | null>) => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
@@ -100,17 +104,7 @@ export function SiteHeader() {
   const showPanel = (focusRow = false) => {
     clearTimer(openTimer);
     clearTimer(closeTimer);
-    clearTimer(closeTimer);
     clearTimer(exitTimer);
-    if (!panelMounted) {
-      activeRef.current = 0;
-      shownRef.current = 0;
-      setActiveCollection(0);
-      setShownCollection(0);
-      setPreviousCollection(null);
-      setCopyReady(true);
-      COLLECTION_MENU.forEach((item) => { if (item.hero) { const image = new Image(); image.src = item.hero; } });
-    }
     setPanelMounted(true);
     setCollectionOpen(true);
     if (focusRow) requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus());
@@ -135,27 +129,6 @@ export function SiteHeader() {
     clearTimer(openTimer);
     clearTimer(closeTimer);
     closeTimer.current = setTimeout(() => hidePanel(), 260);
-  };
-
-  const selectCollection = (index: number) => {
-    if (index === activeRef.current) return;
-    activeRef.current = index;
-    setActiveCollection(index);
-    clearTimer(previewTimer);
-    clearTimer(previewEndTimer);
-    if (motionReduced) {
-      shownRef.current = index;
-      setShownCollection(index);
-      setPreviousCollection(null);
-      setCopyReady(true);
-      return;
-    }
-    setPreviousCollection(shownRef.current);
-    setShownCollection(index);
-    shownRef.current = index;
-    setCopyReady(false);
-    previewTimer.current = setTimeout(() => setCopyReady(true), 200);
-    previewEndTimer.current = setTimeout(() => setPreviousCollection(null), 600);
   };
 
   useEffect(() => {
@@ -189,7 +162,7 @@ export function SiteHeader() {
   }, [collectionOpen, motionReduced]);
 
   useEffect(() => () => {
-    [openTimer, closeTimer, exitTimer, previewTimer, previewEndTimer].forEach((timer) => {
+    [openTimer, closeTimer, exitTimer].forEach((timer) => {
       if (timer.current) clearTimeout(timer.current);
     });
   }, []);
@@ -288,10 +261,9 @@ export function SiteHeader() {
                 data-active={collectionOpen || isActive(item.to) ? "true" : undefined}
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") scheduleOpen(); }}
                 onPointerLeave={(event) => { if (event.pointerType === "mouse") scheduleClose(); }}
-                onClick={() => { clearTimer(openTimer); showPanel(true); }}
+                onClick={() => showPanel(true)}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") { event.preventDefault(); showPanel(true); }
-                  if (event.key === " " || event.key === "Enter") { event.preventDefault(); collectionOpen ? hidePanel() : showPanel(true); }
                 }}
                 className={cn("pr-collection-trigger h-auto rounded-none bg-transparent p-0 text-[15px] font-normal tracking-[0.06em] shadow-none hover:bg-transparent hover:text-platinum", collectionOpen || isActive(item.to) ? "text-platinum underline decoration-gold decoration-1 underline-offset-[8px]" : "text-silver")}
               >Collection</Button>
@@ -370,7 +342,6 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {panelMounted && <div className="pr-mega-scrim fixed inset-0 z-[-1] hidden bg-obsidian/40 lg:block" data-open={collectionOpen} aria-hidden="true" onClick={() => hidePanel()} />}
       {panelMounted && (
         <div
           id="collection-mega-menu"
@@ -381,73 +352,20 @@ export function SiteHeader() {
           className="pr-mega absolute left-0 top-full hidden w-full border-b border-hairline bg-obsidian/98 backdrop-blur-[20px] lg:block"
           onPointerEnter={() => clearTimer(closeTimer)}
           onPointerLeave={(event) => { if (event.pointerType === "mouse") scheduleClose(); }}
-          onKeyDown={(event) => {
-            const rows = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[data-collection-row]') ?? []);
-            const current = rows.indexOf(document.activeElement as HTMLElement);
-            if (current < 0 || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
-            event.preventDefault();
-            const next = (current + (event.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
-            rows[next]?.focus();
-          }}
         >
-          <div className="pr-mega-inner mx-auto grid max-w-[1440px] grid-cols-[minmax(0,42fr)_minmax(0,58fr)] gap-16 px-16 pt-16 pb-12">
-            <div className="min-w-0">
-              <p className="text-[13px] font-medium tracking-[0.18em] text-gold">COLLECTIONS</p>
-              <div className="mt-5 h-px w-12 bg-gold" />
-              <div className="mt-2">
-                {COLLECTION_MENU.map((collection, index) => (
-                  <Link
-                    key={collection.slug}
-                    data-collection-row
-                    role="menuitem"
-                    to="/collection/$slug"
-                    params={{ slug: collection.slug }}
-                    onFocus={() => selectCollection(index)}
-                    onPointerEnter={(event) => { if (event.pointerType === "mouse") selectCollection(index); }}
-                    data-selected={activeCollection === index}
-                    className="pr-mega-row group relative flex items-center gap-6 border-b border-hairline py-7 pl-3"
-                  >
-                    <img src={collection.tile} alt="" aria-hidden="true" width={64} height={64} className="pr-mega-thumb h-16 w-16 shrink-0 border border-hairline object-cover" />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-baseline gap-x-3"><span className="pr-mega-name text-[20px] tracking-[0.06em] text-platinum">{collection.name}</span><span className="text-[14px] text-silver">{collection.count} Watches</span></span>
-                      <span className="block text-[15px] leading-[1.5] text-silver">{collection.description}</span>
-                    </span>
-                    <ArrowRight size={16} aria-hidden="true" className="pr-mega-arrow shrink-0 text-gold" />
-                  </Link>
-                ))}
-              </div>
-              <Link role="menuitem" to="/collection" className="group mt-8 inline-flex items-center gap-5 text-[15px] tracking-[0.08em] text-platinum hover:text-pure-white">
-                VIEW ALL COLLECTIONS <ArrowRight size={16} aria-hidden="true" className="pr-mega-arrow text-gold" />
-              </Link>
+          <div className="pr-mega-inner mx-auto max-w-[1440px] px-16 pb-12 pt-[72px] max-[1279px]:px-12">
+            <div className="pr-mega-grid mx-auto grid">
+              {COLLECTION_MENU.map((collection) => (
+                <Link key={collection.slug} role="menuitem" to="/collection/$slug" params={{ slug: collection.slug }} className="pr-mega-item group block min-w-0 text-center">
+                  <span className="block aspect-[4/5] w-full overflow-hidden">
+                    <img src={collection.tile} alt="" aria-hidden="true" className="pr-mega-photo h-full w-full object-cover" />
+                  </span>
+                  <span className="pr-mega-label mt-7 block text-[15px] uppercase tracking-[0.12em] text-platinum">{collection.name}</span>
+                  <span className="mt-2 block text-[13px] text-silver">{collection.count} Watches</span>
+                </Link>
+              ))}
             </div>
-            <div className="pr-mega-preview relative min-h-[410px] overflow-hidden bg-rich-black">
-              {previousCollection !== null && COLLECTION_MENU[previousCollection]?.hero && (
-                <img key={`out-${previousCollection}-${shownCollection}`} src={COLLECTION_MENU[previousCollection].hero} alt="" aria-hidden="true" className="pr-mega-image pr-mega-image-out" />
-              )}
-              {COLLECTION_MENU[shownCollection]?.hero && (
-                <img key={`in-${shownCollection}-${previousCollection}`} src={COLLECTION_MENU[shownCollection].hero} alt="" aria-hidden="true" className={cn("pr-mega-image", previousCollection !== null && "pr-mega-image-in")} />
-              )}
-              <div className="pr-mega-vignette absolute inset-0" aria-hidden="true" />
-              <div className="absolute inset-x-12 bottom-12 z-10 min-h-[170px]" aria-live="polite" aria-atomic="true">
-                {previousCollection !== null && !copyReady && COLLECTION_MENU[previousCollection] && (
-                  <div className="pr-mega-copy-out" aria-hidden="true">
-                    <p className="font-display text-[40px] leading-none text-platinum">{COLLECTION_MENU[previousCollection].name}</p>
-                    <p className="mt-3 text-[14px] tracking-[0.12em] text-gold">{COLLECTION_MENU[previousCollection].subtitle}</p>
-                    <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.7] text-silver">{COLLECTION_MENU[previousCollection].description}</p>
-                  </div>
-                )}
-                {copyReady && COLLECTION_MENU[shownCollection] && (
-                  <div key={shownCollection} className="pr-mega-copy">
-                    <p className="font-display text-[40px] leading-none text-platinum">{COLLECTION_MENU[shownCollection].name}</p>
-                    <p className="mt-3 text-[14px] tracking-[0.12em] text-gold">{COLLECTION_MENU[shownCollection].subtitle}</p>
-                    <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.7] text-silver">{COLLECTION_MENU[shownCollection].description}</p>
-                    <Link role="menuitem" to="/collection/$slug" params={{ slug: COLLECTION_MENU[shownCollection].slug }} className="mt-5 inline-flex items-center gap-3 border-b border-gold pb-1 text-[15px] text-platinum hover:text-pure-white">
-                      Explore {COLLECTION_MENU[shownCollection].name} <ArrowRight size={16} aria-hidden="true" className="text-gold" />
-                    </Link>
-                  </div>
-                )}
-              </div>
-            </div>
+            <div className="mt-14 text-center"><Link role="menuitem" to="/shop" className="pr-mega-view-all inline-block border-b border-gold pb-[6px] text-[15px] text-platinum">View all</Link></div>
           </div>
         </div>
       )}
@@ -484,7 +402,7 @@ export function SiteHeader() {
                       <span>{collection.name}<span className="block text-[14px] text-silver">{collection.count} Watches</span></span>
                     </Link>
                   ))}
-                  <Link to="/collection" className="flex items-center justify-between py-4 text-[15px] text-platinum">View all collections <ArrowRight size={16} aria-hidden className="text-gold" /></Link>
+                   <Link to="/shop" className="flex items-center justify-between py-4 text-[15px] text-platinum">View all <ArrowRight size={16} aria-hidden className="text-gold" /></Link>
                 </div>}
               </div>
             ) : (
