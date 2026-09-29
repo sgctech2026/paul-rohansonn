@@ -44,7 +44,7 @@ export const Route = createFileRoute("/product/$slug")({
 });
 
 const STRAPS = ["Premium leather"];
-const SIZES = ["[TBC]"];
+
 
 function ProductPage() {
   const { slug } = Route.useParams();
@@ -87,6 +87,8 @@ function ProductView({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
   const [strap, setStrap] = useState(STRAPS[0]!);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const SIZES = [product.caseSize];
   const [size, setSize] = useState(SIZES[0]!);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -324,6 +326,7 @@ function ProductView({ product }: { product: Product }) {
                   {PRODUCT.variants.sizeHelperPrefix}
                   <button
                     type="button"
+                    onClick={() => setSizeGuideOpen(true)}
                     className="underline underline-offset-4 hover:text-platinum"
                   >
                     {PRODUCT.variants.sizeHelperLink}
@@ -450,9 +453,9 @@ function ProductView({ product }: { product: Product }) {
             <p className="text-body mt-6 text-silver">{PRODUCT.movement.body}</p>
             <dl className="mt-8">
               {[
-                ["Calibre", "PR-01"],
-                ["Frequency", "28,800 vph"],
-                ["Jewels", "31 jewels"],
+                ["Calibre", product.calibre],
+                ["Power reserve", product.powerReserve],
+                ["Frequency", product.frequency],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between border-b border-hairline py-4">
                   <dt className="text-caption text-silver">{k}</dt>
@@ -491,11 +494,11 @@ function ProductView({ product }: { product: Product }) {
             <div className="lg:col-span-4">
               <dl>
                 {[
-                  ["Diameter", "42mm"],
-                  ["Thickness", "11.8mm"],
-                  ["Lug to lug", "48mm"],
-                  ["Lug width", "21mm"],
-                  ["Weight", "142g"],
+                  ["Diameter", product.caseSize],
+                  ["Thickness", product.caseThickness],
+                  ["Lug to lug", product.lugToLug],
+                  ["Strap width", product.lugWidth],
+                  ["Weight", product.weight],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between border-b border-hairline py-4">
                     <dt className="text-caption text-silver">{k}</dt>
@@ -507,6 +510,16 @@ function ProductView({ product }: { product: Product }) {
           </div>
         </div>
       </section>
+
+      {/* ON THE WRIST */}
+      <section className="pr-shell pb-24">
+        <div className="pr-container max-w-[62ch]">
+          <h2 className="pr-heading text-h2">{PRODUCT.wrist.heading}</h2>
+          <p className="text-body mt-6 text-silver">{PRODUCT.wrist.body}</p>
+        </div>
+      </section>
+
+      {sizeGuideOpen && <SizeGuide onClose={() => setSizeGuideOpen(false)} />}
 
       {/* 08 SHIPPING & WARRANTY */}
       <section className="pr-shell pb-24">
@@ -913,16 +926,81 @@ function specRows(p: Product): [string, string][] {
     ["Movement", p.movement],
     ["Calibre", p.calibre],
     ["Power reserve", p.powerReserve],
+    ["Frequency", p.frequency],
+    ["Jewels", p.jewels],
     ["Case material", p.material],
     ["Case size", p.caseSize],
     ["Case thickness", p.caseThickness],
+    ["Lug to lug", p.lugToLug],
+    ["Case shape", p.caseShape],
+    ["Case back", p.caseBack],
     ["Crystal", p.crystal],
     ["Dial", p.dial],
     ["Markers and hands", p.markers],
     ["Water resistance", p.waterResistance],
     ["Strap", p.strap],
-    ["Lug width", p.lugWidth],
+    ["Strap width", p.lugWidth],
     ["Clasp", p.clasp],
     ["Weight", p.weight],
   ];
+}
+
+function SizeGuide({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const g = PRODUCT.sizeGuide;
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null;
+    const el = ref.current!;
+    const focusables = () => Array.from(el.querySelectorAll<HTMLElement>("button, a[href]"));
+    focusables()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "Tab") {
+        const f = focusables();
+        if (!f.length) return;
+        const first = f[0]!, last = f[f.length - 1]!;
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("keydown", onKey); prev?.focus(); };
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian/70 p-5" onClick={onClose}>
+      <div
+        ref={ref}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="size-guide-title"
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-[520px] border border-gold bg-rich-black p-8 sm:p-10"
+      >
+        <button type="button" aria-label={g.close} onClick={onClose} className="absolute right-4 top-4 text-silver hover:text-platinum">
+          <X size={20} />
+        </button>
+        <h2 id="size-guide-title" className="pr-heading text-h3 text-platinum">{g.heading}</h2>
+        <p className="text-body mt-4 text-silver">{g.body}</p>
+        <table className="mt-6 w-full text-left text-[15px]">
+          <thead>
+            <tr className="border-b border-hairline text-[13px] text-ash">
+              <th className="py-3 font-normal">Wrist</th>
+              <th className="py-3 font-normal">Case</th>
+              <th className="py-3 font-normal">Collection</th>
+            </tr>
+          </thead>
+          <tbody>
+            {g.rows.map((r) => (
+              <tr key={r.size} className="border-b border-hairline">
+                <td className="py-3 text-silver">{r.wrist}</td>
+                <td className="py-3 text-platinum">{r.size}</td>
+                <td className="py-3 text-platinum">{r.collection}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="text-body mt-6 text-silver">{g.closing}</p>
+      </div>
+    </div>
+  );
 }

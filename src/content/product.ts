@@ -8,6 +8,8 @@ export type ProductContent = {
   variants: { sizeHelperPrefix: string; sizeHelperLink: string };
   assurance: string[];
   movement: { heading: string; body: string; imageLabel: string };
+  wrist: { heading: string; body: string };
+  sizeGuide: { heading: string; body: string; rows: { wrist: string; size: string; collection: string }[]; closing: string; close: string };
   materials: {
     heading: string;
     items: { caption: string; body: string; imageLabel: string }[];
@@ -39,43 +41,58 @@ export const PRODUCT: ProductContent = {
     "14-day returns",
   ],
   movement: {
-    heading: "The movement",
-    body: "A mechanical calibre, visible through the caseback, finished on surfaces that are only seen when the watch is off the wrist.",
+    heading: "THE MOVEMENT",
+    body: "A Japanese automatic calibre, wound by the motion of the wrist and visible through the exhibition case back. No battery, no winding routine — it keeps time as long as it is worn.",
     imageLabel: "Movement — caseback macro, bridges and jewels in focus, dark field",
   },
+  wrist: {
+    heading: "ON THE WRIST",
+    body: "Sized to sit flat under a cuff. A 38 to 41mm case suits most wrists between 15 and 19cm — measure yours before choosing between collections.",
+  },
+  sizeGuide: {
+    heading: "FINDING YOUR SIZE",
+    body: "Measure your wrist circumference with a tape measure, just above the wrist bone.",
+    rows: [
+      { wrist: "15 – 16cm", size: "38mm", collection: "Cresc" },
+      { wrist: "16 – 18cm", size: "40mm", collection: "ODA" },
+      { wrist: "17 – 19cm", size: "41mm", collection: "Echelon" },
+    ],
+    closing: "Between sizes, the smaller case wears more comfortably under a cuff.",
+    close: "Close size guide",
+  },
   materials: {
-    heading: "Materials",
+    heading: "MATERIALS",
     items: [
       {
         caption: "Case",
-        body: "Brushed and polished surfaces on a single block of metal.",
+        body: "Stainless steel, brushed across the flanks and polished at the bezel, so the two surfaces read differently as the light moves.",
         imageLabel: "Case — edge macro, brushed-to-polished transition, raking light",
       },
       {
         caption: "Crystal",
-        body: "Sapphire, with anti-reflective coating on the inner face.",
+        body: "Sapphire, with anti-reflective coating on the inner face. It resists scratching but is not unbreakable.",
         imageLabel: "Crystal — angled reflection showing anti-reflective coating tint",
       },
       {
         caption: "Strap",
-        body: "Interchangeable, fitted with a quick-release spring bar.",
+        body: "Full-grain leather, which darkens and softens with wear rather than cracking.",
         imageLabel: "Strap — coiled flat on dark surface, texture and stitching visible",
       },
     ],
   },
   dimensions: {
-    heading: "Dimensions",
+    heading: "DIMENSIONS",
     imageLabel:
       "Technical drawing — side profile, white line art on dark ground, dimension callouts",
   },
   accordions: [
     {
       title: "Shipping and delivery",
-      body: "Orders are dispatched within two business days and delivered insured. Delivery times vary by location and are confirmed at checkout.",
+      body: "Orders are dispatched within two business days and delivered by insured courier, typically in three to five business days nationwide. A signature is required on delivery.",
     },
     {
       title: "Warranty and service",
-      body: "Every timepiece carries a two-year international warranty covering mechanical defects. Servicing and repairs are handled through our client care team.",
+      body: "Every timepiece carries a two-year warranty covering mechanical defects and factory assembly faults. Servicing, strap replacement, and repairs are handled through client care.",
     },
   ],
   reviews: {
