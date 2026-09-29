@@ -34,6 +34,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: HOME.hero.slides[0].image },
+      { name: "twitter:image", content: HOME.hero.slides[0].image },
     ],
   }),
   component: Index,
@@ -48,8 +50,10 @@ const ICONS: Record<IconKey, LucideIcon> = {
   star: Star,
 };
 
-const SLIDES = [IMG.odaHero, IMG.crescHero, IMG.echelonHero];
-const SLIDE_MS = 6000;
+const SLIDES = HOME.hero.slides;
+const HOLD_MS = 5500;
+const FADE_MS = 1800;
+const COPY_IN_MS = 700;
 
 function Reveal({
   children,
@@ -69,26 +73,86 @@ function Reveal({
 }
 
 function Hero() {
-  const [active, setActive] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [imageIndex, setImageIndex] = useState(0);
+  const [copyIndex, setCopyIndex] = useState(0);
+  const [phase, setPhase] = useState<"still" | "out" | "in">("still");
+  const [reduced, setReduced] = useState(false);
+  const imageRef = useRef(0);
+  const timeouts = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const reducedRef = useRef(false);
+  const advanceRef = useRef<(dir: 1 | -1) => void>(() => {});
 
-  const start = useCallback(() => {
-    if (timer.current) clearInterval(timer.current);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = setInterval(() => setActive((a) => (a + 1) % SLIDES.length), SLIDE_MS);
+  const clearTimers = useCallback(() => {
+    timeouts.current.forEach(clearTimeout);
+    timeouts.current = [];
   }, []);
+  const later = (callback: () => void, delay: number) => {
+    timeouts.current.push(setTimeout(callback, delay));
+  };
+  const advance = (dir: 1 | -1) => {
+    clearTimers();
+    const next = (imageRef.current + dir + SLIDES.length) % SLIDES.length;
+    imageRef.current = next;
+    if (reducedRef.current) {
+      setImageIndex(next);
+      setCopyIndex(next);
+      setPhase("still");
+      return;
+    }
+    setPhase("out");
+    setImageIndex(next);
+    later(() => {
+      setCopyIndex(next);
+      setPhase("in");
+    }, COPY_IN_MS);
+    later(() => {
+      setPhase("still");
+      later(() => advanceRef.current(1), HOLD_MS);
+    }, FADE_MS);
+  };
+  advanceRef.current = advance;
 
   useEffect(() => {
-    start();
-    return () => {
-      if (timer.current) clearInterval(timer.current);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      reducedRef.current = media.matches;
+      setReduced(media.matches);
+      clearTimers();
+      if (media.matches) {
+        imageRef.current = 0;
+        setImageIndex(0);
+        setCopyIndex(0);
+        setPhase("still");
+      } else {
+        later(() => advanceRef.current(1), HOLD_MS);
+      }
     };
-  }, [start]);
+    syncMotion();
+    media.addEventListener("change", syncMotion);
+    return () => {
+      clearTimers();
+      media.removeEventListener("change", syncMotion);
+    };
+  }, [clearTimers]);
 
-  const go = (dir: 1 | -1) => {
-    setActive((a) => (a + dir + SLIDES.length) % SLIDES.length);
-    start();
-  };
+  const renderCopy = (slide: (typeof SLIDES)[number], inert = false) => (
+    <div className="max-w-[480px]" aria-hidden={inert || undefined}>
+      <p className="pr-eyebrow pr-hero-copy-item">{slide.eyebrow}</p>
+      <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[40px] lg:text-[68px]">
+        {slide.heading.map((line, i) => (
+          <span key={i} className={cn("pr-hero-copy-item block whitespace-nowrap", line.length > 20 && "pr-hero-long-line", i === 1 ? "text-gold" : "text-platinum")}>{line}</span>
+        ))}
+      </h1>
+      <p className="pr-lux-body pr-hero-copy-item mt-6">{slide.body}</p>
+      {inert || phase === "out" ? (
+        <span className="pr-outline pr-hero-copy-item mt-9">{slide.cta}<ArrowRight size={14} className="pr-arrow" aria-hidden /></span>
+      ) : (
+        <Link to="/collection/$slug" params={{ slug: slide.href.split("/").at(-1) ?? "oda" }} className="pr-outline pr-hero-copy-item mt-9">
+          {slide.cta}<ArrowRight size={14} className="pr-arrow" aria-hidden />
+        </Link>
+      )}
+    </div>
+  );
 
   return (
     <section
@@ -96,15 +160,15 @@ function Hero() {
       aria-label="Hero"
       className="relative -mt-[88px] h-[88vh] min-h-[640px] w-full overflow-hidden bg-obsidian md:-mt-[104px]"
     >
-      {SLIDES.map((src, i) => (
+      {SLIDES.map((slide, i) => (
         <img
-          key={src}
-          src={src}
-          alt={HOME.hero.slideLabels[i]}
-          aria-hidden={i !== active}
+          key={slide.image}
+          src={slide.image}
+          alt=""
+          aria-hidden="true"
           loading={i === 0 ? "eager" : "lazy"}
           decoding="async"
-          data-active={i === active}
+          data-active={i === imageIndex}
           className="pr-hero-slide absolute inset-0 h-full w-full object-cover object-[center_right]"
         />
       ))}
@@ -112,32 +176,27 @@ function Hero() {
       <div aria-hidden="true" className="pr-hero-mobile-scrim absolute inset-0 md:hidden" />
       <div className="pr-shell relative flex h-full items-center pt-[88px] md:pt-[104px]">
         <div className="pr-container w-full">
-          <div className="max-w-[480px]">
-            <p className="pr-eyebrow">{HOME.hero.eyebrow}</p>
-            <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[40px] md:whitespace-nowrap lg:text-[68px]">
-              <span className="block text-platinum">{HOME.hero.line1}</span>
-              <span className="pr-hero-gold block">{HOME.hero.line2}</span>
-              <span className="block text-platinum">{HOME.hero.line3}</span>
-            </h1>
-            <p className="pr-lux-body mt-6">{HOME.hero.body}</p>
-            <Link to="/shop" className="pr-outline mt-9">
-              {HOME.hero.cta}
-              <ArrowRight size={14} className="pr-arrow" aria-hidden />
-            </Link>
+          <div className="pr-hero-copy-grid">
+            <div className="pr-hero-sizers" aria-hidden="true">
+              {SLIDES.map((slide) => <div key={slide.href} className="pr-hero-sizer">{renderCopy(slide, true)}</div>)}
+            </div>
+            <div className="pr-hero-current" data-phase={phase} data-reduced={reduced} aria-live="polite" aria-atomic="true" aria-busy={phase === "out"}>
+              {renderCopy(SLIDES[copyIndex] ?? SLIDES[0])}
+            </div>
           </div>
         </div>
       </div>
 
       <div className="absolute bottom-10 right-5 flex flex-col items-end gap-3 md:right-10">
-        <p className="text-[13px] tracking-[0.1em] text-silver" aria-live="polite">
-          {String(active + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
+        <p className="text-[13px] tracking-[0.1em] text-silver">
+          {String(imageIndex + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
         </p>
         <span aria-hidden className="mr-3 h-10 w-px bg-gold" />
         <div className="flex gap-3 text-silver">
           <button
             type="button"
             aria-label="Previous slide"
-            onClick={() => go(-1)}
+            onClick={() => advance(-1)}
             className="p-1 transition-colors hover:text-platinum"
           >
             <ArrowLeft size={16} />
@@ -145,7 +204,7 @@ function Hero() {
           <button
             type="button"
             aria-label="Next slide"
-            onClick={() => go(1)}
+            onClick={() => advance(1)}
             className="p-1 transition-colors hover:text-platinum"
           >
             <ArrowRight size={16} />

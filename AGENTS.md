@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep home hero slide imagery, copy, and destinations together in `src/content/home.ts`; one data source prevents copy and collection links drifting apart.

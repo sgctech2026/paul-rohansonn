@@ -1,19 +1,39 @@
 /**
  * Home page ("/") copy. No strings are hardcoded in the route JSX.
  */
+import { IMG } from "@/data/images";
 
 export type IconKey = "cog" | "gem" | "watch" | "droplet" | "shield" | "star";
 export type IconItem = { icon: IconKey; title: string; body: string };
 
 export const HOME = {
   hero: {
-    eyebrow: "PREMIUM TIMEPIECES FOR MODERN AMBITION",
-    line1: "WEAR YOUR",
-    line2: "AMBITION.",
-    line3: "OWN YOUR TIME.",
-    body: "Precision, resilience, and the quiet confidence of those who know that true power lies in control.",
-    cta: "EXPLORE COLLECTION",
-    slideLabels: ["ODA collection", "Cresc collection", "Echelon collection"],
+    slides: [
+      {
+        image: IMG.odaHero,
+        eyebrow: "ODA — THE LAST SAMURAI",
+        heading: ["DISCIPLINE.", "VALOR.", "MASTERY."],
+        body: "Inspired by the spirit of the last samurai. A watch for those who lead with honour and move with purpose.",
+        cta: "DISCOVER ODA",
+        href: "/collection/oda",
+      },
+      {
+        image: IMG.crescHero,
+        eyebrow: "CRESC — DEFINE YOUR PATH",
+        heading: ["TIME DOESN'T", "DEFINE YOU.", "YOU DEFINE TIME."],
+        body: "For those who navigate life with precision, purpose, and unshakable determination. A reflection of the path you carve.",
+        cta: "DISCOVER CRESC",
+        href: "/collection/cresc",
+      },
+      {
+        image: IMG.echelonHero,
+        eyebrow: "ECHELON — QUIET CONFIDENCE",
+        heading: ["DARE TO", "DREAM.", "CONQUER THE IMPOSSIBLE."],
+        body: "For those who command their presence with quiet confidence, and understand that every tick is a reminder to push further.",
+        cta: "DISCOVER ECHELON",
+        href: "/collection/echelon",
+      },
+    ] as const,
   },
   trust: [
     { icon: "cog", title: "JAPANESE AUTOMATIC", body: "High-precision mechanical movement." },
