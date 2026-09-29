@@ -100,6 +100,7 @@ export function SiteHeader() {
   const showPanel = (focusRow = false) => {
     clearTimer(openTimer);
     clearTimer(closeTimer);
+    clearTimer(closeTimer);
     clearTimer(exitTimer);
     if (!panelMounted) {
       activeRef.current = 0;
@@ -287,7 +288,7 @@ export function SiteHeader() {
                 data-active={collectionOpen || isActive(item.to) ? "true" : undefined}
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") scheduleOpen(); }}
                 onPointerLeave={(event) => { if (event.pointerType === "mouse") scheduleClose(); }}
-                onClick={() => collectionOpen ? hidePanel() : showPanel(true)}
+                onClick={() => { clearTimer(openTimer); collectionOpen ? hidePanel() : showPanel(true); }}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") { event.preventDefault(); showPanel(true); }
                   if (event.key === " " || event.key === "Enter") { event.preventDefault(); collectionOpen ? hidePanel() : showPanel(true); }
