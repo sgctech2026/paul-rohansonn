@@ -1,0 +1,3 @@
+- [x] Neutralize dark palette and brighten gold throughout the site.
+- [x] Increase small text and heading sizes without altering page structure.
+- [x] Check legibility, contrast, and layout on desktop and mobile pages.
