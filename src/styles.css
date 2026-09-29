@@ -909,15 +909,12 @@
   position: relative;
   overflow: hidden;
   background-image: none;
-  background-color: var(--color-gold-deep);
+  background-color: var(--color-rich-black);
+  border-bottom: 1px solid var(--color-hairline);
   height: 32px;
   transition: height var(--dur-base) var(--ease-out);
 }
-@media (min-width: 768px) {
-  .pr-announce {
-    height: 36px;
-  }
-}
+
 .pr-announce[data-collapsed="true"] {
   height: 0;
 }
@@ -1059,8 +1056,8 @@ a:focus-visible > .pr-wordmark {
   border-bottom-color: var(--color-error);
 }
 .pr-btn-gold {
-  background-color: var(--color-gold-deep);
-  color: #fff;
+  background-color: var(--color-gold);
+  color: var(--color-obsidian);
   height: 48px;
   padding-inline: 28px;
   border: 0;
@@ -1070,7 +1067,7 @@ a:focus-visible > .pr-wordmark {
     transform var(--dur-fast) var(--ease-out);
 }
 .pr-btn-gold:hover {
-  background-color: var(--color-gold);
+  background-color: var(--color-gold-bright);
   box-shadow: none;
 }
 .pr-btn-gold:active {
@@ -1400,5 +1397,142 @@ a:focus-visible > .pr-wordmark {
 @media (prefers-reduced-motion: reduce) {
   .pr-craft-icon {
     transition: none;
+  }
+}
+
+/* ── Warm gold home page ─────────────────────────────────────── */
+.pr-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.pr-lux-h {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-platinum);
+}
+.pr-lux-body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-silver);
+  max-width: 58ch;
+}
+.pr-card-gold {
+  background: var(--color-graphite);
+  border: 1px solid var(--gold-border);
+  border-radius: 2px;
+}
+.pr-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 52px;
+  padding-inline: 28px;
+  border: 1px solid var(--color-gold);
+  border-radius: 2px;
+  color: var(--color-platinum);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: transparent;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+.pr-outline:hover,
+.pr-outline:focus-visible {
+  border-color: var(--color-gold-bright);
+  background: rgba(197, 160, 89, 0.08);
+}
+.pr-fill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 48px;
+  padding-inline: 28px;
+  border-radius: 2px;
+  background: var(--color-gold);
+  color: var(--color-obsidian);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.pr-fill:hover,
+.pr-fill:focus-visible {
+  background: var(--color-gold-bright);
+}
+.pr-arrow {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.pr-outline:hover .pr-arrow,
+.pr-fill:hover .pr-arrow,
+.group:hover .pr-arrow {
+  transform: translateX(4px);
+}
+.pr-hero-slide {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.pr-hero-slide[data-active="true"] {
+  opacity: 1;
+}
+.pr-tile-img {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.pr-tile-box {
+  border: 1px solid var(--color-hairline);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.group:hover .pr-tile-img {
+  transform: scale(1.04);
+}
+.group:hover .pr-tile-box {
+  border-color: rgba(197, 160, 89, 0.45);
+}
+.pr-flank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.pr-flank::before,
+.pr-flank::after {
+  content: "";
+  display: none;
+  height: 1px;
+  width: 15%;
+  background: var(--color-gunmetal);
+}
+@media (min-width: 1024px) {
+  .pr-flank::before,
+  .pr-flank::after {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-hero-slide,
+  .pr-tile-img,
+  .pr-tile-box,
+  .pr-arrow,
+  .pr-outline,
+  .pr-fill {
+    transition: none !important;
+  }
+  .group:hover .pr-tile-img,
+  .pr-outline:hover .pr-arrow,
+  .pr-fill:hover .pr-arrow,
+  .group:hover .pr-arrow {
+    transform: none;
   }
 }
