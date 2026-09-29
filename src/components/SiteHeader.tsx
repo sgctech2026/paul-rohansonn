@@ -163,11 +163,11 @@ export function SiteHeader() {
             <Link to="/search" aria-label="Search" className="pr-icon-btn">
               <Search size={18} />
             </Link>
-            <Link to="/wishlist" aria-label="Wishlist" className="pr-icon-btn">
-              <Heart size={18} />
-            </Link>
             <Link to="/account" aria-label="Account" className="pr-icon-btn">
               <User size={18} />
+            </Link>
+            <Link to="/wishlist" aria-label="Wishlist" className="pr-icon-btn">
+              <Heart size={18} />
             </Link>
             <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
               <ShoppingBag size={18} />

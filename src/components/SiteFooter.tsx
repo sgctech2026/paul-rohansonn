@@ -88,14 +88,11 @@ export function SiteFooter() {
                 <img
                   src={IMG.logo}
                   alt="Paul Rohanson"
-                  width={44}
-                  height={44}
-                  className="h-11 w-11 shrink-0 object-contain"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 shrink-0 object-contain"
                 />
-                <span
-                  className="text-[12px] uppercase tracking-[0.16em]"
-                  style={{ fontFamily: "Cormorant Garamond, serif" }}
-                >
+                <span className="font-display text-[15px] uppercase tracking-[0.18em] text-platinum">
                   Paul Rohanson
                 </span>
               </span>
