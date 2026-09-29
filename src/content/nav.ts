@@ -11,7 +11,7 @@ export const NAV_ITEMS: { key: NavKey; label: string; to: "/collection" | "/shop
   { key: "support", label: "Support", to: "/contact" },
 ];
 
-export const COLLECTION_PANEL = { viewAll: "View all collections", mobileViewAll: "View all collections" };
+export const COLLECTION_PANEL = { viewAll: "VIEW ALL COLLECTIONS", mobileViewAll: "View all collections" };
 
 const SHOP_PICKS = ["oda-aethereum", "oda-obsidian", "cresc-hyde", "cresc-liszt", "echelon-dusk", "echelon-midnight"];
 
@@ -19,7 +19,7 @@ const prices = PRODUCTS.map((p) => p.price).filter((p): p is number => p !== nul
 const peso = (n: number) => `₱${n.toLocaleString("en-PH")}`;
 
 export const SHOP_PANEL = {
-  eyebrow: "Browse all timepieces",
+  eyebrow: "BROWSE ALL TIMEPIECES",
   products: SHOP_PICKS.map((slug) => PRODUCTS.find((p) => p.slug === slug)!).map((p) => ({
     slug: p.slug,
     name: p.name,
@@ -30,15 +30,18 @@ export const SHOP_PANEL = {
     prices.length === PRODUCTS.length
       ? `${peso(Math.min(...prices))} – ${peso(Math.max(...prices))}`
       : "Price on request",
-  cta: "Shop all",
+  cta: "SHOP ALL",
 };
 
 export const ABOUT_PANEL = {
   imageLabel: "Brand — atelier or wrist shot",
   quote:
     "Discipline, mastery, and the quiet confidence of those who know that true power lies in control.",
-  cta: "Our story",
+  eyebrow: "OUR STORY",
+  cta: "OUR STORY",
 };
+
+export const SUPPORT_PANEL_COPY = { eyebrow: "HOW CAN WE HELP", cta: "CONTACT US" };
 
 export const SUPPORT_PANEL: { label: string; to: "/contact" | "/warranty-service" }[] = [
   { label: "Contact us", to: "/contact" },
