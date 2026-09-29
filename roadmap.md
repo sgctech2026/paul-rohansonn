@@ -1,5 +1,5 @@
 - [x] Neutralize dark palette and brighten gold throughout the site.
 - [x] Increase small text and heading sizes without altering page structure.
 - [x] Check legibility, contrast, and layout on desktop and mobile pages.
-- [ ] Pair the three hero photos with collection-specific copy, timing, controls, and accessible announcements.
-- [ ] Verify three full cycles and stable hero height at 1440 and 390.
+- [x] Pair the three hero photos with collection-specific copy, timing, controls, and accessible announcements.
+- [x] Verify three full cycles and stable hero height at 1440 and 390.
