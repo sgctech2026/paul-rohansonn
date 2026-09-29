@@ -377,15 +377,8 @@ function Collection() {
     <section aria-label="The collection" className="bg-rich-black py-20 lg:py-32">
       <div className="pr-shell">
         <div className="pr-container">
-          <div className="mb-10 flex items-baseline justify-between gap-6">
+          <div className="mb-10">
             <h2 className="pr-lux-h text-[26px] lg:text-[36px]">{c.heading}</h2>
-            <Link
-              to="/collection"
-              className="group inline-flex items-center gap-2 text-[13px] tracking-[0.08em] text-gold"
-            >
-              {c.link}
-              <ArrowRight size={14} className="pr-arrow" aria-hidden />
-            </Link>
           </div>
           <Reveal stagger className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
             {c.tiles.map((t) => (
@@ -417,6 +410,12 @@ function Collection() {
               </Link>
             ))}
           </Reveal>
+          <div className="mt-14 flex justify-center">
+            <Link to="/shop" className="pr-outline pr-shop-cta">
+              {c.link}
+              <ArrowRight size={16} className="pr-arrow text-gold" aria-hidden />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -92,7 +92,7 @@ export const HOME = {
   },
   collection: {
     heading: "THE COLLECTION",
-    link: "VIEW ALL",
+    link: "SHOP NOW",
     tiles: [
       { name: "ODA", slug: "oda", description: "Samurai discipline, drawn as a watch." },
       { name: "CRESC", slug: "cresc", description: "Precision, purpose and determination." },
