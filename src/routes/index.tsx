@@ -1,46 +1,36 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  BadgeCheck,
-  ChevronLeft,
-  ChevronRight,
+  ArrowLeft,
+  ArrowRight,
   Cog,
-  Crosshair,
-  Diamond,
   Droplet,
   Gem,
-  Headset,
-  RotateCw,
   ShieldCheck,
-  Truck,
+  Star,
   Watch,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { WireImage, WireLabel, WireSection } from "@/components/wire";
-import { FaqAccordionItem } from "@/components/FaqAccordion";
-import { HOME } from "@/content/home";
-import { PRODUCTS } from "@/data/products";
-import { formatPHP } from "@/context/cart";
+import { WireImage } from "@/components/wire";
+import { HOME, type IconItem, type IconKey } from "@/content/home";
 import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/use-reveal";
-
-const CRAFT_ICONS = { cog: Cog, rotate: RotateCw, diamond: Diamond, droplet: Droplet } as const;
-import { TEMP, portraitAt } from "@/data/temp-images";
-import { IMG, HOME_COLLECTION_TILE, PACKAGING_BOX } from "@/data/images";
+import { IMG, HOME_COLLECTION_TILE } from "@/data/images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Paul Rohanson — Luxury Timepieces" },
+      { title: "Paul Rohanson — Classic Automatic Dress Watches" },
       {
         name: "description",
-        content: "Paul Rohanson luxury watches: collections, heritage and made-to-last timepieces.",
+        content:
+          "Paul Rohanson dress watches: Japanese automatic movements, rose gold detailing and full-grain leather straps.",
       },
-      { property: "og:title", content: "Paul Rohanson — Luxury Timepieces" },
+      { property: "og:title", content: "Paul Rohanson — Classic Automatic Dress Watches" },
       {
         property: "og:description",
-        content: "Paul Rohanson luxury watches: collections, heritage and made-to-last timepieces.",
+        content:
+          "Japanese automatic movements, rose gold detailing and full-grain leather. Wear your ambition.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,419 +39,368 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function FullBleedSection({
-  id,
-  label,
+const ICONS: Record<IconKey, LucideIcon> = {
+  cog: Cog,
+  gem: Gem,
+  watch: Watch,
+  droplet: Droplet,
+  shield: ShieldCheck,
+  star: Star,
+};
+
+const SLIDES = [IMG.odaHero, IMG.crescHero, IMG.echelonHero];
+const SLIDE_MS = 6000;
+
+function Reveal({
   children,
   className,
+  stagger,
 }: {
-  id: string;
-  label: string;
   children: ReactNode;
   className?: string;
+  stagger?: boolean;
 }) {
   const { ref, shown } = useReveal<HTMLDivElement>();
   return (
-    <section id={id} aria-label={label} className={cn("pr-section", className)}>
-      <div ref={ref} data-shown={shown} className="pr-in">
-        <div className="pr-shell">
-          <WireLabel className="mb-6">{label}</WireLabel>
-        </div>
-        {children}
-      </div>
-    </section>
-  );
-}
-
-const WARRANTY_ICONS: LucideIcon[] = [ShieldCheck, Truck, Headset, Wrench];
-
-const HERO_FEATURE_ICONS: LucideIcon[] = [Crosshair, Gem, BadgeCheck, ShieldCheck];
-
-function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
-  return (
-    <span aria-hidden="true" className="pr-feat-icon flex h-9 w-9 shrink-0 items-center justify-center text-silver">
-      <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-    </span>
-  );
-}
-
-function HeroFeatureStrip() {
-  return (
-    <div className="pr-hero-strip relative border-t border-hairline py-7 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[88px] lg:py-0">
-      <div className="pr-shell h-full">
-        <ul className="grid h-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-          {HOME.hero.features.map((f, i) => (
-            <li
-              key={f.title}
-              className={cn(
-                "pr-feat relative flex items-center gap-3",
-                i > 0 &&
-                  "lg:before:absolute lg:before:bottom-5 lg:before:left-0 lg:before:top-5 lg:before:w-px lg:before:bg-hairline",
-                i > 0 && "lg:pl-10",
-                i < 3 && "lg:pr-10",
-              )}
-            >
-              <FeatureIcon Icon={HERO_FEATURE_ICONS[i] ?? Crosshair} />
-              <div>
-                <p className="pr-feat-title text-caption text-platinum" style={{ letterSpacing: "0.08em" }}>
-                  {f.title}
-                </p>
-                <p className="text-[12px] leading-4 text-silver">{f.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-const HERO_IMAGE = "https://paulrohanson.b-cdn.net/Home/bghero.webp";
-
-const HERO_RADIAL =
-  "radial-gradient(ellipse 90% 70% at 45% 55%, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 80%)";
-
-const HERO_PRODUCT = "https://paulrohanson.b-cdn.net/Home/transparentbgviolet.webp";
-
-function HeroProduct({ className }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={`pr-hero-product-fade ${className ?? ""}`}>
-      <img
-        src={HERO_PRODUCT}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full border-0 bg-transparent object-contain shadow-none"
-        style={{ objectPosition: "center", opacity: 1 }}
-      />
+    <div ref={ref} data-shown={shown} className={cn(stagger ? "pr-in-stagger" : "pr-in", className)}>
+      {children}
     </div>
   );
 }
 
 function Hero() {
-  const content = (
-    <div className="pr-hero-content relative max-w-[400px] xl:max-w-[460px]">
-      <div aria-hidden="true" className="pr-hero-glow" />
-      <p
-        className="text-caption font-500 text-electric-purple"
-        style={{ letterSpacing: "0.18em" }}
-      >
-        {HOME.hero.eyebrow}
-      </p>
-      <h1 className="pr-hero-h1 text-display-l lg:text-display-xl mt-4 font-600">
-        <span className="block text-white">{HOME.hero.headingLine1}</span>
-        <span className="pr-hero-h1-accent block">{HOME.hero.headingLine2}</span>
-      </h1>
-      <p className="text-body mt-6 max-w-[46ch] text-silver">{HOME.hero.body}</p>
-      <Link
-        to="/shop"
-        className="pr-btn pr-hero-cta mt-8 inline-flex w-full items-center justify-center gap-2 md:w-auto"
-      >
-        {HOME.hero.primaryCta}
-        <ChevronRight className="pr-hero-cta-chev" size={16} aria-hidden="true" />
-      </Link>
-    </div>
-  );
+  const [active, setActive] = useState(0);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  return (
-    <section id="hero" aria-label="Hero" className="relative w-full overflow-x-clip bg-obsidian">
-      {/* Mobile / small tablet: stacked */}
-      <div className="relative min-h-[70vh] w-full bg-obsidian lg:hidden">
-        <img
-          src={HERO_IMAGE}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          className="pr-hero-bg absolute inset-0 h-full w-full object-cover object-[center_top] md:object-[center_right]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.92) 42%, rgba(8,8,8,0) 100%)",
-          }}
-        />
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
-        <div className="pr-shell relative flex flex-col justify-center gap-8 py-14">
-          <HeroProduct className="relative mx-auto aspect-square w-[78vw] md:w-[72vw]" />
-          {content}
-        </div>
-      </div>
+  const start = useCallback(() => {
+    if (timer.current) clearInterval(timer.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer.current = setInterval(() => setActive((a) => (a + 1) % SLIDES.length), SLIDE_MS);
+  }, []);
 
-      {/* Desktop / tablet: layered */}
-      <div className="relative hidden h-[86vh] max-h-[900px] min-h-[680px] w-full bg-obsidian lg:block">
-        <img
-          src={HERO_IMAGE}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          className="pr-hero-bg absolute inset-0 h-full w-full object-cover object-[center_right]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to right, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.70) 34%, rgba(8,8,8,0) 58%)",
-          }}
-        />
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: HERO_RADIAL }} />
-        <HeroProduct className="pr-hero-product absolute" />
-        <div className="pr-shell absolute inset-x-0 bottom-[88px] top-0 flex items-center">
-          <div className="pr-container">{content}</div>
-        </div>
-        <HeroFeatureStrip />
-      </div>
+  useEffect(() => {
+    start();
+    return () => {
+      if (timer.current) clearInterval(timer.current);
+    };
+  }, [start]);
 
-
-      <div className="lg:hidden">
-        <HeroFeatureStrip />
-      </div>
-    </section>
-  );
-}
-
-const SPEC_ICONS: LucideIcon[] = [RotateCw, Droplet, Diamond, Watch];
-
-function SpecChip({ label, Icon }: { label: string; Icon: LucideIcon }) {
-  return (
-    <div className="pr-spec flex items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="pr-spec-icon flex h-8 w-8 shrink-0 items-center justify-center text-silver"
-      >
-        <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-      </span>
-      <span className="text-caption text-platinum">{label}</span>
-    </div>
-  );
-}
-
-function FeaturedWatch() {
-  const [ctaActive, setCtaActive] = useState(false);
-  const product = (PRODUCTS.find((p) => p.slug === HOME.featured.sku) ?? PRODUCTS[0])!;
-  const specs = [
-    `${product.movement} movement`,
-    `Water resistant ${product.waterResistance}`,
-    HOME.featured.crystal,
-    product.strap,
-  ];
+  const go = (dir: 1 | -1) => {
+    setActive((a) => (a + dir + SLIDES.length) % SLIDES.length);
+    start();
+  };
 
   return (
     <section
-      id="featured-watch"
-      aria-label="Featured watch"
-      className="pr-surface-wash relative w-full overflow-x-clip py-20 lg:py-32"
+      id="hero"
+      aria-label="Hero"
+      className="relative -mt-[88px] h-[88vh] min-h-[640px] w-full overflow-hidden bg-obsidian md:-mt-[104px]"
     >
-      <WireImage
-        ratio="21:9"
-        label={HOME.featured.backdropLabel}
-        src={TEMP.heroBg}
-        decorative
-        className="absolute inset-0 h-full border-0 opacity-40 [aspect-ratio:auto]"
-      />
+      {SLIDES.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={HOME.hero.slideLabels[i]}
+          aria-hidden={i !== active}
+          loading={i === 0 ? "eager" : "lazy"}
+          decoding="async"
+          data-active={i === active}
+          className="pr-hero-slide absolute inset-0 h-full w-full object-cover object-[center_right]"
+        />
+      ))}
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(to right, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 55%)",
+          background:
+            "linear-gradient(to right, rgba(10,8,6,0.92) 0%, rgba(10,8,6,0.55) 40%, rgba(10,8,6,0) 72%)",
         }}
       />
-      <div className="pr-shell relative">
-        <div className="pr-container">
-          <WireLabel className="mb-6">Featured watch</WireLabel>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div
-              data-lift={ctaActive ? "true" : "false"}
-              className="pr-lift order-1 lg:order-2 lg:col-span-7 lg:mr-[-24px] lg:w-[calc(100%+24px)]"
-            >
-              <WireImage
-                ratio="4:3"
-                label={HOME.featured.productLabel}
-                src={IMG.odaAethereum}
-                className="border-0 bg-transparent"
-              />
-            </div>
-            <div className="order-2 max-w-[480px] lg:order-1 lg:col-span-5">
-              <p className="text-caption text-electric-purple" style={{ letterSpacing: "0.12em" }}>
-                {HOME.featured.eyebrow}
-              </p>
-              <h2 className="text-h1 lg:text-display-l mt-4 text-white">{product.name}</h2>
-              <p className="text-body-l mt-6 max-w-[52ch] text-silver">{product.description}</p>
-              <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {specs.map((spec, i) => (
-                  <SpecChip key={spec} label={spec} Icon={SPEC_ICONS[i] ?? RotateCw} />
-                ))}
-              </div>
-              <p className="text-h3 mt-6 text-platinum">{formatPHP(product.price)}</p>
-              <Link
-                to="/product/$slug"
-                params={{ slug: product.slug }}
-                onMouseEnter={() => setCtaActive(true)}
-                onMouseLeave={() => setCtaActive(false)}
-                onFocus={() => setCtaActive(true)}
-                onBlur={() => setCtaActive(false)}
-                className="pr-btn pr-btn-secondary mt-6 w-full lg:w-auto"
-              >
-                {HOME.featured.cta}
-              </Link>
-            </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 md:hidden"
+        style={{ background: "linear-gradient(to top, rgba(10,8,6,0.85) 0%, rgba(10,8,6,0) 60%)" }}
+      />
+      <div className="pr-shell relative flex h-full items-center pt-[88px] md:pt-[104px]">
+        <div className="pr-container w-full">
+          <div className="max-w-[480px]">
+            <p className="pr-eyebrow">{HOME.hero.eyebrow}</p>
+            <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[52px] md:whitespace-nowrap lg:text-[64px]">
+              <span className="block text-platinum">{HOME.hero.line1}</span>
+              <span className="block text-gold">{HOME.hero.line2}</span>
+              <span className="block text-platinum">{HOME.hero.line3}</span>
+            </h1>
+            <p className="pr-lux-body mt-6">{HOME.hero.body}</p>
+            <Link to="/shop" className="pr-outline mt-9">
+              {HOME.hero.cta}
+              <ArrowRight size={14} className="pr-arrow" aria-hidden />
+            </Link>
           </div>
+        </div>
+      </div>
+
+      <div className="absolute bottom-10 right-5 flex flex-col items-end gap-3 md:right-10">
+        <p className="text-[13px] tracking-[0.1em] text-silver" aria-live="polite">
+          {String(active + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
+        </p>
+        <span aria-hidden className="mr-3 h-10 w-px bg-gold" />
+        <div className="flex gap-3 text-silver">
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() => go(-1)}
+            className="p-1 transition-colors hover:text-platinum"
+          >
+            <ArrowLeft size={16} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            onClick={() => go(1)}
+            className="p-1 transition-colors hover:text-platinum"
+          >
+            <ArrowRight size={16} />
+          </button>
         </div>
       </div>
     </section>
   );
 }
 
-function MaterialsRail() {
-  const railRef = useRef<HTMLDivElement>(null);
-  const scrollBy = (dir: number) => {
-    railRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
-  };
+function TrustStrip() {
   return (
-    <WireSection id="materials" label="Materials" className="pr-surface-rich">
-      <div className="mb-8 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <h2 className="text-h2 pr-heading">{HOME.materials.heading}</h2>
-        <div className="flex gap-3">
-          <button
-            type="button"
-            aria-label="Previous materials"
-            onClick={() => scrollBy(-1)}
-            className="pr-rail-arrow flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            type="button"
-            aria-label="Next materials"
-            onClick={() => scrollBy(1)}
-            className="pr-rail-arrow flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal text-silver transition-colors duration-150 ease-out hover:text-platinum"
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
+    <section aria-label="Product highlights" className="border-y border-hairline bg-rich-black">
+      <div className="pr-shell">
+        <Reveal stagger className="grid grid-cols-1 sm:grid-cols-2 lg:min-h-[88px] lg:grid-cols-4">
+          {HOME.trust.map((t, i) => {
+            const Icon = ICONS[t.icon];
+            return (
+              <div
+                key={t.title}
+                className={cn(
+                  "relative flex items-center gap-4 py-5 lg:px-8",
+                  i > 0 &&
+                    "lg:before:absolute lg:before:bottom-6 lg:before:left-0 lg:before:top-6 lg:before:w-px lg:before:bg-hairline",
+                  i === 0 && "lg:pl-0",
+                )}
+              >
+                <Icon size={22} strokeWidth={1.25} className="shrink-0 text-gold" aria-hidden />
+                <div>
+                  <p className="text-[12px] tracking-[0.1em] text-platinum">{t.title}</p>
+                  <p className="mt-0.5 text-[11px] text-silver">{t.body}</p>
+                </div>
+              </div>
+            );
+          })}
+        </Reveal>
       </div>
-      <div
-        ref={railRef}
-        className="pr-rail-mask flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {HOME.materials.captions.map((item, i) => (
-          <div key={item.caption} className="w-[240px] shrink-0 snap-start md:w-[320px]">
-            <WireImage ratio="1:1" label={`Material 0${i + 1}`} src={portraitAt(i)} />
-            <p className="text-caption mt-4 text-silver">{item.caption}</p>
-            <p className="text-body mt-3 max-w-[42ch] text-silver">{item.body}</p>
-          </div>
-        ))}
-      </div>
-    </WireSection>
+    </section>
   );
 }
 
-function Testimonials() {
-  const [active, setActive] = useState(0);
-  const [shownIndex, setShownIndex] = useState(0);
-  const [fading, setFading] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const paused = useRef({ hover: false, offscreen: false });
-  const items = HOME.testimonials.items;
-  const total = items.length;
-  const current = items[shownIndex]!;
-
-  useEffect(() => {
-    if (shownIndex === active) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setShownIndex(active);
-      return;
-    }
-    setFading(true);
-    const t = window.setTimeout(() => {
-      setShownIndex(active);
-      setFading(false);
-    }, 200);
-    return () => window.clearTimeout(t);
-  }, [active, shownIndex]);
-
-  useEffect(() => {
-    const node = sectionRef.current;
-    const obs = node
-      ? new IntersectionObserver(
-          ([e]) => {
-            paused.current.offscreen = !e!.isIntersecting;
-          },
-          { threshold: 0.1 },
-        )
-      : undefined;
-    if (node && obs) obs.observe(node);
-    const id = window.setInterval(() => {
-      if (paused.current.hover || paused.current.offscreen) return;
-      setActive((a) => (a + 1) % total);
-    }, 7000);
-    return () => {
-      window.clearInterval(id);
-      obs?.disconnect();
-    };
-  }, [total]);
-
+function IconCard({ item, centred }: { item: IconItem; centred?: boolean }) {
+  const Icon = ICONS[item.icon];
   return (
-    <WireSection id="testimonials" label="Testimonials" className="pr-surface-rich">
-      <h2 className="text-h2 pr-heading mb-10 text-center">{HOME.testimonials.heading}</h2>
-      <div
-        ref={sectionRef}
-        onMouseEnter={() => {
-          paused.current.hover = true;
-        }}
-        onMouseLeave={() => {
-          paused.current.hover = false;
-        }}
-        className="relative mx-auto max-w-[800px] text-center"
-      >
-        <button
-          type="button"
-          aria-label="Previous testimonial"
-          onClick={() => setActive((a) => (a - 1 + total) % total)}
-          className="pr-icon-btn absolute left-0 top-1/2 -translate-y-1/2"
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <button
-          type="button"
-          aria-label="Next testimonial"
-          onClick={() => setActive((a) => (a + 1) % total)}
-          className="pr-icon-btn absolute right-0 top-1/2 -translate-y-1/2"
-        >
-          <ChevronRight size={20} />
-        </button>
+    <div
+      className={cn(
+        "pr-card-gold flex h-full flex-col",
+        centred ? "items-center px-6 py-8 text-center" : "items-start p-8",
+      )}
+    >
+      <Icon size={24} strokeWidth={1.25} className="text-gold" aria-hidden />
+      <h3 className={cn("mt-5 text-platinum", centred ? "text-[13px]" : "text-[15px]")}>
+        {item.title}
+      </h3>
+      <p className={cn("mt-2 leading-[1.6] text-silver", centred ? "text-[12px]" : "text-[13px]")}>
+        {item.body}
+      </p>
+    </div>
+  );
+}
 
-        <div className={cn("px-10", fading ? "pr-quote-out" : "pr-quote-in")}>
-          <p className="text-h3 mx-auto max-w-[60ch] font-normal">“{current.quote}”</p>
-          <span aria-hidden="true" className="mx-auto my-8 block h-px w-10 bg-hairline" />
-          <p className="text-caption text-silver">{current.attribution}</p>
-        </div>
-
-        <div className="mt-10 flex justify-center gap-3">
-          {items.map((t, i) => (
-            <button
-              key={t.attribution}
-              type="button"
-              aria-label={`Go to testimonial ${i + 1}`}
-              aria-current={i === active}
-              data-active={i === active ? "true" : "false"}
-              onClick={() => setActive(i)}
-              className={cn(
-                "pr-dot h-1.5 w-1.5 rounded-full",
-                i === active ? "bg-electric-purple" : "bg-gunmetal",
-              )}
-            />
-          ))}
+function Why() {
+  const w = HOME.why;
+  return (
+    <section aria-label="Why Paul Rohanson" className="bg-obsidian py-20 lg:py-32">
+      <div className="pr-shell">
+        <div className="pr-container grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-10">
+          <Reveal className="xl:col-span-5">
+            <p className="pr-eyebrow">{w.eyebrow}</p>
+            <h2 className="pr-lux-h mt-5 text-[34px] leading-[1.15] lg:text-[44px]">
+              <span className="block">{w.headingLine1}</span>
+              <span className="block">{w.headingLine2}</span>
+            </h2>
+            <p className="pr-lux-body mt-6">{w.body}</p>
+            <Link to="/about" className="pr-outline mt-9">
+              {w.cta}
+              <ArrowRight size={14} className="pr-arrow" aria-hidden />
+            </Link>
+          </Reveal>
+          <Reveal stagger className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3 xl:col-span-7">
+            {w.cards.map((c) => (
+              <IconCard key={c.title} item={c} />
+            ))}
+          </Reveal>
         </div>
       </div>
-    </WireSection>
+    </section>
+  );
+}
+
+function Featured() {
+  const f = HOME.featured;
+  return (
+    <section aria-label="Featured timepiece" className="border-y border-hairline bg-rich-black">
+      <div className="grid grid-cols-1 xl:grid-cols-2">
+        <div className="relative aspect-video xl:aspect-auto xl:min-h-[640px]">
+          <img
+            src={IMG.odaAethereum}
+            alt="ODA Aethereum"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        <Reveal className="flex flex-col justify-center px-5 py-16 md:px-10 md:py-20 xl:p-20">
+          <p className="pr-eyebrow">{f.eyebrow}</p>
+          <h2 className="pr-lux-h mt-5 text-[32px] leading-[1.15] lg:text-[40px]">{f.heading}</h2>
+          <p className="mt-3 text-[14px] tracking-[0.12em] text-gold">{f.subheading}</p>
+          <p className="pr-lux-body mt-6">{f.body}</p>
+          <div className="mt-8 grid max-w-[520px] grid-cols-1 gap-6 sm:grid-cols-2">
+            {f.specs.map((s) => {
+              const Icon = ICONS[s.icon];
+              return (
+                <div key={s.title} className="flex items-start gap-3">
+                  <Icon size={20} strokeWidth={1.25} className="mt-0.5 shrink-0 text-gold" aria-hidden />
+                  <div>
+                    <p className="text-[13px] text-platinum">{s.title}</p>
+                    <p className="mt-0.5 text-[12px] text-silver">{s.body}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-10">
+            <Link to="/product/$slug" params={{ slug: f.sku }} className="pr-fill">
+              {f.cta}
+              <ArrowRight size={14} className="pr-arrow" aria-hidden />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Craftsmanship() {
+  const c = HOME.craftsmanship;
+  return (
+    <section aria-label="Craftsmanship" className="bg-obsidian py-20 lg:py-32">
+      <div className="pr-shell">
+        <div className="pr-container text-center">
+          <Reveal>
+            <p className="pr-eyebrow">{c.eyebrow}</p>
+            <h2 className="pr-lux-h pr-flank mt-5 text-[30px] leading-[1.2] lg:text-[40px]">
+              <span>{c.heading}</span>
+            </h2>
+            <p className="pr-lux-body mx-auto mt-6 max-w-[62ch]">{c.body}</p>
+          </Reveal>
+          <Reveal stagger className="mt-14 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {c.cards.map((card) => (
+              <IconCard key={card.title} item={card} centred />
+            ))}
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Collection() {
+  const c = HOME.collection;
+  return (
+    <section aria-label="The collection" className="bg-rich-black py-20 lg:py-32">
+      <div className="pr-shell">
+        <div className="pr-container">
+          <div className="mb-10 flex items-baseline justify-between gap-6">
+            <h2 className="pr-lux-h text-[26px] lg:text-[32px]">{c.heading}</h2>
+            <Link
+              to="/collection"
+              className="group inline-flex items-center gap-2 text-[12px] tracking-[0.16em] text-gold"
+            >
+              {c.link}
+              <ArrowRight size={14} className="pr-arrow" aria-hidden />
+            </Link>
+          </div>
+          <Reveal stagger className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
+            {c.tiles.map((t) => (
+              <Link
+                key={t.slug}
+                to="/collection/$slug"
+                params={{ slug: t.slug }}
+                className="group flex flex-col"
+              >
+                <div className="pr-tile-box relative aspect-[4/3] overflow-hidden">
+                  {HOME_COLLECTION_TILE[t.slug] ? (
+                    <img
+                      src={HOME_COLLECTION_TILE[t.slug]}
+                      alt={`${t.name} collection`}
+                      loading="lazy"
+                      className="pr-tile-img absolute inset-0 h-full w-full object-cover"
+                    />
+                  ) : (
+                    <WireImage ratio="4:3" fill label={t.name} src={undefined} />
+                  )}
+                </div>
+                <div className="mt-4 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[14px] tracking-[0.1em] text-platinum">{t.name}</p>
+                    <p className="mt-1 text-[12px] text-silver">{t.description}</p>
+                  </div>
+                  <ArrowRight size={16} className="pr-arrow mt-0.5 shrink-0 text-gold" aria-hidden />
+                </div>
+              </Link>
+            ))}
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Closing() {
+  const c = HOME.closing;
+  return (
+    <section aria-label="Define your legacy" className="relative min-h-[420px] w-full overflow-hidden bg-obsidian">
+      <WireImage
+        ratio="21:9"
+        label={c.imageLabel}
+        src={undefined}
+        className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to right, rgba(10,8,6,0.88) 0%, rgba(10,8,6,0) 65%)" }}
+      />
+      <div className="pr-shell relative flex min-h-[420px] items-center py-16">
+        <Reveal className="pr-container grid w-full grid-cols-1 items-center gap-10 md:grid-cols-[auto_1fr] md:gap-16">
+          <div>
+            <h2 className="pr-lux-h text-[34px] leading-[1.15] lg:text-[44px]">
+              <span className="block">{c.headingLine1}</span>
+              <span className="block">{c.headingLine2}</span>
+            </h2>
+            <span aria-hidden className="mt-6 block h-px w-10 bg-gold" />
+          </div>
+          <div className="max-w-[380px] md:border-l md:border-hairline md:pl-10">
+            <p className="pr-lux-body">{c.body}</p>
+            <Link to="/shop" className="pr-outline mt-7">
+              {c.cta}
+              <ArrowRight size={14} className="pr-arrow" aria-hidden />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -469,270 +408,12 @@ function Index() {
   return (
     <>
       <Hero />
-
-      {/* 02 */}
-      <WireSection id="brand-promise" label="Brand promise">
-        <h2 className="text-h2 pr-heading mb-14 text-white">{HOME.brandPromise.heading}</h2>
-        <div className="pr-in-stagger pr-promise-grid grid grid-cols-1 items-stretch gap-10 md:grid-cols-3">
-          {HOME.brandPromise.items.map((item) => (
-            <div key={item.heading} className="pr-promise-card flex h-full flex-col">
-              <h3 className="text-h3 text-white">{item.heading}</h3>
-              <p className="text-body mt-6 max-w-[45ch] text-silver">{item.body}</p>
-            </div>
-          ))}
-        </div>
-
-      </WireSection>
-
-      {/* 03 */}
-      <FeaturedWatch />
-
-      {/* 04 */}
-      <WireSection
-        id="craftsmanship"
-        label="Craftsmanship"
-        className="pr-surface-rich py-[72px] md:py-[96px] lg:py-[96px]"
-      >
-        <div className="flex flex-col items-center">
-          <h2 className="text-h1 pr-heading text-center text-white">{HOME.craftsmanship.heading}</h2>
-          <p className="text-body-l mx-auto mt-5 max-w-[60ch] text-center text-silver">
-            {HOME.craftsmanship.body}
-          </p>
-          <div className="pr-craft-grid mt-14 grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {HOME.craftsmanship.features.map((f) => {
-              const Icon = CRAFT_ICONS[f.icon];
-              return (
-                <div
-                  key={f.title}
-                  className="pr-promise-card pr-craft-card flex h-full items-start gap-4 sm:flex-col sm:items-center sm:gap-0 sm:text-center"
-                >
-                  <Icon
-                    className="pr-craft-icon mt-0.5 h-7 w-7 shrink-0 text-silver sm:mt-0"
-                    aria-hidden="true"
-                  />
-                  <div className="sm:contents">
-                    <h3
-                      className="text-caption text-platinum sm:mt-4"
-                      style={{ letterSpacing: "0.06em" }}
-                    >
-                      {f.title}
-                    </h3>
-                    <p className="mt-2 max-w-[24ch] text-[12px] leading-[18px] text-silver">
-                      {f.body}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </WireSection>
-
-
-
-      {/* 05 */}
-      <WireSection id="collection" label="Collection">
-        <div className="mb-10 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="text-h2 pr-heading">{HOME.collection.heading}</h2>
-          <Link
-            to="/collection"
-            className="text-body border-b border-electric-purple pb-1 text-platinum"
-          >
-            {HOME.collection.link}
-          </Link>
-        </div>
-        <div className="pr-in-stagger grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-3">
-          {HOME.collection.tiles.map((c) => (
-            <Link
-              key={c.slug}
-              to="/collection/$slug"
-              params={{ slug: c.slug }}
-              className="group pr-tile-press flex h-full flex-col"
-            >
-              <WireImage
-                ratio="4:3"
-                fill
-                label={c.name}
-                src={
-                  HOME_COLLECTION_TILE[c.slug] ?? portraitAt(HOME.collection.tiles.indexOf(c))
-                }
-                className="pr-tile-frame"
-              />
-              <p className="pr-card-name text-body-l mt-4 inline-block text-pure-white">{c.name}</p>
-              <p className="text-body mt-3 text-silver">{c.description}</p>
-              <span className="text-caption mt-auto inline-block self-start border-b border-electric-purple pb-1 pt-3 text-platinum">
-                {HOME.collection.exploreLabel}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </WireSection>
-
-      {/* 06 */}
-      <FullBleedSection id="heritage" label="Heritage" className="pr-surface-wash">
-        <WireImage ratio="16:9" label="Heritage — motorsport archive" src={undefined} />
-        <div className="pr-shell mt-14 text-center">
-          <h2 className="text-h2 pr-heading">{HOME.heritage.heading}</h2>
-          <p className="text-body-l mx-auto mt-6 max-w-[60ch] text-silver">{HOME.heritage.body}</p>
-          <Link to="/heritage" className="pr-btn pr-btn-secondary mt-10">
-            {HOME.heritage.cta}
-          </Link>
-        </div>
-      </FullBleedSection>
-
-      {/* 07 */}
-      <MaterialsRail />
-
-      {/* 08 */}
-      <WireSection id="on-the-wrist" label="On the wrist">
-        <h2 className="text-h2 pr-heading">{HOME.onTheWrist.heading}</h2>
-        <p className="text-body-l mt-6 max-w-[60ch] text-silver">{HOME.onTheWrist.body}</p>
-        <div className="mb-10 mt-8">
-          <Link to="/shop" className="pr-btn pr-btn-secondary">
-            {HOME.onTheWrist.cta}
-          </Link>
-        </div>
-        <div className="pr-in-stagger grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
-          <WireImage ratio="4:5" label="On the wrist 01" src={undefined} />
-          <WireImage ratio="9:16" label="On the wrist 02" src={undefined} className="lg:mt-14" />
-          <WireImage
-            ratio="4:5"
-            label="On the wrist 03"
-            src={undefined}
-            className="col-span-2 lg:col-span-1 lg:mt-28"
-          />
-        </div>
-      </WireSection>
-
-      {/* 09 */}
-      <Testimonials />
-
-      {/* 10 */}
-      <FullBleedSection id="limited-edition" label="Limited edition" className="pr-surface-wash-strong">
-        <div className="relative">
-          <WireImage ratio="21:9" label="Limited edition — hero" src={TEMP.heroBg} />
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-            <h2 className="text-h1 pr-heading lg:text-display-l">{HOME.limited.heading}</h2>
-            <p className="text-body-l mx-auto mt-6 max-w-[48ch] text-silver">{HOME.limited.body}</p>
-            <p className="text-body mt-6 text-silver">{HOME.limited.availability}</p>
-            <Link to="/shop" className="pr-btn pr-btn-primary mt-8">
-              {HOME.limited.cta}
-            </Link>
-          </div>
-        </div>
-      </FullBleedSection>
-
-      {/* 11 */}
-      <WireSection id="warranty-service" label="Warranty and service">
-        <h2 className="text-h2 pr-heading mb-10">{HOME.warranty.heading}</h2>
-        <div className="pr-in-stagger grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {HOME.warranty.items.map((item, i) => {
-            const Icon = WARRANTY_ICONS[i] ?? ShieldCheck;
-            return (
-            <div key={item.title}>
-              <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center text-silver">
-                <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <h3 className="text-h3 mt-6">{item.title}</h3>
-              {item.title === "Secure Delivery" ? (
-                <div className="mt-4 flex items-start gap-4">
-                  <div className="w-24 shrink-0">
-                    <WireImage
-                      ratio="1:1"
-                      packaging
-                      label="Paul Rohanson presentation box"
-                      src={PACKAGING_BOX}
-                    />
-                  </div>
-                  <p className="text-body max-w-[40ch] text-silver">{item.body}</p>
-                </div>
-              ) : (
-                <p className="text-body mt-4 max-w-[40ch] text-silver">{item.body}</p>
-              )}
-            </div>
-            );
-          })}
-        </div>
-        <Link to="/warranty-service" className="pr-btn pr-btn-secondary mt-14">
-          Warranty and service
-        </Link>
-      </WireSection>
-
-      <HomeFaq />
-
-      {/* 13 */}
-      <FinalCta />
+      <TrustStrip />
+      <Why />
+      <Featured />
+      <Craftsmanship />
+      <Collection />
+      <Closing />
     </>
-  );
-}
-
-function FinalCta() {
-  const { ref, shown } = useReveal<HTMLDivElement>();
-  return (
-    <section
-      id="final-cta"
-      aria-label="Final call to action"
-      className="pr-cta-section bg-obsidian"
-    >
-      <div className="pr-shell">
-        <div ref={ref} data-shown={shown} className="pr-cta-card text-center">
-          <h2 className="text-h1 pr-heading text-pure-white lg:text-display-l">
-            {HOME.finalCta.heading}
-          </h2>
-          <p className="text-body-l mx-auto mt-5 max-w-[52ch] text-silver">{HOME.finalCta.body}</p>
-          <div className="mt-10">
-            <Link to="/shop" className="pr-btn pr-btn-primary">
-              {HOME.finalCta.cta}
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function HomeFaq() {
-  const [open, setOpen] = useState<Record<string, boolean>>({ "faq-0": true });
-
-  const allQuestionsLink = (className: string) => (
-    <Link
-      to="/contact"
-      className={cn(
-        "text-body inline-block border-b border-electric-purple pb-1 text-platinum hover:text-pure-white",
-        className
-      )}
-    >
-      All questions
-    </Link>
-  );
-
-  return (
-    <WireSection id="faq" label="FAQ" className="pr-surface-rich">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-[160px]">
-            <h2 className="text-h2 pr-heading">{HOME.faq.heading}</h2>
-            <p className="text-body mt-6 max-w-[60ch] text-silver">{HOME.faq.body}</p>
-            <div className="mt-8 hidden lg:block">{allQuestionsLink("")}</div>
-          </div>
-        </div>
-        <div className="lg:col-span-7">
-          {HOME.faq.items.map((item, i) => (
-            <FaqAccordionItem
-              key={item.question}
-              id={`home-faq-${i}`}
-              question={item.question}
-              answer={item.answer}
-              open={Boolean(open[`faq-${i}`])}
-              onToggle={() => setOpen((o) => ({ ...o, [`faq-${i}`]: !o[`faq-${i}`] }))}
-              questionWidth="75%"
-              paddingClass="py-7"
-              headingLevel="h3"
-            />
-          ))}
-          <div className="mt-8 lg:hidden">{allQuestionsLink("w-full text-center")}</div>
-        </div>
-      </div>
-    </WireSection>
   );
 }

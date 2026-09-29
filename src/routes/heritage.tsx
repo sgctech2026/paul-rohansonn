@@ -45,7 +45,7 @@ function Rail() {
             disabled={atStart}
             onClick={() => scrollBy(-1)}
             className={`flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal ${
-              atStart ? "text-ash" : "text-silver hover:border-electric-purple"
+              atStart ? "text-ash" : "text-silver hover:border-gold"
             }`}
           >
             ‹
@@ -56,7 +56,7 @@ function Rail() {
             disabled={atEnd}
             onClick={() => scrollBy(1)}
             className={`flex h-8 w-8 items-center justify-center rounded-full border border-gunmetal ${
-              atEnd ? "text-ash" : "text-silver hover:border-electric-purple"
+              atEnd ? "text-ash" : "text-silver hover:border-gold"
             }`}
           >
             ›
@@ -140,7 +140,7 @@ function Page() {
                   <span
                     aria-hidden="true"
                     className={`absolute left-0 top-2 h-3 w-3 rounded-full border border-gunmetal lg:left-1/2 lg:-translate-x-1/2 ${
-                      filled ? "bg-electric-purple" : "bg-obsidian"
+                      filled ? "bg-gold" : "bg-obsidian"
                     }`}
                   />
                   <div className={rightSide ? "lg:col-start-2 lg:pl-12" : "lg:col-start-1 lg:pr-12 lg:text-left"}>
