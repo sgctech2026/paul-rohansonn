@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage } from "@/components/wire";
 import { PRODUCT_PHOTO } from "@/data/images";
-import { formatPHP, useCart, type CartItem } from "@/context/cart";
+import { formatPHP, formatTotal, useCart, type CartItem } from "@/context/cart";
 import { shippingFor } from "./cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
 
@@ -294,7 +294,7 @@ function Page() {
       <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
         <div className="flex justify-between">
           <dt className="text-silver">Subtotal</dt>
-          <dd className="text-platinum">{formatPHP(subtotal)}</dd>
+          <dd className="text-platinum">{formatTotal(subtotal, items)}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-silver">Shipping</dt>
@@ -308,7 +308,7 @@ function Page() {
         ) : null}
         <div className="flex justify-between border-t border-hairline pt-4">
           <dt className="text-[16px] text-pure-white">Total</dt>
-          <dd className="text-[16px] text-pure-white">{formatPHP(total)}</dd>
+          <dd className="text-[16px] text-pure-white">{formatTotal(total, items)}</dd>
         </div>
       </dl>
     </div>
@@ -428,7 +428,7 @@ function Page() {
                 className="flex w-full items-center justify-between border border-hairline bg-rich-black px-6 py-4"
               >
                 <span className="text-[14px] text-platinum">Order summary</span>
-                <span className="text-[14px] text-pure-white">{formatPHP(total)}</span>
+                <span className="text-[14px] text-pure-white">{formatTotal(total, items)}</span>
               </button>
               {summaryOpen ? <div className="mt-4">{summaryCard}</div> : null}
             </div>

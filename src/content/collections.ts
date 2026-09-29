@@ -79,17 +79,17 @@ export const COLLECTIONS_CONTENT: CollectionsContent = {
         details: [
           {
             title: "Dial",
-            body: "Rose gold markers set against a quiet dial.",
+            body: "Sunray finish, drawing light outward from the centre.",
             imageLabel: "Detail 01 — extreme macro, single element filling the frame",
           },
           {
-            title: "Movement",
-            body: "Japanese automatic mechanical, visible through the caseback.",
+            title: "Case",
+            body: "The smallest in the range at 38mm, sized to disappear under a cuff.",
             imageLabel: "Detail 02 — extreme macro, single element filling the frame",
           },
           {
-            title: "Strap",
-            body: "Premium leather, stitched to sit flat on the wrist.",
+            title: "Finish",
+            body: "Steel, blue, and gold-tone.",
             imageLabel: "Detail 03 — extreme macro, single element filling the frame",
           },
         ],

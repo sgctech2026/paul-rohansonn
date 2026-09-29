@@ -24,6 +24,11 @@ export type Product = {
   calibre: string;
   weight: string;
   lugWidth: string;
+  lugToLug: string;
+  frequency: string;
+  jewels: string;
+  caseBack: string;
+  caseShape: string;
   clasp: string;
   limited: boolean;
   inStock: boolean;
@@ -71,27 +76,65 @@ type Input = {
   description: string;
   dial?: string;
   markers?: string;
+  material: string;
+};
+
+/** Shared specs for all nine SKUs. */
+const SHARED = {
+  calibre: "Miyota 8215", // VERIFY — placeholder spec, confirm with supplier before launch
+  powerReserve: "40 hours", // VERIFY — placeholder spec, confirm with supplier before launch
+  frequency: "21,600 vph", // VERIFY — placeholder spec, confirm with supplier before launch
+  jewels: "21", // VERIFY — placeholder spec, confirm with supplier before launch
+  caseBack: "Exhibition, screw-down", // VERIFY — placeholder spec, confirm with supplier before launch
+  lugWidth: "20mm", // VERIFY — placeholder spec, confirm with supplier before launch
+  clasp: "Pin buckle", // VERIFY — placeholder spec, confirm with supplier before launch
+};
+
+/** Per-collection specs. */
+export const COLLECTION_SPECS: Record<string, { caseSize: string; caseThickness: string; lugToLug: string; weight: string; dial: string }> = {
+  oda: {
+    caseSize: "40mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    caseThickness: "11.2mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    lugToLug: "47mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    weight: "78g", // VERIFY — placeholder spec, confirm with supplier before launch
+    dial: "Matte, applied rose gold markers",
+  },
+  cresc: {
+    caseSize: "38mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    caseThickness: "10.4mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    lugToLug: "45mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    weight: "72g", // VERIFY — placeholder spec, confirm with supplier before launch
+    dial: "Sunray, applied rose gold markers",
+  },
+  echelon: {
+    caseSize: "41mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    caseThickness: "11.8mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    lugToLug: "48mm", // VERIFY — placeholder spec, confirm with supplier before launch
+    weight: "82g", // VERIFY — placeholder spec, confirm with supplier before launch
+    dial: "Sunray, applied rose gold markers",
+  },
 };
 
 function make(p: Input): Product {
+  const slug = COLLECTIONS.find((c) => c.name === p.collection)!.slug;
+  const cs = COLLECTION_SPECS[slug]!;
   return {
     ...p,
     collectionSlug: COLLECTIONS.find((c) => c.name === p.collection)!.slug,
     price: null,
     movement: "Japanese automatic mechanical",
     waterResistance: "30m",
-    strap: "Premium leather",
-    crystal: "Sapphire",
-    dial: p.dial ?? TBC,
-    markers: p.markers ?? TBC,
-    caseSize: TBC,
-    caseThickness: TBC,
-    material: TBC,
-    powerReserve: TBC,
-    calibre: TBC,
-    weight: TBC,
-    lugWidth: TBC,
-    clasp: TBC,
+    strap: "Full-grain leather",
+    crystal: "Sapphire, anti-reflective coating",
+    markers: "Rose gold",
+    ...SHARED,
+    caseShape: "Round",
+    caseSize: cs.caseSize,
+    caseThickness: cs.caseThickness,
+    lugToLug: cs.lugToLug,
+    weight: cs.weight,
+    dial: p.dial ? `${p.dial}, ${cs.dial.split(",")[0]!.toLowerCase()}, applied rose gold markers` : cs.dial,
+    material: p.material, // VERIFY — placeholder spec, confirm with supplier before launch
     limited: false,
     inStock: true,
     photo: photoFor(p.slug),
@@ -102,6 +145,7 @@ function make(p: Input): Product {
 export const PRODUCTS: Product[] = [
   make({
     slug: "oda-aethereum",
+    material: "Stainless steel, brushed and polished",
     ref: "PR-ODA-01",
     name: "ODA Aethereum",
     fullName: "ODA Aethereum — The Last Samurai",
@@ -112,6 +156,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "oda-obsidian",
+    material: "Black PVD-coated stainless steel",
     ref: "PR-ODA-02",
     name: "ODA Obsidian",
     fullName: "ODA Obsidian — The Last Samurai",
@@ -122,6 +167,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "oda-auryn",
+    material: "Gold-tone stainless steel",
     ref: "PR-ODA-03",
     name: "ODA Auryn",
     fullName: "ODA Auryn — The Last Samurai",
@@ -132,6 +178,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "cresc-hyde",
+    material: "Stainless steel, brushed",
     ref: "PR-CRS-01",
     name: "Cresc Hyde",
     fullName: "Cresc Hyde",
@@ -142,6 +189,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "cresc-liszt",
+    material: "Stainless steel",
     ref: "PR-CRS-02",
     name: "Cresc Liszt",
     fullName: "Cresc Liszt",
@@ -153,6 +201,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "cresc-ross",
+    material: "Gold-tone stainless steel",
     ref: "PR-CRS-03",
     name: "Cresc Ross",
     fullName: "Cresc Ross",
@@ -163,6 +212,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "echelon-dusk",
+    material: "Stainless steel, brushed",
     ref: "PR-ECH-01",
     name: "Echelon Dusk",
     fullName: "Echelon Dusk",
@@ -172,6 +222,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "echelon-midnight",
+    material: "Stainless steel",
     ref: "PR-ECH-02",
     name: "Echelon Midnight",
     fullName: "Echelon Midnight",
@@ -182,6 +233,7 @@ export const PRODUCTS: Product[] = [
   }),
   make({
     slug: "echelon-amber",
+    material: "Gold-tone stainless steel",
     ref: "PR-ECH-03",
     name: "Echelon Amber",
     fullName: "Echelon Amber",
