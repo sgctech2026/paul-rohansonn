@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep home hero slide imagery, copy, and destinations together in `src/content/home.ts`; one data source prevents copy and collection links drifting apart.
+- Derive the collection navigation preview from the ordered COLLECTIONS data in `src/content/collection-menu.ts`; one display order and one image mapping prevent navigation from drifting from collection pages.
