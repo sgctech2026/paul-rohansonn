@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { FOOTER } from "@/content/footer";
 import { IMG } from "@/data/images";
 import { COLLECTION_MENU } from "@/content/collection-menu";
-import { ABOUT_PANEL, COLLECTION_PANEL, NAV_ITEMS, SHOP_PANEL, SUPPORT_PANEL, type NavKey } from "@/content/nav";
+import { ABOUT_PANEL, COLLECTION_PANEL, NAV_ITEMS, SHOP_PANEL, SUPPORT_PANEL, SUPPORT_PANEL_COPY, type NavKey } from "@/content/nav";
 import { Button } from "@/components/ui/button";
 
 function Logo({ className }: { className?: string }) {
@@ -20,10 +20,10 @@ function Logo({ className }: { className?: string }) {
 
 const PANEL_ID = (key: NavKey) => `nav-panel-${key}`;
 
-function PanelCta({ to, label }: { to: "/collection" | "/shop" | "/about"; label: string }) {
+function PanelCta({ to, label }: { to: "/collection" | "/shop" | "/about" | "/contact"; label: string }) {
   return (
-    <Link role="menuitem" to={to} className="pr-panel-cta inline-flex items-center gap-2 border-b border-gold pb-[6px] text-[15px] text-platinum">
-      {label} <ArrowRight size={16} aria-hidden className="text-gold" />
+    <Link role="menuitem" to={to} className="pr-panel-btn">
+      {label} <ArrowRight size={16} aria-hidden />
     </Link>
   );
 }
@@ -37,7 +37,8 @@ export function SiteHeader() {
   const [markHover, setMarkHover] = useState(false);
   const [openPanel, setOpenPanel] = useState<NavKey | null>(null);
   const [mountedPanel, setMountedPanel] = useState<NavKey | null>(null);
-  const [panelLeft, setPanelLeft] = useState(0);
+  const [prevPanel, setPrevPanel] = useState<NavKey | null>(null);
+  const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [expanded, setExpanded] = useState<NavKey | null>(null);
   const [motionReduced, setMotionReduced] = useState(false);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -101,9 +102,11 @@ export function SiteHeader() {
     clearTimer(openTimer);
     clearTimer(closeTimer);
     clearTimer(exitTimer);
-    const item = itemRefs.current[key];
-    const header = headerRef.current;
-    if (item && header) setPanelLeft(item.getBoundingClientRect().left - header.getBoundingClientRect().left);
+    if (openPanel && mountedPanel && mountedPanel !== key && !motionReduced) {
+      setPrevPanel(mountedPanel);
+      if (swapTimer.current) clearTimeout(swapTimer.current);
+      swapTimer.current = setTimeout(() => setPrevPanel(null), 360);
+    }
     setMountedPanel(key);
     setOpenPanel(key);
     if (focusRow) focusFirst();
@@ -123,7 +126,7 @@ export function SiteHeader() {
     clearTimer(closeTimer);
     if (openPanel === key) return;
     clearTimer(openTimer);
-    openTimer.current = setTimeout(() => showPanel(key), 120);
+    openTimer.current = setTimeout(() => showPanel(key), openPanel ? 0 : 120);
   };
   const scheduleClose = () => {
     clearTimer(openTimer);
@@ -208,7 +211,59 @@ export function SiteHeader() {
     onPointerEnter: () => clearTimer(closeTimer),
     onPointerLeave: (event: React.PointerEvent) => { if (event.pointerType === "mouse") scheduleClose(); },
   };
-  const fullWidth = mountedPanel === "collection" || mountedPanel === "shop";
+  const renderPanel = (key: NavKey) => {
+    if (key === "collection") return (
+      <div className="text-center">
+        <div className="pr-mega-grid mx-auto grid">
+          {COLLECTION_MENU.map((collection) => (
+            <Link key={collection.slug} role="menuitem" to="/collection/$slug" params={{ slug: collection.slug }} className="pr-mega-item group block min-w-0 text-center">
+              <span className="block overflow-hidden">
+                <img src={collection.tile} alt="" aria-hidden="true" className="pr-mega-photo h-full w-full object-cover" />
+              </span>
+              <span className="pr-mega-label mt-6 block text-[15px] uppercase tracking-[0.12em] text-platinum">{collection.name}</span>
+              <span className="mt-2 block text-[13px] text-silver">{collection.count} Watches</span>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-10"><PanelCta to="/collection" label={COLLECTION_PANEL.viewAll} /></div>
+      </div>
+    );
+    if (key === "shop") return (
+      <div className="text-center">
+        <p className="text-[13px] tracking-[0.18em] text-gold">{SHOP_PANEL.eyebrow}</p>
+        <div className="mt-7 flex justify-center gap-5">
+          {SHOP_PANEL.products.map((p) => (
+            <Link key={p.slug} role="menuitem" to="/product/$slug" params={{ slug: p.slug }} aria-label={p.name} className="pr-shop-thumb block h-[110px] w-[88px] shrink-0 overflow-hidden border-0">
+              <img src={p.photo} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+            </Link>
+          ))}
+        </div>
+        <p className="mt-7 text-[15px] text-platinum">{SHOP_PANEL.count}</p>
+        <div className="mt-8"><PanelCta to="/shop" label={SHOP_PANEL.cta} /></div>
+      </div>
+    );
+    if (key === "about") return (
+      <div className="text-center">
+        <p className="text-[13px] tracking-[0.18em] text-gold">{ABOUT_PANEL.eyebrow}</p>
+        <p className="mx-auto mt-7 max-w-[46ch] font-display text-[22px] leading-[1.5] text-platinum">{ABOUT_PANEL.quote}</p>
+        <div className="mt-9"><PanelCta to="/about" label={ABOUT_PANEL.cta} /></div>
+      </div>
+    );
+    return (
+      <div className="text-center">
+        <p className="text-[13px] tracking-[0.18em] text-gold">{SUPPORT_PANEL_COPY.eyebrow}</p>
+        <div className="mt-8 flex items-center justify-center gap-12">
+          {SUPPORT_PANEL.map((row, i) => (
+            <span key={row.label} className="flex items-center gap-12">
+              {i > 0 && <span aria-hidden className="h-4 w-px bg-hairline" />}
+              <Link role="menuitem" to={row.to} className="pr-support-link text-[16px]">{row.label}</Link>
+            </span>
+          ))}
+        </div>
+        <div className="mt-9"><PanelCta to="/contact" label={SUPPORT_PANEL_COPY.cta} /></div>
+      </div>
+    );
+  };
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50">
@@ -310,84 +365,23 @@ export function SiteHeader() {
         </div>
       </div>
 
+      <div aria-hidden className="pr-mega-scrim hidden lg:block" data-open={openPanel ? "true" : undefined} />
       {mountedPanel && (
         <div
-          key={mountedPanel}
           id={PANEL_ID(mountedPanel)}
           ref={panelRef}
           role="menu"
           aria-label={NAV_ITEMS.find((n) => n.key === mountedPanel)?.label}
           data-open={openPanel === mountedPanel}
-          style={fullWidth ? undefined : { left: panelLeft }}
-          className={cn(
-            "pr-mega absolute top-full hidden bg-obsidian/98 backdrop-blur-[20px] lg:block",
-            fullWidth ? "left-0 w-full border-b border-hairline" : "border border-hairline",
-          )}
+          className="pr-mega pr-mega-shell absolute left-0 top-full hidden w-full lg:block"
           {...panelHandlers}
         >
-          {mountedPanel === "collection" && (
-            <div className="mx-auto max-w-[1440px] px-16 pb-12 pt-[72px] max-[1279px]:px-12">
-              <div className="pr-mega-grid mx-auto grid">
-                {COLLECTION_MENU.map((collection) => (
-                  <Link key={collection.slug} role="menuitem" to="/collection/$slug" params={{ slug: collection.slug }} className="pr-mega-item group block min-w-0 text-center">
-                    <span className="block aspect-[4/5] w-full overflow-hidden">
-                      <img src={collection.tile} alt="" aria-hidden="true" className="pr-mega-photo h-full w-full object-cover" />
-                    </span>
-                    <span className="pr-mega-label mt-7 block text-[15px] uppercase tracking-[0.12em] text-platinum">{collection.name}</span>
-                    <span className="mt-2 block text-[13px] text-silver">{collection.count} Watches</span>
-                  </Link>
-                ))}
-              </div>
-              <div className="mt-14 text-center">
-                <Link role="menuitem" to="/collection" className="pr-btn pr-btn-secondary inline-flex items-center gap-3">
-                  {COLLECTION_PANEL.viewAll} <ArrowRight size={18} aria-hidden className="text-gold" />
-                </Link>
-              </div>
-            </div>
-          )}
-
-          {mountedPanel === "shop" && (
-            <div className="mx-auto max-w-[1440px] px-16 pb-10 pt-14 max-[1279px]:px-12">
-              <p className="text-[13px] uppercase tracking-[0.18em] text-gold">{SHOP_PANEL.eyebrow}</p>
-              <div className="mt-5 flex gap-5">
-                {SHOP_PANEL.products.map((p) => (
-                  <Link key={p.slug} role="menuitem" to="/product/$slug" params={{ slug: p.slug }} aria-label={p.name} className="pr-shop-thumb block h-[110px] w-[88px] shrink-0 overflow-hidden border border-hairline">
-                    <img src={p.photo} alt="" aria-hidden="true" className="h-full w-full object-cover" />
-                  </Link>
-                ))}
-              </div>
-              <div className="mt-6 flex items-center justify-between gap-6">
-                <p className="flex items-center gap-4 text-[15px]">
-                  <span className="text-platinum">{SHOP_PANEL.count}</span>
-                  <span aria-hidden className="h-4 w-px bg-hairline" />
-                  <span className="text-silver">{SHOP_PANEL.priceRange}</span>
-                </p>
-                <PanelCta to="/shop" label={SHOP_PANEL.cta} />
-              </div>
-            </div>
-          )}
-
-          {mountedPanel === "about" && (
-            <div className="grid w-[720px] grid-cols-12 items-center gap-8 p-12">
-              <div className="col-span-5 flex aspect-[3/2] items-center justify-center border border-hairline bg-graphite p-3 text-center text-[13px] text-ash">
-                {ABOUT_PANEL.imageLabel}
-              </div>
-              <div className="col-span-7">
-                <p className="max-w-[28ch] font-display text-[20px] leading-[1.4] text-platinum">{ABOUT_PANEL.quote}</p>
-                <div className="mt-6"><PanelCta to="/about" label={ABOUT_PANEL.cta} /></div>
-              </div>
-            </div>
-          )}
-
-          {mountedPanel === "support" && (
-            <div className="w-[260px] py-4">
-              {SUPPORT_PANEL.map((row) => (
-                <Link key={row.label} role="menuitem" to={row.to} className="pr-support-row flex h-11 items-center px-5 text-[15px] text-silver">
-                  {row.label}
-                </Link>
-              ))}
-            </div>
-          )}
+          <div className="relative mx-auto h-full max-w-[1440px] px-16 max-[1279px]:px-12">
+            {prevPanel && prevPanel !== mountedPanel && (
+              <div key={`out-${prevPanel}`} className="pr-mega-content" data-state="out" aria-hidden>{renderPanel(prevPanel)}</div>
+            )}
+            <div key={mountedPanel} className="pr-mega-content" data-state={prevPanel ? "in" : "first"}>{renderPanel(mountedPanel)}</div>
+          </div>
         </div>
       )}
 
