@@ -1692,3 +1692,20 @@ a:focus-visible > .pr-wordmark {
 @media (prefers-reduced-motion: reduce) {
   .pr-nav-item, .pr-shop-thumb, .pr-shop-thumb img, .pr-panel-cta, .pr-support-row { transition: none !important; }
 }
+
+/* /collection display page */
+.pr-cd-tab { position: relative; color: var(--color-silver); transition: color 200ms var(--ease-out); }
+.pr-cd-tab:hover { color: var(--color-platinum); }
+.pr-cd-tab[aria-selected="true"] { color: var(--color-platinum); }
+.pr-cd-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 2px; background: var(--color-gold); }
+.pr-cd-frame { border: 1px solid var(--color-hairline); transition: border-color 320ms var(--ease-out); }
+.pr-cd-photo { filter: brightness(.92); transition: transform 320ms var(--ease-out), filter 320ms var(--ease-out); }
+.pr-cd-card:hover .pr-cd-photo, .pr-cd-card:focus-visible .pr-cd-photo { transform: scale(1.04); filter: brightness(1); }
+.pr-cd-card:hover .pr-cd-frame, .pr-cd-card:focus-visible .pr-cd-frame { border-color: rgba(227,188,99,.45); }
+.pr-cd-name { transition: color 320ms var(--ease-out); }
+.pr-cd-card:hover .pr-cd-name, .pr-cd-card:focus-visible .pr-cd-name { color: var(--color-white); }
+.pr-cd-explore svg { transition: transform 320ms var(--ease-out); }
+.pr-cd-explore:hover svg { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .pr-cd-tab, .pr-cd-frame, .pr-cd-photo, .pr-cd-name, .pr-cd-explore svg { transition: none; }
+}

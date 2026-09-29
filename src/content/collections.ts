@@ -145,3 +145,22 @@ export const COLLECTIONS_CONTENT: CollectionsContent = {
     },
   },
 };
+
+/** Copy for the single-page "/collection" display (all nine timepieces grouped). */
+export const COLLECTION_DISPLAY = {
+  header: {
+    eyebrow: "PAUL ROHANSON",
+    heading: "THE COLLECTION",
+    body: "Nine timepieces across three collections. Japanese automatic movements, rose gold detailing, and full-grain leather.",
+  },
+  allTab: "All",
+  tabLabels: { oda: "ODA", cresc: "Cresc", echelon: "Echelon" } as Record<string, string>,
+  groups: {
+    oda: { name: "ODA", subtitle: "THE LAST SAMURAI", description: "Discipline, valour, and the art of mastery." },
+    cresc: { name: "CRESC", subtitle: "DEFINE YOUR PATH", description: "A reflection of the path you carve." },
+    echelon: { name: "ECHELON", subtitle: "QUIET CONFIDENCE", description: "Quiet confidence, and the will to push further." },
+  } as Record<string, { name: string; subtitle: string; description: string }>,
+  explore: "Explore the collection",
+  countLabel: (n: number) => `${n} ${n === 1 ? "timepiece" : "timepieces"}`,
+  closing: { heading: "FIND YOUR TIMEPIECE", button: "SHOP NOW" },
+};
