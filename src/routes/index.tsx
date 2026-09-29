@@ -108,19 +108,8 @@ function Hero() {
           className="pr-hero-slide absolute inset-0 h-full w-full object-cover object-[center_right]"
         />
       ))}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to right, rgba(10,8,6,0.92) 0%, rgba(10,8,6,0.55) 40%, rgba(10,8,6,0) 72%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 md:hidden"
-        style={{ background: "linear-gradient(to top, rgba(10,8,6,0.85) 0%, rgba(10,8,6,0) 60%)" }}
-      />
+      <div aria-hidden="true" className="pr-hero-scrim absolute inset-0" />
+      <div aria-hidden="true" className="pr-hero-mobile-scrim absolute inset-0 md:hidden" />
       <div className="pr-shell relative flex h-full items-center pt-[88px] md:pt-[104px]">
         <div className="pr-container w-full">
           <div className="max-w-[480px]">
@@ -377,11 +366,7 @@ function Closing() {
         src={undefined}
         className="absolute inset-0 h-full border-0 [aspect-ratio:auto]"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{ background: "linear-gradient(to right, rgba(10,8,6,0.88) 0%, rgba(10,8,6,0) 65%)" }}
-      />
+      <div aria-hidden="true" className="pr-closing-scrim absolute inset-0" />
       <div className="pr-shell relative flex min-h-[420px] items-center py-16">
         <Reveal className="pr-container grid w-full grid-cols-1 items-center gap-10 md:grid-cols-[auto_1fr] md:gap-16">
           <div>
