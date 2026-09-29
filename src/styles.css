@@ -1499,6 +1499,8 @@ a:focus-visible > .pr-wordmark {
 .pr-hero-sizers { display: grid; visibility: hidden; pointer-events: none; }
 .pr-hero-sizer { grid-area: 1 / 1; width: 100%; }
 .pr-hero-current { align-self: start; }
+/* The long Echelon line keeps its editorial single-line treatment inside the unchanged copy width. */
+.pr-hero-long-line { font-size: 0.57em; }
 .pr-hero-current[data-phase="out"] {
   opacity: 0;
   transform: translateY(-12px);

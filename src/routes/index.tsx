@@ -15,7 +15,7 @@ import { WireImage } from "@/components/wire";
 import { HOME, type IconItem, type IconKey } from "@/content/home";
 import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/use-reveal";
-import { HOME_COLLECTION_TILE } from "@/data/images";
+import { IMG, HOME_COLLECTION_TILE } from "@/data/images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -138,14 +138,14 @@ function Hero() {
       <p className="pr-eyebrow pr-hero-copy-item">{slide.eyebrow}</p>
       <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[40px] lg:text-[68px]">
         {slide.heading.map((line, i) => (
-          <span key={i} className={cn("pr-hero-copy-item block whitespace-nowrap", i === 1 ? "text-gold" : "text-platinum")}>{line}</span>
+          <span key={i} className={cn("pr-hero-copy-item block whitespace-nowrap", line.length > 20 && "pr-hero-long-line", i === 1 ? "text-gold" : "text-platinum")}>{line}</span>
         ))}
       </h1>
       <p className="pr-lux-body pr-hero-copy-item mt-6">{slide.body}</p>
       {inert ? (
         <span className="pr-outline pr-hero-copy-item mt-9">{slide.cta}<ArrowRight size={14} className="pr-arrow" aria-hidden /></span>
       ) : (
-        <Link to={slide.href} className="pr-outline pr-hero-copy-item mt-9">
+        <Link to="/collection/$slug" params={{ slug: slide.href.split("/").at(-1) ?? "oda" }} className="pr-outline pr-hero-copy-item mt-9">
           {slide.cta}<ArrowRight size={14} className="pr-arrow" aria-hidden />
         </Link>
       )}
@@ -179,7 +179,7 @@ function Hero() {
               {SLIDES.map((slide) => <div key={slide.href} className="pr-hero-sizer">{renderCopy(slide, true)}</div>)}
             </div>
             <div className="pr-hero-current" data-phase={phase} data-reduced={reduced} aria-live="polite" aria-atomic="true">
-              {renderCopy(SLIDES[copyIndex])}
+              {renderCopy(SLIDES[copyIndex] ?? SLIDES[0])}
             </div>
           </div>
         </div>
