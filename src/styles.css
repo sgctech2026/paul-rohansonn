@@ -1661,3 +1661,10 @@ a:focus-visible > .pr-wordmark {
 @media (prefers-reduced-motion: reduce) {
   .pr-mega, .pr-mega-photo, .pr-mega-label, .pr-mega-view-all { transition: none !important; }
 }
+
+/* Home collection SHOP NOW button */
+.pr-shop-cta { height: 56px; padding-inline: 40px; gap: 20px; font-size: 15px; }
+.pr-shop-cta:hover, .pr-shop-cta:focus-visible { background: rgba(227, 188, 99, 0.06); }
+.pr-shop-cta .pr-arrow { color: var(--color-gold); transition: transform var(--dur-base) var(--ease-out); }
+.pr-shop-cta:hover .pr-arrow, .pr-shop-cta:focus-visible .pr-arrow { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .pr-shop-cta, .pr-shop-cta .pr-arrow { transition: none; } }
