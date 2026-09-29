@@ -288,7 +288,7 @@ export function SiteHeader() {
                 data-active={collectionOpen || isActive(item.to) ? "true" : undefined}
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") scheduleOpen(); }}
                 onPointerLeave={(event) => { if (event.pointerType === "mouse") scheduleClose(); }}
-                onClick={() => { clearTimer(openTimer); collectionOpen ? hidePanel() : showPanel(true); }}
+                onClick={() => { clearTimer(openTimer); showPanel(true); }}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") { event.preventDefault(); showPanel(true); }
                   if (event.key === " " || event.key === "Enter") { event.preventDefault(); collectionOpen ? hidePanel() : showPanel(true); }
