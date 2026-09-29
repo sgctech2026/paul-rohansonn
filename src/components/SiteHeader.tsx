@@ -154,7 +154,7 @@ export function SiteHeader() {
     setShownCollection(index);
     shownRef.current = index;
     setCopyReady(false);
-    previewTimer.current = setTimeout(() => setCopyReady(true), 400);
+    previewTimer.current = setTimeout(() => setCopyReady(true), 200);
     previewEndTimer.current = setTimeout(() => setPreviousCollection(null), 600);
   };
 
@@ -428,9 +428,16 @@ export function SiteHeader() {
                 <img key={`in-${shownCollection}-${previousCollection}`} src={COLLECTION_MENU[shownCollection].hero} alt="" aria-hidden="true" className={cn("pr-mega-image", previousCollection !== null && "pr-mega-image-in")} />
               )}
               <div className="pr-mega-vignette absolute inset-0" aria-hidden="true" />
-              <div className="absolute inset-x-12 bottom-12 z-10 min-h-[170px]">
+              <div className="absolute inset-x-12 bottom-12 z-10 min-h-[170px]" aria-live="polite" aria-atomic="true">
+                {previousCollection !== null && !copyReady && COLLECTION_MENU[previousCollection] && (
+                  <div className="pr-mega-copy-out" aria-hidden="true">
+                    <p className="font-display text-[40px] leading-none text-platinum">{COLLECTION_MENU[previousCollection].name}</p>
+                    <p className="mt-3 text-[14px] tracking-[0.12em] text-gold">{COLLECTION_MENU[previousCollection].subtitle}</p>
+                    <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.7] text-silver">{COLLECTION_MENU[previousCollection].description}</p>
+                  </div>
+                )}
                 {copyReady && COLLECTION_MENU[shownCollection] && (
-                  <div key={shownCollection} className="pr-mega-copy" aria-live="polite">
+                  <div key={shownCollection} className="pr-mega-copy">
                     <p className="font-display text-[40px] leading-none text-platinum">{COLLECTION_MENU[shownCollection].name}</p>
                     <p className="mt-3 text-[14px] tracking-[0.12em] text-gold">{COLLECTION_MENU[shownCollection].subtitle}</p>
                     <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.7] text-silver">{COLLECTION_MENU[shownCollection].description}</p>
@@ -451,7 +458,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="pr-drawer fixed inset-0 z-50 flex h-dvh w-full flex-col bg-obsidian px-5 py-4 lg:hidden"
+          className="pr-drawer fixed inset-0 z-50 flex h-dvh w-full flex-col overflow-y-auto bg-obsidian px-5 py-4 lg:hidden"
         >
           <div className="pr-header-rest -mx-5 flex items-center justify-between px-5 pb-4">
             <Logo />

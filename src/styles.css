@@ -1671,10 +1671,12 @@ a:focus-visible > .pr-wordmark {
 @keyframes pr-preview-in { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }
 .pr-mega-vignette { background: linear-gradient(90deg, color-mix(in srgb, var(--color-obsidian) 82%, transparent), transparent 55%); }
 .pr-mega-copy { animation: pr-preview-copy 320ms var(--ease-out) both; }
+.pr-mega-copy-out { animation: pr-preview-copy-out 180ms ease-in both; }
 @keyframes pr-preview-copy { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pr-preview-copy-out { from { opacity: 1; } to { opacity: 0; } }
 @media (max-width: 1279px) { .pr-mega-inner { padding-inline: 48px; gap: 48px; } .pr-mega-preview { width: calc(100% + 48px); } }
 @media (prefers-reduced-motion: reduce) {
   .pr-mega, .pr-mega-scrim, .pr-mega-row::before, .pr-mega-name, .pr-mega-thumb, .pr-mega-arrow { transition: none !important; }
-  .pr-mega-image-in, .pr-mega-image-out, .pr-mega-copy { animation: none !important; }
+  .pr-mega-image-in, .pr-mega-image-out, .pr-mega-copy, .pr-mega-copy-out { animation: none !important; }
   .pr-mega-image-in { opacity: 1; }
 }
