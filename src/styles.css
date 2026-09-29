@@ -118,8 +118,8 @@
   }
 
   ::selection {
-    background: var(--color-gold-deep);
-    color: #fff;
+    background: var(--color-gunmetal);
+    color: inherit;
   }
 }
 
@@ -1457,9 +1457,13 @@ a:focus-visible > .pr-wordmark {
 .pr-why-cta .pr-arrow { transition: transform var(--dur-base) var(--ease-out); }
 .pr-why-cta:hover .pr-arrow, .pr-why-cta:focus-visible .pr-arrow { transform: translateX(4px); }
 .pr-why-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 24px; }
-.pr-why-card { min-width: 0; min-height: 300px; padding: 40px; display: flex; flex-direction: column; align-items: flex-start; border-color: color-mix(in srgb, var(--color-gold) 28%, transparent); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+.pr-why-card { min-width: 0; padding: 40px; display: flex; flex-direction: column; align-items: flex-start; border-color: color-mix(in srgb, var(--color-gold) 28%, transparent); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
 .pr-why-icon { color: var(--color-gold); transition: color var(--dur-base) var(--ease-out); }
 .pr-why-card-title { margin-top: 32px; font-size: 18px; font-weight: 500; line-height: 1.35; }
+/* Give titles a wider measure than the paragraph without compressing the type or reducing card padding. */
+@media (min-width: 1281px) {
+  .pr-why-card-title { width: calc(100% + 40px); margin-left: -20px; font-family: var(--font-display); white-space: nowrap; }
+}
 .pr-why-card-body { margin-top: 14px; max-width: 30ch; font-size: 15px; line-height: 1.7; }
 .pr-why-card:hover { border-color: color-mix(in srgb, var(--color-gold) 50%, transparent); }
 .pr-in-stagger[data-shown="true"] > .pr-why-card:hover { transform: translateY(-2px); }
@@ -1478,7 +1482,7 @@ a:focus-visible > .pr-wordmark {
   .pr-why-container { padding-inline: 32px; }
   .pr-why-heading { font-size: 36px; }
   .pr-why-cards { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .pr-why-card { min-height: 0; padding: 32px; }
+  .pr-why-card { padding: 32px; }
 }
 @media (max-width: 390px) {
   .pr-why-container { padding-inline: 20px; }
@@ -1512,6 +1516,13 @@ a:focus-visible > .pr-wordmark {
   border-color: var(--color-gold-bright);
   background: color-mix(in srgb, var(--color-gold) 8%, transparent);
 }
+/* Scoped CTA overrides follow the shared outline rules, so the gold edge and arrow win. */
+.pr-why .pr-why-cta { border-color: var(--color-gold); font-size: 15px; }
+.pr-why .pr-why-cta:hover, .pr-why .pr-why-cta:focus-visible {
+  border-color: var(--color-gold-bright);
+  background: color-mix(in srgb, var(--color-gold) 6%, transparent);
+}
+.pr-why .pr-why-cta .pr-arrow { color: var(--color-gold); }
 .pr-fill {
   display: inline-flex;
   align-items: center;

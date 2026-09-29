@@ -4,3 +4,4 @@
 - [x] Pair the three hero photos with collection-specific copy, timing, controls, and accessible announcements.
 - [x] Verify three full cycles and stable hero height at 1440 and 390.
 - [x] Resize the home WHY section and verify cards at 1440, 1280, 1024, 768 and 390.
+- [ ] Trace stray text colours and resolve the six WHY-section defects across five widths.
