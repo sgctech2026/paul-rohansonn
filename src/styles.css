@@ -112,11 +112,6 @@
     letter-spacing: 0;
   }
 
-  /* The site's smallest utility labels remain legible, including badges and metadata. */
-  body .text-\[11px\], body .text-\[12px\], body .text-xs {
-    font-size: 13px;
-  }
-
   :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
@@ -125,6 +120,13 @@
   ::selection {
     background: var(--color-gold-deep);
     color: #fff;
+  }
+}
+
+/* Keep utility-scale metadata at the 13px site minimum. */
+@layer utilities {
+  body .text-\[11px\], body .text-\[12px\], body .text-xs {
+    font-size: 13px;
   }
 }
 
