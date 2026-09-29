@@ -1466,7 +1466,7 @@ a:focus-visible > .pr-wordmark {
   height: 48px;
   padding-inline: 28px;
   border-radius: 2px;
-  background: linear-gradient(180deg, var(--color-gold-bright) 0%, var(--color-gold) 45%, var(--color-gold-deep) 100%);
+  background: var(--color-gold);
   color: var(--color-obsidian);
   font-size: 13px;
   font-weight: 500;
@@ -1476,7 +1476,12 @@ a:focus-visible > .pr-wordmark {
 }
 .pr-fill:hover,
 .pr-fill:focus-visible {
-  background: linear-gradient(180deg, var(--color-gold-bright) 0%, var(--color-gold) 65%, var(--color-gold-deep) 100%);
+  background: var(--color-gold-bright);
+}
+.pr-metal-fill,
+.pr-metal-fill:hover,
+.pr-metal-fill:focus-visible {
+  background: linear-gradient(180deg, var(--color-gold-bright) 0%, var(--color-gold) 45%, var(--color-gold-deep) 100%);
 }
 .pr-hero-gold {
   background: linear-gradient(180deg, var(--color-gold-bright) 0%, var(--color-gold) 45%, var(--color-gold-deep) 100%);

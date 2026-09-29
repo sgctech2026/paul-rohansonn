@@ -280,7 +280,7 @@ function Featured() {
             })}
           </div>
           <div className="mt-10">
-            <Link to="/product/$slug" params={{ slug: f.sku }} className="pr-fill">
+            <Link to="/product/$slug" params={{ slug: f.sku }} className="pr-fill pr-metal-fill">
               {f.cta}
               <ArrowRight size={14} className="pr-arrow" aria-hidden />
             </Link>
