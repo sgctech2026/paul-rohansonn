@@ -14,7 +14,7 @@ const DESC =
 
 export const Route = createFileRoute("/collection/")({
   validateSearch: (s: Record<string, unknown>): { collection?: string } =>
-    typeof s.collection === "string" ? { collection: s.collection } : {},
+    typeof s["collection"] === "string" ? { collection: s["collection"] } : {},
   head: () => ({
     meta: [
       { title: TITLE },
