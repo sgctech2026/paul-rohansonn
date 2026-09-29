@@ -269,25 +269,33 @@ function IconCard({ item, centred }: { item: IconItem; centred?: boolean }) {
 function Why() {
   const w = HOME.why;
   return (
-    <section aria-label="Why Paul Rohanson" className="bg-obsidian py-20 lg:py-32">
-      <div className="pr-shell">
-        <div className="pr-container grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-10">
-          <Reveal className="xl:col-span-5">
+    <section aria-label="Why Paul Rohanson" className="pr-why bg-obsidian">
+      <div className="pr-why-container">
+        <div className="pr-why-layout">
+          <Reveal className="min-w-0">
             <p className="pr-eyebrow">{w.eyebrow}</p>
-            <h2 className="pr-lux-h mt-5 text-[26px] leading-[1.15] lg:text-[36px]">
+            <h2 className="pr-lux-h pr-why-heading">
               <span className="block">{w.headingLine1}</span>
               <span className="block">{w.headingLine2}</span>
             </h2>
-            <p className="pr-lux-body mt-6">{w.body}</p>
-            <Link to="/about" className="pr-outline mt-9">
+            <div className="pr-why-rule" aria-hidden="true" />
+            <p className="pr-lux-body pr-why-body">{w.body}</p>
+            <Link to="/about" className="pr-outline pr-why-cta">
               {w.cta}
-              <ArrowRight size={14} className="pr-arrow" aria-hidden />
+              <ArrowRight size={16} className="pr-arrow" aria-hidden />
             </Link>
           </Reveal>
-          <Reveal stagger className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3 xl:col-span-7">
-            {w.cards.map((c) => (
-              <IconCard key={c.title} item={c} />
-            ))}
+          <Reveal stagger className="pr-why-cards min-w-0">
+            {w.cards.map((c) => {
+              const Icon = ICONS[c.icon];
+              return (
+                <div key={c.title} className="pr-card-gold pr-why-card">
+                  <Icon size={40} strokeWidth={1.25} className="pr-why-icon shrink-0" aria-hidden />
+                  <h3 className="pr-why-card-title text-platinum">{c.title}</h3>
+                  <p className="pr-why-card-body text-silver">{c.body}</p>
+                </div>
+              );
+            })}
           </Reveal>
         </div>
       </div>
