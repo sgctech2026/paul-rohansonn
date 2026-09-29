@@ -83,8 +83,8 @@ export function WireImage({
             preserveAspectRatio="none"
             viewBox="0 0 100 100"
           >
-            <line x1="0" y1="0" x2="100" y2="100" stroke="#303030" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
-            <line x1="100" y1="0" x2="0" y2="100" stroke="#303030" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
+            <line x1="0" y1="0" x2="100" y2="100" stroke="#2a231a" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
+            <line x1="100" y1="0" x2="0" y2="100" stroke="#2a231a" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
           </svg>
           <span className="absolute inset-0 flex items-center justify-center px-4 text-center text-[13px] leading-5 text-ash">
             {label}
