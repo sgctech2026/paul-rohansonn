@@ -1,19 +1,18 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingBag, Truck, User, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, Star, Truck, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/context/cart";
 import { cn } from "@/lib/utils";
 import { FOOTER } from "@/content/footer";
 import { IMG } from "@/data/images";
 
-const ANNOUNCEMENT_KEY = "pr_announcement_dismissed";
 
 const NAV = [
-  { label: "Shop", to: "/shop" },
+  { label: "Home", to: "/" },
   { label: "Collection", to: "/collection" },
   { label: "About", to: "/about" },
-  { label: "Heritage", to: "/heritage" },
   { label: "Journal", to: "/journal" },
+  { label: "Support", to: "/contact" },
 ] as const;
 
 function Logo({ className }: { className?: string }) {
@@ -23,14 +22,11 @@ function Logo({ className }: { className?: string }) {
         src={IMG.logo}
         alt=""
         aria-hidden
-        width={36}
-        height={36}
-        className="h-9 w-9 shrink-0 object-contain"
+        width={28}
+        height={28}
+        className="h-7 w-7 shrink-0 object-contain"
       />
-      <span
-        className="font-display text-[11px] font-600 uppercase tracking-[0.16em]"
-        style={{ fontFamily: "Cormorant Garamond, serif" }}
-      >
+      <span className="font-display text-[15px] uppercase tracking-[0.18em] text-platinum">
         Paul Rohanson
       </span>
     </span>
@@ -41,7 +37,6 @@ export function SiteHeader() {
   const { itemCount } = useCart();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
-  const [announceOpen, setAnnounceOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [bumpKey, setBumpKey] = useState(0);
   const [markHover, setMarkHover] = useState(false);
@@ -61,14 +56,6 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (localStorage.getItem(ANNOUNCEMENT_KEY) !== "1") setAnnounceOpen(true);
-  }, []);
-
-  const dismissAnnouncement = () => {
-    setAnnounceOpen(false);
-    localStorage.setItem(ANNOUNCEMENT_KEY, "1");
-  };
 
   useEffect(() => setDrawerOpen(false), [pathname]);
 
@@ -109,36 +96,23 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50">
-      {announceOpen && (
-        <div
-          className="pr-announce"
-          data-collapsed={scrolled ? "true" : undefined}
-        >
-          <div className="relative flex h-8 items-center justify-center px-4 md:h-9 md:px-8">
-            <Link
-              to="/shop"
-              className="pr-announce-link inline-flex items-center gap-2"
-              aria-label="Free insured shipping on orders over ₱7,500.00. Shop now"
-            >
-              <Truck size={14} aria-hidden className="shrink-0 text-white/80" />
-              <span className="pr-announce-text hidden whitespace-nowrap sm:inline">
-                {FOOTER.announcement}
-              </span>
-              <span className="pr-announce-text whitespace-nowrap sm:hidden">
-                Free shipping over ₱7,500.00
-              </span>
-            </Link>
-            <button
-              type="button"
-              aria-label="Dismiss announcement"
-              onClick={dismissAnnouncement}
-              className="pr-announce-x absolute right-4 md:right-5"
-            >
-              <X size={14} />
-            </button>
-          </div>
+      <div className="pr-announce" data-collapsed={scrolled ? "true" : undefined}>
+        <div className="pr-shell flex h-8 items-center justify-between gap-4 text-[11px] tracking-[0.06em] text-silver">
+          <span className="inline-flex items-center gap-2">
+            <Truck size={14} aria-hidden className="shrink-0" />
+            <span className="hidden sm:inline">{FOOTER.announcement}</span>
+            <span className="sm:hidden">Free shipping over ₱7,500</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="hidden sm:inline">Cash on delivery available</span>
+            <span className="inline-flex gap-0.5 text-gold" aria-hidden>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} size={10} fill="currentColor" strokeWidth={0} />
+              ))}
+            </span>
+          </span>
         </div>
-      )}
+      </div>
 
       <div
         className={cn(
@@ -146,7 +120,7 @@ export function SiteHeader() {
           overHero
             ? "border-b border-transparent bg-transparent"
             : scrolled
-              ? "pr-header-rest border-b border-hairline bg-obsidian/92 backdrop-blur-[16px]"
+              ? "pr-header-rest border-b border-hairline bg-obsidian/94 backdrop-blur-[16px]"
               : "pr-header-rest border-b border-hairline bg-obsidian",
         )}
         data-wash={markHover ? "bright" : undefined}
@@ -155,7 +129,7 @@ export function SiteHeader() {
         <div
           className={cn(
             "pr-shell hidden items-center justify-between transition-[height] duration-200 ease-out md:flex",
-            scrolled ? "h-16" : "h-20",
+            "h-[72px]",
           )}
         >
           <Link
@@ -167,16 +141,16 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="pr-nav flex items-center gap-10">
+          <nav aria-label="Main" className="pr-nav flex items-center gap-9">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 data-active={isActive(item.to) ? "true" : undefined}
                 className={cn(
-                  "text-[14px]",
+                  "text-[13px] tracking-[0.1em]",
                   isActive(item.to)
-                    ? "text-pure-white underline decoration-gold decoration-2 underline-offset-[6px]"
+                    ? "text-platinum underline decoration-gold decoration-1 underline-offset-[8px]"
                     : "pr-link text-silver hover:text-platinum",
                 )}
               >
@@ -185,23 +159,23 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 text-silver">
             <Link to="/search" aria-label="Search" className="pr-icon-btn">
-              <Search size={24} />
+              <Search size={18} />
             </Link>
             <Link to="/wishlist" aria-label="Wishlist" className="pr-icon-btn">
-              <Heart size={24} />
+              <Heart size={18} />
             </Link>
             <Link to="/account" aria-label="Account" className="pr-icon-btn">
-              <User size={24} />
+              <User size={18} />
             </Link>
             <Link to="/cart" aria-label={`Cart, ${itemCount} items`} className="pr-icon-btn relative">
-              <ShoppingBag size={24} />
+              <ShoppingBag size={18} />
               {itemCount > 0 && (
                 <span
                   key={`d-${bumpKey}`}
                   className={cn(
-                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-pure-white",
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-obsidian",
                     bumpKey > 0 && "pr-badge-pop",
                   )}
                 >
@@ -237,7 +211,7 @@ export function SiteHeader() {
                 <span
                   key={`m-${bumpKey}`}
                   className={cn(
-                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-pure-white",
+                    "absolute -right-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-gold text-[11px] leading-none text-obsidian",
                     bumpKey > 0 && "pr-badge-pop",
                   )}
                 >
