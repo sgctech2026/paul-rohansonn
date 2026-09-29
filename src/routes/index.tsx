@@ -125,7 +125,7 @@ function Hero() {
         <div className="pr-container w-full">
           <div className="max-w-[480px]">
             <p className="pr-eyebrow">{HOME.hero.eyebrow}</p>
-            <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[52px] lg:text-[64px]">
+            <h1 className="pr-lux-h mt-5 text-[40px] leading-[1.08] md:text-[52px] md:whitespace-nowrap lg:text-[64px]">
               <span className="block text-platinum">{HOME.hero.line1}</span>
               <span className="block text-gold">{HOME.hero.line2}</span>
               <span className="block text-platinum">{HOME.hero.line3}</span>
