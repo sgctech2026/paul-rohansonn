@@ -56,7 +56,7 @@ export const HOME = {
       {
         icon: "shield",
         title: "Premium Materials",
-        body: "Sapphire crystal, surgical-grade steel, and full-grain leather.",
+        body: "Sapphire crystal, surgical-grade steel, and full-grain leather straps.",
       },
       {
         icon: "star",
