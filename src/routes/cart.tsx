@@ -3,7 +3,7 @@ import { ShoppingBag } from "lucide-react";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage } from "@/components/wire";
 import { PRODUCT_PHOTO } from "@/data/images";
-import { formatPHP, useCart } from "@/context/cart";
+import { formatPHP, formatTotal, useCart } from "@/context/cart";
 import { PRODUCTS } from "@/data/products";
 import { CHECKOUT_FLOW } from "@/content/checkout";
 
@@ -168,7 +168,7 @@ function Page() {
                 <dl className="mt-6 space-y-3 text-[14px] leading-6">
                   <div className="flex justify-between">
                     <dt className="text-silver">Subtotal</dt>
-                    <dd className="text-platinum">{formatPHP(subtotal)}</dd>
+                    <dd className="text-platinum">{formatTotal(subtotal, items)}</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-silver">Shipping</dt>
@@ -179,7 +179,7 @@ function Page() {
                   </p>
                   <div className="flex justify-between border-t border-hairline pt-4">
                     <dt className="text-[16px] text-pure-white">Estimated total</dt>
-                    <dd className="text-[16px] text-pure-white">{formatPHP(total)}</dd>
+                    <dd className="text-[16px] text-pure-white">{formatTotal(total, items)}</dd>
                   </div>
                 </dl>
 
@@ -211,7 +211,7 @@ function Page() {
         <div className="pr-shell flex h-[72px] items-center justify-between">
           <div>
             <p className="text-[13px] leading-5 text-silver">Estimated total</p>
-            <p className="text-[16px] leading-6 text-pure-white">{formatPHP(total)}</p>
+            <p className="text-[16px] leading-6 text-pure-white">{formatTotal(total, items)}</p>
           </div>
           <Link to="/checkout" className="pr-btn pr-btn-primary flex h-12 items-center justify-center px-8">
             {CART.checkout}

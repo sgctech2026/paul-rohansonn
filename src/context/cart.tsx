@@ -39,6 +39,13 @@ export function formatPHP(value: number | null | undefined) {
   return `₱${value.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+export const TOTAL_ON_REQUEST = "Total on request";
+
+/** Subtotals/totals read "Total on request" while any line has no price. */
+export function formatTotal(value: number, items: { price: number | null }[]) {
+  return items.some((i) => i.price === null) ? TOTAL_ON_REQUEST : formatPHP(value);
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 

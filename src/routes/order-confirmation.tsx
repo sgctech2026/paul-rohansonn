@@ -2,7 +2,7 @@ import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
 import { WireImage } from "@/components/wire";
 import { PRODUCT_PHOTO, PACKAGING_BOX } from "@/data/images";
-import { formatPHP, type CartItem } from "@/context/cart";
+import { formatPHP, formatTotal, type CartItem } from "@/context/cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
 
 const CONFIRMATION = CHECKOUT_FLOW.confirmation;
@@ -116,7 +116,7 @@ function Page() {
             <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
               <div className="flex justify-between">
                 <dt className="text-silver">Subtotal</dt>
-                <dd className="text-platinum">{formatPHP(subtotal)}</dd>
+                <dd className="text-platinum">{formatTotal(subtotal, (order?.items ?? []))}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-silver">Shipping</dt>
@@ -124,7 +124,7 @@ function Page() {
               </div>
               <div className="flex justify-between border-t border-hairline pt-4">
                 <dt className="text-[16px] text-pure-white">Total</dt>
-                <dd className="text-[16px] text-pure-white">{formatPHP(total)}</dd>
+                <dd className="text-[16px] text-pure-white">{formatTotal(total, (order?.items ?? []))}</dd>
               </div>
             </dl>
           </div>

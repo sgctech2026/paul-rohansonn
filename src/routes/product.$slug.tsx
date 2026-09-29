@@ -15,7 +15,7 @@ import {
 import { WireImage, WireText } from "@/components/wire";
 import { ProductCard } from "@/components/ProductCard";
 import { cn } from "@/lib/utils";
-import { formatPHP, useCart } from "@/context/cart";
+import { formatPHP, formatTotal, useCart } from "@/context/cart";
 import { useWishlist } from "@/context/wishlist";
 import { PRODUCTS, type Product } from "@/data/products";
 import { PRODUCT } from "@/content/product";
@@ -902,7 +902,7 @@ function CartDrawer({ onClose }: { onClose: () => void }) {
         <div className="border-t border-hairline p-5">
           <div className="flex items-center justify-between">
             <span className="text-caption text-silver">Subtotal</span>
-            <span className="text-body text-platinum">{formatPHP(subtotal)}</span>
+            <span className="text-body text-platinum">{formatTotal(subtotal, items)}</span>
           </div>
           <div className="mt-5 flex flex-col gap-3">
             <Link to="/cart" onClick={onClose} className="pr-btn pr-btn-secondary w-full">
