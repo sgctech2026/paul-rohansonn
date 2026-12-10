@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
-import { WireImage } from "@/components/wire";
-import { PRODUCT_PHOTO } from "@/data/images";
+import { Lock } from "lucide-react";
+import { OrderThumb } from "@/components/OrderThumb";
+import { Ambient } from "@/components/showroom";
+import { DEFAULT_TINT, tintVars } from "@/data/tints";
 import { formatPHP, useCart, type CartItem } from "@/context/cart";
 import { shippingFor } from "./cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
@@ -63,14 +65,16 @@ const REQUIRED: { name: string; label: string }[] = [
 
 function SectionHeading({ n, title, helper }: { n: number; title: string; helper: string }) {
   return (
-    <div>
-      <div className="flex items-center gap-4">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gunmetal text-[13px] text-silver">
-          {n}
-        </span>
-        <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{title}</h2>
+    <div className="flex items-start gap-4">
+      <span className="co-num" aria-hidden="true">
+        {String(n).padStart(2, "0")}
+      </span>
+      <div>
+        <h2 className="font-display text-[20px] font-700 uppercase tracking-[0.04em] text-pure-white">
+          {title}
+        </h2>
+        <p className="mt-1.5 text-[13.5px] leading-6 text-silver">{helper}</p>
       </div>
-      <p className="mt-3 text-[13px] leading-5 text-silver">{helper}</p>
     </div>
   );
 }
@@ -84,17 +88,25 @@ function Field({
   name: string;
   label: string;
   error?: string | undefined;
-  children: (props: { id: string; "aria-invalid": boolean; "aria-describedby"?: string | undefined }) => React.ReactNode;
+  children: (props: {
+    id: string;
+    "aria-invalid": boolean;
+    "aria-describedby"?: string | undefined;
+  }) => React.ReactNode;
 }) {
   const id = `f-${name}`;
   return (
     <div>
-      <label htmlFor={id} className="block text-[13px] leading-5 text-silver">
+      <label htmlFor={id} className="ct-label">
         {label}
       </label>
-      {children({ id, "aria-invalid": Boolean(error), "aria-describedby": error ? `${id}-error` : undefined })}
+      {children({
+        id,
+        "aria-invalid": Boolean(error),
+        "aria-describedby": error ? `${id}-error` : undefined,
+      })}
       {error ? (
-        <p id={`${id}-error`} className="mt-2 text-[13px] leading-5 text-error">
+        <p id={`${id}-error`} className="ct-error">
           {error}
         </p>
       ) : null}
@@ -103,9 +115,7 @@ function Field({
 }
 
 function inputClass(error?: boolean) {
-  return `h-12 w-full border-0 border-b bg-transparent text-[14px] text-platinum placeholder:text-ash focus:outline-none ${
-    error ? "border-error" : "border-gunmetal focus:border-electric-purple"
-  }`;
+  return error ? "co-input co-input-error" : "co-input";
 }
 
 function RadioRow({
@@ -126,30 +136,21 @@ function RadioRow({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={`border ${checked ? "border-electric-purple" : "border-gunmetal"}`} style={{ borderRadius: 2 }}>
-      <label className="flex min-h-[72px] cursor-pointer items-center gap-4 p-6">
-        <input
-          type="radio"
-          name={name}
-          checked={checked}
-          onChange={onSelect}
-          className="sr-only"
-        />
-        <span
-          aria-hidden="true"
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-            checked ? "border-electric-purple" : "border-gunmetal"
-          }`}
-        >
-          {checked ? <span className="h-2.5 w-2.5 rounded-full bg-electric-purple" /> : null}
-        </span>
+    <div className="co-option" data-on={checked ? "true" : undefined}>
+      <label className="flex min-h-[72px] cursor-pointer items-center gap-4 px-5 py-5 md:px-6">
+        <input type="radio" name={name} checked={checked} onChange={onSelect} className="sr-only" />
+        <span aria-hidden="true" className="co-radio" />
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] leading-6 text-platinum">{title}</span>
-          {subtext ? <span className="block text-[13px] leading-5 text-ash">{subtext}</span> : null}
+          <span className="block text-[15px] text-pure-white">{title}</span>
+          {subtext ? (
+            <span className="mt-0.5 block text-[13px] leading-5 text-silver">{subtext}</span>
+          ) : null}
         </span>
-        {price ? <span className="text-[14px] leading-6 text-platinum">{price}</span> : null}
+        {price ? <span className="font-display text-[15px] text-pure-white">{price}</span> : null}
       </label>
-      {checked && children ? <div className="border-t border-hairline p-6">{children}</div> : null}
+      {checked && children ? (
+        <div className="border-t border-white/[0.08] px-5 py-6 md:px-6">{children}</div>
+      ) : null}
     </div>
   );
 }
@@ -158,16 +159,20 @@ function SummaryItems({ items }: { items: CartItem[] }) {
   return (
     <ul className="space-y-4">
       {items.map((item) => (
-        <li key={item.id} className="flex items-start gap-4">
-          <div className="w-16 shrink-0">
-            <WireImage ratio="1:1" fill label={item.name} src={PRODUCT_PHOTO[item.id]} />
-          </div>
+        <li key={item.id} className="flex items-center gap-4">
+          <span className="relative">
+            <OrderThumb item={item} size={60} />
+            <span className="co-qty">{item.qty}</span>
+          </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] leading-6 text-platinum">{item.name}</p>
-            <p className="text-[13px] leading-5 text-ash">{item.variant}</p>
-            <p className="text-[13px] leading-5 text-silver">×{item.qty}</p>
+            <p className="font-display text-[14px] uppercase tracking-[0.03em] text-pure-white">
+              {item.name}
+            </p>
+            <p className="mt-0.5 text-[12.5px] text-silver">{item.variant}</p>
           </div>
-          <p className="text-[14px] leading-6 text-platinum">{formatPHP(item.price === null ? null : item.price * item.qty)}</p>
+          <p className="text-[14px] text-platinum">
+            {formatPHP(item.price === null ? null : item.price * item.qty)}
+          </p>
         </li>
       ))}
     </ul>
@@ -185,11 +190,13 @@ function Page() {
   const [payment, setPayment] = useState<"cod" | "card" | "gcash" | "bank">("cod");
   const [summaryOpen, setSummaryOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  // set once the order is placed, so emptying the cart doesn't bounce back to /cart
+  const placed = useRef(false);
 
   useEffect(() => setHydrated(true), []);
 
   useEffect(() => {
-    if (hydrated && itemCount === 0) navigate({ to: "/cart" });
+    if (hydrated && itemCount === 0 && !placed.current) navigate({ to: "/cart" });
   }, [hydrated, itemCount, navigate]);
 
   const shipping = delivery === "express" ? 300 : shippingFor(subtotal);
@@ -267,8 +274,8 @@ function Page() {
         province: `${values["province"] ?? ""} ${values["postal"] ?? ""}`.trim(),
       },
     };
-    clearCart();
-    navigate({ to: "/order-confirmation", state: { order } as never });
+    placed.current = true;
+    void navigate({ to: "/order-confirmation", state: { order } as never }).then(() => clearCart());
   }
 
   if (itemCount === 0) {
@@ -281,9 +288,11 @@ function Page() {
   }
 
   const summaryCard = (
-    <div className="border border-hairline bg-rich-black p-8">
+    <div className="sr-panel pv-glow-card relative p-6 md:p-8">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-[18px] leading-7 text-pure-white">Order summary</h2>
+        <h2 className="font-display text-[18px] font-700 uppercase tracking-[0.04em] text-pure-white">
+          Order summary
+        </h2>
         <span className="text-[13px] leading-5 text-silver">
           {itemCount} {itemCount === 1 ? "item" : "items"}
         </span>
@@ -291,7 +300,7 @@ function Page() {
       <div className="mt-6">
         <SummaryItems items={items} />
       </div>
-      <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
+      <dl className="mt-6 space-y-3 border-t border-white/[0.08] pt-6 text-[14px] leading-6">
         <div className="flex justify-between">
           <dt className="text-silver">Subtotal</dt>
           <dd className="text-platinum">{formatPHP(subtotal)}</dd>
@@ -306,16 +315,20 @@ function Page() {
             <dd className="text-platinum">{formatPHP(codFee)}</dd>
           </div>
         ) : null}
-        <div className="flex justify-between border-t border-hairline pt-4">
-          <dt className="text-[16px] text-pure-white">Total</dt>
-          <dd className="text-[16px] text-pure-white">{formatPHP(total)}</dd>
+        <div className="flex items-baseline justify-between border-t border-white/[0.08] pt-4">
+          <dt className="text-[12px] uppercase tracking-[0.16em] text-platinum">Total</dt>
+          <dd className="font-display text-[24px] text-pure-white">{formatPHP(total)}</dd>
         </div>
       </dl>
+      <p className="mt-5 flex items-center gap-2 text-[12px] text-ash">
+        <Lock size={13} aria-hidden="true" /> Details are sent securely.
+      </p>
     </div>
   );
 
   const addressBlock = (prefix: "" | "b") => {
-    const n = (base: string) => (prefix ? prefix + base.charAt(0).toUpperCase() + base.slice(1) : base);
+    const n = (base: string) =>
+      prefix ? prefix + base.charAt(0).toUpperCase() + base.slice(1) : base;
     return (
       <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
         <Field name={n("firstName")} label="First name" error={errors[n("firstName")]}>
@@ -417,235 +430,257 @@ function Page() {
   return (
     <>
       <CheckoutProgress current="checkout" />
-      <div className="pr-shell py-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="mb-8 lg:hidden">
-              <button
-                type="button"
-                onClick={() => setSummaryOpen((o) => !o)}
-                aria-expanded={summaryOpen}
-                className="flex w-full items-center justify-between border border-hairline bg-rich-black px-6 py-4"
-              >
-                <span className="text-[14px] text-platinum">Order summary</span>
-                <span className="text-[14px] text-pure-white">{formatPHP(total)}</span>
-              </button>
-              {summaryOpen ? <div className="mt-4">{summaryCard}</div> : null}
-            </div>
+      <div className="relative isolate" style={tintVars(DEFAULT_TINT)}>
+        <Ambient tint={DEFAULT_TINT} className="-z-10 opacity-60" />
+        <div className="pr-shell py-10 lg:py-14">
+          <div className="pr-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <div className="mb-8 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => setSummaryOpen((o) => !o)}
+                  aria-expanded={summaryOpen}
+                  className="flex w-full items-center justify-between rounded-[18px] border border-white/[0.1] bg-white/[0.03] px-5 py-4"
+                >
+                  <span className="text-[13px] uppercase tracking-[0.12em] text-platinum">
+                    Order summary {summaryOpen ? "−" : "+"}
+                  </span>
+                  <span className="text-[14px] text-pure-white">{formatPHP(total)}</span>
+                </button>
+                {summaryOpen ? <div className="mt-4">{summaryCard}</div> : null}
+              </div>
 
-            <h1 className="text-[32px] leading-10 text-pure-white pr-heading">{CO.heading}</h1>
+              <p className="pv-ref">
+                <span aria-hidden="true" className="pv-ref-rule" />
+                <Lock size={12} aria-hidden="true" /> Secure checkout
+              </p>
+              <h1 className="pv-title mt-4 text-[44px] md:text-[60px]">
+                <span data-accent="true">{CO.heading}</span>
+              </h1>
 
-            <form ref={formRef} onSubmit={submit} noValidate className="mt-8">
-              <section className="border-b border-hairline pb-12">
-                <SectionHeading n={1} title={CO.sections.contact} helper={CO.helpers.contact} />
-                <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
-                  <Field name="email" label="Email address" error={errors["email"]}>
-                    {(p) => (
-                      <input
-                        {...p}
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        className={inputClass(Boolean(errors["email"]))}
-                        placeholder="you@example.com"
-                        value={values["email"] ?? ""}
-                        onChange={(e) => set("email", e.target.value)}
-                      />
-                    )}
-                  </Field>
-                  <Field name="mobile" label="Mobile number" error={errors["mobile"]}>
-                    {(p) => (
-                      <input
-                        {...p}
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        className={inputClass(Boolean(errors["mobile"]))}
-                        placeholder="+63 9XX XXX XXXX"
-                        value={values["mobile"] ?? ""}
-                        onChange={(e) => set("mobile", e.target.value)}
-                      />
-                    )}
-                  </Field>
-                </div>
-                <label className="mt-6 flex items-center gap-3 text-[14px] leading-6 text-silver">
-                  <input type="checkbox" className="h-4 w-4 accent-[var(--color-electric-purple)]" />
-                  Email me about new releases
-                </label>
-              </section>
-
-              <section className="border-b border-hairline py-12">
-                <SectionHeading n={2} title={CO.sections.shipping} helper={CO.helpers.shipping} />
-                {addressBlock("")}
-                <div className="mt-8">
-                  <label htmlFor="f-notes" className="block text-[13px] leading-5 text-silver">
-                    Delivery notes (optional)
-                  </label>
-                  <textarea
-                    id="f-notes"
-                    rows={3}
-                    className="w-full border-0 border-b border-gunmetal bg-transparent py-3 text-[14px] text-platinum placeholder:text-ash focus:border-electric-purple focus:outline-none"
-                    placeholder="Gate code, landmark, preferred delivery time"
-                    value={values["notes"] ?? ""}
-                    onChange={(e) => set("notes", e.target.value)}
-                  />
-                </div>
-                <label className="mt-6 flex items-center gap-3 text-[14px] leading-6 text-silver">
-                  <input
-                    type="checkbox"
-                    checked={sameBilling}
-                    onChange={(e) => setSameBilling(e.target.checked)}
-                    className="h-4 w-4 accent-[var(--color-electric-purple)]"
-                  />
-                  Billing address is the same as shipping
-                </label>
-                {!sameBilling ? (
-                  <div className="pr-reveal mt-8 border-t border-hairline pt-8">
-                    <h3 className="text-[14px] leading-6 text-platinum">Billing address</h3>
-                    {addressBlock("b")}
+              <form ref={formRef} onSubmit={submit} noValidate className="mt-10">
+                <section className="border-b border-white/[0.08] pb-12">
+                  <SectionHeading n={1} title={CO.sections.contact} helper={CO.helpers.contact} />
+                  <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
+                    <Field name="email" label="Email address" error={errors["email"]}>
+                      {(p) => (
+                        <input
+                          {...p}
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          className={inputClass(Boolean(errors["email"]))}
+                          placeholder="you@example.com"
+                          value={values["email"] ?? ""}
+                          onChange={(e) => set("email", e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <Field name="mobile" label="Mobile number" error={errors["mobile"]}>
+                      {(p) => (
+                        <input
+                          {...p}
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          className={inputClass(Boolean(errors["mobile"]))}
+                          placeholder="+63 9XX XXX XXXX"
+                          value={values["mobile"] ?? ""}
+                          onChange={(e) => set("mobile", e.target.value)}
+                        />
+                      )}
+                    </Field>
                   </div>
-                ) : null}
-              </section>
+                  <label className="mt-6 flex items-center gap-3 text-[14px] leading-6 text-silver">
+                    <input type="checkbox" className="co-check" />
+                    Email me about new releases
+                  </label>
+                </section>
 
-              <section className="border-b border-hairline py-12">
-                <SectionHeading n={3} title={CO.sections.delivery} helper={CO.helpers.delivery} />
-                <div className="mt-8 space-y-4">
-                  <RadioRow
-                    name="delivery"
-                    checked={delivery === "standard"}
-                    onSelect={() => setDelivery("standard")}
-                    title="Standard delivery"
-                    subtext="3–5 business days"
-                    price="Free"
-                  />
-                  <RadioRow
-                    name="delivery"
-                    checked={delivery === "express"}
-                    onSelect={() => setDelivery("express")}
-                    title="Express delivery"
-                    subtext="1–2 business days"
-                    price="₱300.00"
-                  />
-                </div>
-              </section>
+                <section className="border-b border-white/[0.08] py-12">
+                  <SectionHeading n={2} title={CO.sections.shipping} helper={CO.helpers.shipping} />
+                  {addressBlock("")}
+                  <div className="mt-8">
+                    <label htmlFor="f-notes" className="ct-label">
+                      Delivery notes (optional)
+                    </label>
+                    <textarea
+                      id="f-notes"
+                      rows={3}
+                      className="co-input co-textarea"
+                      placeholder="Gate code, landmark, preferred delivery time"
+                      value={values["notes"] ?? ""}
+                      onChange={(e) => set("notes", e.target.value)}
+                    />
+                  </div>
+                  <label className="mt-6 flex items-center gap-3 text-[14px] leading-6 text-silver">
+                    <input
+                      type="checkbox"
+                      checked={sameBilling}
+                      onChange={(e) => setSameBilling(e.target.checked)}
+                      className="co-check"
+                    />
+                    Billing address is the same as shipping
+                  </label>
+                  {!sameBilling ? (
+                    <div className="pr-reveal mt-8 border-t border-white/[0.08] pt-8">
+                      <h3 className="font-display text-[15px] uppercase tracking-[0.04em] text-pure-white">
+                        Billing address
+                      </h3>
+                      {addressBlock("b")}
+                    </div>
+                  ) : null}
+                </section>
 
-              <section className="py-12">
-                <SectionHeading n={4} title={CO.sections.payment} helper={CO.helpers.payment} />
-                <div className="mt-8 space-y-4">
-                  <RadioRow
-                    name="payment"
-                    checked={payment === "cod"}
-                    onSelect={() => setPayment("cod")}
-                    title="Cash on delivery"
-                    subtext={CO.paymentSubtexts.cod}
-                  />
-                  <RadioRow
-                    name="payment"
-                    checked={payment === "card"}
-                    onSelect={() => setPayment("card")}
-                    title="Credit or debit card"
-                    subtext={CO.paymentSubtexts.card}
-                  >
-                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-                      <div className="sm:col-span-2">
-                        <Field name="cardNumber" label="Card number" error={errors["cardNumber"]}>
+                <section className="border-b border-white/[0.08] py-12">
+                  <SectionHeading n={3} title={CO.sections.delivery} helper={CO.helpers.delivery} />
+                  <div className="mt-8 space-y-4">
+                    <RadioRow
+                      name="delivery"
+                      checked={delivery === "standard"}
+                      onSelect={() => setDelivery("standard")}
+                      title="Standard delivery"
+                      subtext="3–5 business days"
+                      price="Free"
+                    />
+                    <RadioRow
+                      name="delivery"
+                      checked={delivery === "express"}
+                      onSelect={() => setDelivery("express")}
+                      title="Express delivery"
+                      subtext="1–2 business days"
+                      price="₱300.00"
+                    />
+                  </div>
+                </section>
+
+                <section className="py-12">
+                  <SectionHeading n={4} title={CO.sections.payment} helper={CO.helpers.payment} />
+                  <div className="mt-8 space-y-4">
+                    <RadioRow
+                      name="payment"
+                      checked={payment === "cod"}
+                      onSelect={() => setPayment("cod")}
+                      title="Cash on delivery"
+                      subtext={CO.paymentSubtexts.cod}
+                    />
+                    <RadioRow
+                      name="payment"
+                      checked={payment === "card"}
+                      onSelect={() => setPayment("card")}
+                      title="Credit or debit card"
+                      subtext={CO.paymentSubtexts.card}
+                    >
+                      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                        <div className="sm:col-span-2">
+                          <Field name="cardNumber" label="Card number" error={errors["cardNumber"]}>
+                            {(p) => (
+                              <div className="flex items-center gap-3">
+                                <input
+                                  {...p}
+                                  inputMode="numeric"
+                                  autoComplete="cc-number"
+                                  className={inputClass(Boolean(errors["cardNumber"]))}
+                                  placeholder="0000 0000 0000 0000"
+                                  value={values["cardNumber"] ?? ""}
+                                  onChange={(e) => set("cardNumber", e.target.value)}
+                                />
+                              </div>
+                            )}
+                          </Field>
+                        </div>
+                        <div className="sm:col-span-2">
+                          <Field name="cardName" label="Name on card" error={errors["cardName"]}>
+                            {(p) => (
+                              <input
+                                {...p}
+                                autoComplete="cc-name"
+                                className={inputClass(Boolean(errors["cardName"]))}
+                                placeholder="Juan Dela Cruz"
+                                value={values["cardName"] ?? ""}
+                                onChange={(e) => set("cardName", e.target.value)}
+                              />
+                            )}
+                          </Field>
+                        </div>
+                        <Field
+                          name="cardExpiry"
+                          label="Expiry (MM/YY)"
+                          error={errors["cardExpiry"]}
+                        >
+                          {(p) => (
+                            <input
+                              {...p}
+                              inputMode="numeric"
+                              autoComplete="cc-exp"
+                              className={inputClass(Boolean(errors["cardExpiry"]))}
+                              placeholder="MM/YY"
+                              value={values["cardExpiry"] ?? ""}
+                              onChange={(e) => set("cardExpiry", e.target.value)}
+                            />
+                          )}
+                        </Field>
+                        <Field name="cardCvc" label="CVC" error={errors["cardCvc"]}>
                           {(p) => (
                             <div className="flex items-center gap-3">
                               <input
                                 {...p}
                                 inputMode="numeric"
-                                autoComplete="cc-number"
-                                className={inputClass(Boolean(errors["cardNumber"]))}
-                                placeholder="0000 0000 0000 0000"
-                                value={values["cardNumber"] ?? ""}
-                                onChange={(e) => set("cardNumber", e.target.value)}
+                                autoComplete="cc-csc"
+                                className={inputClass(Boolean(errors["cardCvc"]))}
+                                placeholder="123"
+                                value={values["cardCvc"] ?? ""}
+                                onChange={(e) => set("cardCvc", e.target.value)}
                               />
-                              <span aria-hidden="true" className="h-4 w-4 shrink-0 border border-gunmetal" />
                             </div>
                           )}
                         </Field>
                       </div>
-                      <div className="sm:col-span-2">
-                        <Field name="cardName" label="Name on card" error={errors["cardName"]}>
-                          {(p) => (
-                            <input
-                              {...p}
-                              autoComplete="cc-name"
-                              className={inputClass(Boolean(errors["cardName"]))}
-                              placeholder="Juan Dela Cruz"
-                              value={values["cardName"] ?? ""}
-                              onChange={(e) => set("cardName", e.target.value)}
-                            />
-                          )}
-                        </Field>
-                      </div>
-                      <Field name="cardExpiry" label="Expiry (MM/YY)" error={errors["cardExpiry"]}>
-                        {(p) => (
-                          <input
-                            {...p}
-                            inputMode="numeric"
-                            autoComplete="cc-exp"
-                            className={inputClass(Boolean(errors["cardExpiry"]))}
-                            placeholder="MM/YY"
-                            value={values["cardExpiry"] ?? ""}
-                            onChange={(e) => set("cardExpiry", e.target.value)}
-                          />
-                        )}
-                      </Field>
-                      <Field name="cardCvc" label="CVC" error={errors["cardCvc"]}>
-                        {(p) => (
-                          <div className="flex items-center gap-3">
-                            <input
-                              {...p}
-                              inputMode="numeric"
-                              autoComplete="cc-csc"
-                              className={inputClass(Boolean(errors["cardCvc"]))}
-                              placeholder="123"
-                              value={values["cardCvc"] ?? ""}
-                              onChange={(e) => set("cardCvc", e.target.value)}
-                            />
-                            <span aria-hidden="true" className="h-4 w-4 shrink-0 border border-gunmetal" />
-                          </div>
-                        )}
-                      </Field>
-                    </div>
-                  </RadioRow>
-                  <RadioRow
-                    name="payment"
-                    checked={payment === "gcash"}
-                    onSelect={() => setPayment("gcash")}
-                    title="GCash"
-                    subtext={CO.paymentSubtexts.gcash}
-                  >
-                    <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.gcash}</p>
-                  </RadioRow>
-                  <RadioRow
-                    name="payment"
-                    checked={payment === "bank"}
-                    onSelect={() => setPayment("bank")}
-                    title="Bank transfer"
-                    subtext={CO.paymentSubtexts.bank}
-                  >
-                    <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.bank}</p>
-                  </RadioRow>
-                </div>
-              </section>
+                    </RadioRow>
+                    <RadioRow
+                      name="payment"
+                      checked={payment === "gcash"}
+                      onSelect={() => setPayment("gcash")}
+                      title="GCash"
+                      subtext={CO.paymentSubtexts.gcash}
+                    >
+                      <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.gcash}</p>
+                    </RadioRow>
+                    <RadioRow
+                      name="payment"
+                      checked={payment === "bank"}
+                      onSelect={() => setPayment("bank")}
+                      title="Bank transfer"
+                      subtext={CO.paymentSubtexts.bank}
+                    >
+                      <p className="text-[13px] leading-5 text-silver">{CO.paymentDetails.bank}</p>
+                    </RadioRow>
+                  </div>
+                </section>
 
-              <button type="submit" className="pr-btn pr-btn-primary flex h-14 w-full items-center justify-center">
-                {CO.placeOrder}
-              </button>
-              <p className="mt-4 text-[13px] leading-5 text-ash">
-                {CO.terms.before}
-                <Link to="/warranty-service" className="text-electric-purple underline underline-offset-4">
-                  {CO.terms.link}
-                </Link>
-                {CO.terms.after}
-              </p>
-            </form>
-          </div>
+                <button
+                  type="submit"
+                  className="sr-btn pv-shine h-14 w-full justify-center text-[13px]"
+                >
+                  <Lock size={14} aria-hidden="true" />
+                  {CO.placeOrder}
+                </button>
+                <p className="mt-4 text-center text-[12.5px] leading-5 text-ash">
+                  {CO.terms.before}
+                  <Link
+                    to="/warranty-service"
+                    className="text-platinum underline underline-offset-4 hover:text-[rgb(var(--lx))]"
+                  >
+                    {CO.terms.link}
+                  </Link>
+                  {CO.terms.after}
+                </p>
+              </form>
+            </div>
 
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="lg:sticky lg:top-[120px]">{summaryCard}</div>
+            <div className="hidden lg:col-span-5 lg:block">
+              <div className="lg:sticky lg:top-[120px]">{summaryCard}</div>
+            </div>
           </div>
         </div>
       </div>

@@ -20,6 +20,8 @@ export type FooterContent = {
   // stand-in destinations (/contact) until dedicated pages exist.
   bottomLinks: FooterLink[];
   announcement: string;
+  /** Short lines for the looping ticker at the top of every page. */
+  ticker: string[];
 };
 
 // Stand-in destinations pending their own routes: Terms of sale, Privacy policy,
@@ -52,7 +54,6 @@ export const FOOTER: FooterContent = {
         { label: "Our story", href: "/about" },
         { label: "Heritage", href: "/heritage" },
         { label: "Craftsmanship", href: "/about" },
-        { label: "Journal", href: "/journal" },
       ],
     },
     {
@@ -75,10 +76,14 @@ export const FOOTER: FooterContent = {
       ],
     },
   ],
+  /**
+   * Official profiles. Leave href as "#" until a profile exists: those entries
+   * are hidden everywhere (footer and contact page) rather than shown as dead links.
+   */
   social: [
     { label: "Instagram", href: "#" },
     { label: "YouTube", href: "#" },
-    { label: "Facebook", href: "#" },
+    { label: "Facebook", href: "https://www.facebook.com/paulrohansonwatches" },
     { label: "X", href: "#" },
   ],
   copyright: "© 2026 Paul Rohanson. All rights reserved.",
@@ -90,4 +95,14 @@ export const FOOTER: FooterContent = {
     { label: "Accessibility", href: "/contact" },
   ],
   announcement: "Free insured shipping on orders over ₱7,500.00.",
+  // each line repeats something the site already states (product data,
+  // warranty section, FAQ, cart)
+  ticker: [
+    "Japanese automatic movement",
+    "Sapphire crystal",
+    "Two-year warranty",
+    "Insured delivery, signed on arrival",
+    "Cash on delivery available",
+    "14-day returns",
+  ],
 };

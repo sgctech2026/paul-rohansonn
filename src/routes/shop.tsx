@@ -1,10 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronDown, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { ShopReel } from "@/components/ShopReel";
+import { ShopHero } from "@/components/ShopHero";
+import { useMemo, useState, type ReactNode } from "react";
+import { Check, ChevronRight, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SHOP } from "@/content/shop";
-import { ProductCard } from "@/components/ProductCard";
+import { Ambient, ShowroomCard } from "@/components/showroom";
+import { COLLECTIONS_CONTENT } from "@/content/collections";
 import { cn } from "@/lib/utils";
-import { COLLECTIONS, FINISHES, MOVEMENTS, PRODUCTS, STRAPS } from "@/data/products";
+import { COLLECTIONS, FINISHES, PRODUCTS } from "@/data/products";
+import { DEFAULT_TINT, FINISH_SWATCH, tintFor, tintVars } from "@/data/tints";
 
 type SortKey = "featured" | "newest" | "name";
 
@@ -27,6 +32,8 @@ type ShopSearch = {
 
 const PAGE_SIZE = 9;
 
+const HAS_LIMITED = PRODUCTS.some((p) => p.limited);
+
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>): ShopSearch => {
     const str = (v: unknown) => (typeof v === "string" && v.length > 0 ? v : undefined);
@@ -34,16 +41,16 @@ export const Route = createFileRoute("/shop")({
       const n = Number(v);
       return Number.isFinite(n) ? n : undefined;
     };
-    const sort = str(search['sort']) as SortKey | undefined;
+    const sort = str(search["sort"]) as SortKey | undefined;
     return {
-      collection: str(search['collection']),
-      collections: str(search['collections']),
-      finish: str(search['finish']),
-      movement: str(search['movement']),
-      strap: str(search['strap']),
-      availability: str(search['availability']),
+      collection: str(search["collection"]),
+      collections: str(search["collections"]),
+      finish: str(search["finish"]),
+      movement: str(search["movement"]),
+      strap: str(search["strap"]),
+      availability: str(search["availability"]),
       sort: SORTS.some((s) => s.key === sort) ? sort : undefined,
-      shown: num(search['shown']),
+      shown: num(search["shown"]),
     };
   },
   head: () => ({
@@ -67,13 +74,18 @@ export const Route = createFileRoute("/shop")({
   component: ShopPage,
 });
 
+/** Filter options come from the watches themselves, so a filter appears once it can narrow. */
+const MOVEMENT_OPTIONS = [...new Set(PRODUCTS.map((p) => p.movement))];
+const STRAP_OPTIONS = [...new Set(PRODUCTS.map((p) => p.strap))];
+const SHOW_AVAILABILITY = PRODUCTS.some((p) => !p.inStock) || PRODUCTS.some((p) => p.limited);
+
 const listOf = (v?: string) => (v ? v.split(",").filter(Boolean) : []);
 const toParam = (arr: string[]) => (arr.length ? arr.join(",") : undefined);
 
 function ShopPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/shop" });
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const setSearch = (patch: Partial<ShopSearch>) => {
     navigate({
@@ -83,11 +95,11 @@ function ShopPage() {
   };
 
   const activeCollection = search.collection ?? "all";
-  const collections = listOf(search['collections']);
-  const finishes = listOf(search['finish']);
-  const movements = listOf(search['movement']);
-  const straps = listOf(search['strap']);
-  const availability = listOf(search['availability']);
+  const collections = listOf(search["collections"]);
+  const finishes = listOf(search["finish"]);
+  const movements = listOf(search["movement"]);
+  const straps = listOf(search["strap"]);
+  const availability = listOf(search["availability"]);
   const sort: SortKey = search.sort ?? "featured";
 
   const activeFilterCount =
@@ -118,6 +130,12 @@ function ShopPage() {
   const shown = Math.min(search.shown ?? PAGE_SIZE, filtered.length);
   const visible = filtered.slice(0, shown);
 
+  /** Visible products grouped by collection, in the site-wide collection order. */
+  const groups = COLLECTIONS.map((c) => ({
+    ...c,
+    products: visible.filter((p) => p.collectionSlug === c.slug),
+  })).filter((g) => g.products.length > 0);
+
   const clearAll = () =>
     navigate({
       search: (prev) => ({ collection: prev.collection, sort: prev.sort }),
@@ -125,485 +143,384 @@ function ShopPage() {
     });
 
   const toggle = (key: keyof ShopSearch, current: string[], value: string) => {
-    const next = current.includes(value)
-      ? current.filter((v) => v !== value)
-      : [...current, value];
+    const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
     setSearch({ [key]: toParam(next) } as Partial<ShopSearch>);
   };
 
-  const filterGroups = (
-    <FilterGroups
-      collections={collections}
-      finishes={finishes}
-      movements={movements}
-      straps={straps}
-      availability={availability}
-      onToggle={toggle}
-    />
-  );
+  const collectionName = COLLECTIONS.find((c) => c.slug === activeCollection)?.name ?? "All";
+
+  /** Every active filter as a removable chip for the toolbar. */
+  const activeChips: { key: string; label: string; clear: () => void }[] = [
+    ...(activeCollection !== "all"
+      ? [
+          {
+            key: "collection",
+            label: collectionName,
+            clear: () => setSearch({ collection: undefined }),
+          },
+        ]
+      : []),
+    ...finishes.map((f) => ({
+      key: `finish-${f}`,
+      label: `${f} finish`,
+      clear: () => toggle("finish", finishes, f),
+    })),
+    ...availability.map((a) => ({
+      key: `avail-${a}`,
+      label: a === "limited" ? "Limited edition" : "In stock",
+      clear: () => toggle("availability", availability, a),
+    })),
+    ...movements.map((m) => ({
+      key: `mv-${m}`,
+      label: m,
+      clear: () => toggle("movement", movements, m),
+    })),
+    ...straps.map((st) => ({
+      key: `st-${st}`,
+      label: st,
+      clear: () => toggle("strap", straps, st),
+    })),
+  ];
+
+  const pageTint = activeCollection === "all" ? DEFAULT_TINT : tintFor(activeCollection);
 
   return (
-    <div>
-      {/* 02 CATEGORY RAIL */}
-      <div className="sticky top-16 z-30 border-b border-hairline bg-obsidian">
-        <div className="pr-shell">
-          <div className="scrollbar-none flex h-14 items-center gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {[{ name: "All", slug: "all" }, ...COLLECTIONS].map((c) => {
-              const active = activeCollection === c.slug;
-              return (
-                <button
-                  key={c.slug}
-                  type="button"
-                  onClick={() =>
-                    setSearch({ collection: c.slug === "all" ? undefined : c.slug })
-                  }
-                  className={cn(
-                    "relative shrink-0 snap-start whitespace-nowrap py-4 text-[14px] transition-colors duration-200 ease-out",
-                    active ? "text-pure-white" : "text-silver hover:text-platinum",
-                  )}
-                >
-                  {c.name}
-                  {active && (
-                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-electric-purple" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+    // .pg-rhythm: shared margins, section spacing and dividers (as on Home and About)
+    <div className="pg-rhythm relative isolate min-h-screen" style={tintVars(pageTint)}>
+      <Ambient tint={pageTint} className="-z-10" />
 
-      {/* 01 PAGE INTRODUCTION */}
-      <section className="pr-shell pt-24 pb-10">
-        <div className="pr-container">
-          <nav aria-label="Breadcrumb" className="text-caption text-silver">
-            <Link to="/" className="transition-colors duration-200 hover:text-platinum">
-              Home
-            </Link>
-            <span className="px-2 text-ash">/</span>
-            <span className="text-platinum">Shop</span>
-          </nav>
+      {/* HERO: heading, intro, collection links and a fan of watches */}
+      <ShopHero gridId="shop-grid" />
 
-          <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
-            <h1 className="pr-heading text-h1 min-w-[220px] flex-1">{SHOP.intro.heading}</h1>
-            <p className="text-caption text-silver">
-              {filtered.length} {filtered.length === 1 ? "watch" : "watches"}
-            </p>
-          </div>
-          <p className="text-body mt-6 max-w-[60ch] text-silver">{SHOP.intro.body}</p>
-        </div>
-      </section>
-
-      {/* 03 FILTER + SORT BAR */}
-      <div className="border-y border-hairline">
-        <div className="pr-shell">
-          <div className="flex h-16 items-center justify-between gap-4">
+      {/* SIDEBAR + GROUPED GRID */}
+      <section id="shop-grid" aria-label="All watches" className="pr-shell scroll-mt-24">
+        <div className="pr-container lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
+          {/* Phone/tablet: the sidebar folds away behind this toggle */}
+          <div className="mt-6 flex items-center justify-between gap-3 lg:hidden">
             <button
               type="button"
-              onClick={() => setSheetOpen(true)}
-              className="pr-btn pr-btn-secondary h-10 gap-3 px-4 text-silver lg:invisible lg:pointer-events-none"
+              aria-expanded={filtersOpen}
+              aria-controls="shop-filters"
+              onClick={() => setFiltersOpen((o) => !o)}
+              className="sr-chip gap-2"
             >
-              <SlidersHorizontal size={24} className="h-6 w-6" aria-hidden />
-              Filters
-              {activeFilterCount > 0 && (
-                <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-electric-purple px-1 text-[11px] leading-none text-pure-white">
-                  {activeFilterCount}
-                </span>
-              )}
+              <SlidersHorizontal size={13} aria-hidden="true" />
+              Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
             </button>
-
-            <p className="hidden text-caption text-silver sm:block">
-              {filtered.length} results
-            </p>
-
-            <SortMenu value={sort} onChange={(key) => setSearch({ sort: key })} />
+            <Link to="/search" aria-label="Search watches" className="sr-round">
+              <Search size={16} aria-hidden="true" />
+            </Link>
           </div>
-        </div>
-      </div>
 
-      {/* 04 + 05 */}
-      <section className={cn("pr-shell py-14", filtered.length > 0 && "pr-surface-rich")}>
-        <div className="pr-container">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <aside className="hidden lg:col-span-3 lg:block">
-              <div className="sticky top-[200px]">
-                {filterGroups}
-                {activeFilterCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={clearAll}
-                    className="mt-8 text-caption text-silver underline underline-offset-4 transition-colors duration-200 hover:text-platinum"
+          <aside
+            id="shop-filters"
+            aria-label="Filter and sort watches"
+            className={cn("shop-side lg:block", filtersOpen ? "block" : "hidden")}
+          >
+            <div className="shop-side-inner">
+              <div className="hidden items-center justify-between pb-4 lg:flex">
+                <p className="sr-label text-platinum">Filters</p>
+                <Link to="/search" aria-label="Search watches" className="sr-round h-8 w-8">
+                  <Search size={14} aria-hidden="true" />
+                </Link>
+              </div>
+
+              <SideGroup label="Collection" value={collectionName}>
+                {[{ name: "All", slug: "all" }, ...COLLECTIONS].map((c) => (
+                  <SideOption
+                    key={c.slug}
+                    kind="radio"
+                    active={activeCollection === c.slug}
+                    onClick={() => setSearch({ collection: c.slug === "all" ? undefined : c.slug })}
                   >
-                    Clear all
-                  </button>
+                    {c.name}
+                  </SideOption>
+                ))}
+              </SideGroup>
+
+              <SideGroup label="Finish" value={finishes.length ? finishes.join(", ") : "Any"}>
+                {FINISHES.map((f) => (
+                  <SideOption
+                    key={f}
+                    kind="check"
+                    swatch={FINISH_SWATCH[f] ?? "#555"}
+                    active={finishes.includes(f)}
+                    onClick={() => toggle("finish", finishes, f)}
+                  >
+                    {f}
+                  </SideOption>
+                ))}
+              </SideGroup>
+
+              {SHOW_AVAILABILITY && (
+                <SideGroup
+                  label="Availability"
+                  value={
+                    availability.length
+                      ? availability
+                          .map((a) => (a === "limited" ? "Limited" : "In stock"))
+                          .join(", ")
+                      : "Any"
+                  }
+                >
+                  <SideOption
+                    kind="check"
+                    active={availability.includes("in-stock")}
+                    onClick={() => toggle("availability", availability, "in-stock")}
+                  >
+                    In stock
+                  </SideOption>
+                  {/* Only offered once a watch is actually marked limited */}
+                  {HAS_LIMITED && (
+                    <SideOption
+                      kind="check"
+                      active={availability.includes("limited")}
+                      onClick={() => toggle("availability", availability, "limited")}
+                    >
+                      Limited edition
+                    </SideOption>
+                  )}
+                </SideGroup>
+              )}
+
+              {/* a filter with a single option cannot narrow anything: shown from two up */}
+              {MOVEMENT_OPTIONS.length > 1 && (
+                <SideGroup label="Movement" value={movements.length ? "Selected" : "Any"}>
+                  {MOVEMENT_OPTIONS.map((m) => (
+                    <SideOption
+                      key={m}
+                      kind="check"
+                      active={movements.includes(m)}
+                      onClick={() => toggle("movement", movements, m)}
+                    >
+                      {m}
+                    </SideOption>
+                  ))}
+                </SideGroup>
+              )}
+
+              {STRAP_OPTIONS.length > 1 && (
+                <SideGroup label="Strap" value={straps.length ? "Selected" : "Any"}>
+                  {STRAP_OPTIONS.map((s) => (
+                    <SideOption
+                      key={s}
+                      kind="check"
+                      active={straps.includes(s)}
+                      onClick={() => toggle("strap", straps, s)}
+                    >
+                      {s}
+                    </SideOption>
+                  ))}
+                </SideGroup>
+              )}
+
+              {activeFilterCount > 0 && (
+                <button
+                  type="button"
+                  onClick={clearAll}
+                  className="sr-chip mt-6 gap-2"
+                  aria-label={`Clear ${activeFilterCount} filters`}
+                >
+                  <X size={12} aria-hidden="true" />
+                  Clear ({activeFilterCount})
+                </button>
+              )}
+            </div>
+          </aside>
+
+          <div className="min-w-0">
+            {/* toolbar: what is active, and how it is ordered */}
+            <div className="sh-toolbar mt-8">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <span
+                  className="mr-2 text-[12px] uppercase tracking-[0.14em] text-platinum"
+                  aria-live="polite"
+                >
+                  {filtered.length} {filtered.length === 1 ? "watch" : "watches"}
+                </span>
+                {activeChips.length === 0 ? (
+                  <span className="text-[12px] text-ash">· All collections</span>
+                ) : (
+                  activeChips.map((c) => (
+                    <button
+                      key={c.key}
+                      type="button"
+                      onClick={c.clear}
+                      className="sh-active"
+                      aria-label={`Remove filter ${c.label}`}
+                    >
+                      {c.label}
+                      <X size={12} aria-hidden="true" />
+                    </button>
+                  ))
                 )}
               </div>
-            </aside>
+              <div role="group" aria-label="Sort" className="sh-sort">
+                {SORTS.map((o) => (
+                  <button
+                    key={o.key}
+                    type="button"
+                    aria-pressed={sort === o.key}
+                    data-active={sort === o.key ? "true" : undefined}
+                    onClick={() => setSearch({ sort: o.key === "featured" ? undefined : o.key })}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-            <div className="lg:col-span-9">
-              {filtered.length === 0 ? (
-                <EmptyState onClear={clearAll} />
-              ) : (
-                <>
-                  <div className="grid grid-cols-2 gap-5 lg:grid-cols-3 lg:gap-10">
-                    {visible.map((p, i) => (
-                      <ProductCard key={p.slug} product={p} index={i} />
-                    ))}
-                  </div>
+            {filtered.length === 0 ? (
+              <EmptyState onClear={clearAll} />
+            ) : (
+              <>
+                {groups.map((g, gi) => (
+                  <section
+                    key={g.slug}
+                    aria-labelledby={`shop-group-${g.slug}`}
+                    className="sh-group mt-12 first:mt-8 md:mt-16 md:first:mt-10"
+                    style={tintVars(tintFor(g.slug))}
+                  >
+                    <div className="sh-group-head mb-8">
+                      <div className="relative">
+                        <p className="pv-eyebrow">
+                          <span className="pv-eyebrow-n">{g.products.length}</span>
+                          {g.products.length === 1 ? "reference" : "references"}
+                          <span aria-hidden="true" className="pv-eyebrow-rule" />
+                        </p>
+                        <h2
+                          id={`shop-group-${g.slug}`}
+                          className="pv-title mt-3 text-[34px] md:text-[56px]"
+                        >
+                          <span data-accent="true">{g.name}</span>
+                        </h2>
+                        <p className="mt-2 text-[14px] text-silver">
+                          {COLLECTIONS_CONTENT.index.tiles[g.slug]?.description}
+                        </p>
+                      </div>
+                      <Link
+                        to="/collection/$slug"
+                        params={{ slug: g.slug }}
+                        className="relative inline-flex shrink-0 items-center gap-1 pb-1 text-[11px] uppercase tracking-[0.12em] text-platinum hover:text-[var(--sr-accent)]"
+                      >
+                        View collection <ChevronRight size={12} aria-hidden="true" />
+                      </Link>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
+                      {g.products.map((p, i) => (
+                        <ShowroomCard key={p.slug} product={p} eager={gi === 0 && i < 3} quickAdd />
+                      ))}
+                    </div>
+                  </section>
+                ))}
 
-                  {/* 06 PAGINATION */}
-                  <div className="mt-[72px] flex flex-col items-center gap-6">
-                    <p className="text-caption text-silver">
+                {/* PAGINATION: only when there are more watches to load */}
+                {visible.length < filtered.length && (
+                  <div className="mt-16 flex flex-col items-center gap-5">
+                    <p className="sr-label">
                       {SHOP.pagination.progress(visible.length, filtered.length)}
                     </p>
-                    <div className="h-[2px] w-[240px] bg-hairline">
+                    <div className="h-[2px] w-[240px] overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full bg-electric-purple"
+                        className="h-full bg-[var(--sr-accent)]"
                         style={{ width: `${(visible.length / filtered.length) * 100}%` }}
                       />
                     </div>
-                    {visible.length < filtered.length ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          navigate({
-                            search: (prev) => ({
-                              ...prev,
-                              shown: (prev.shown ?? PAGE_SIZE) + PAGE_SIZE,
-                            }),
-                            replace: true,
-                          })
-                        }
-                        className="pr-btn pr-btn-secondary w-full sm:w-auto"
-                      >
-                        {SHOP.pagination.button}
-                      </button>
-                    ) : (
-                      <p className="text-caption text-ash">
-                        {SHOP.pagination.end(filtered.length)}
-                      </p>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate({
+                          search: (prev) => ({
+                            ...prev,
+                            shown: (prev.shown ?? PAGE_SIZE) + PAGE_SIZE,
+                          }),
+                          replace: true,
+                        })
+                      }
+                      className="sr-btn"
+                    >
+                      {SHOP.pagination.button}
+                    </button>
                   </div>
-                </>
-              )}
-            </div>
+                )}
+              </>
+            )}
           </div>
         </div>
       </section>
 
-      {sheetOpen && (
-        <FilterSheet
-          onClose={() => setSheetOpen(false)}
-          count={filtered.length}
-          onClear={clearAll}
-        >
-          {filterGroups}
-        </FilterSheet>
-      )}
+      <ShopReel />
+
+      <ReviewCarousel />
     </div>
   );
 }
 
-/* ---------------- Filters ---------------- */
+/* ---------------- Sidebar pieces ---------------- */
 
-function Checkbox({
-  checked,
+function SideGroup({
   label,
-  count,
-  onChange,
-}: {
-  checked: boolean;
-  label: string;
-  count?: number;
-  onChange: () => void;
-}) {
-  return (
-    <label className="flex cursor-pointer items-center gap-3 py-2 text-[14px]">
-      <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
-      <span
-        aria-hidden
-        className={cn(
-          "flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border border-gunmetal peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--color-focus)]",
-          checked && "border-electric-purple bg-electric-purple",
-        )}
-      >
-        {checked && <Check size={12} className="text-pure-white" />}
-      </span>
-      <span className={cn(checked ? "text-platinum" : "text-silver")}>{label}</span>
-      {count !== undefined && <span className="ml-auto text-caption text-ash">{count}</span>}
-    </label>
-  );
-}
-
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(true);
-  return (
-    <div className="border-b border-hairline py-8">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between text-[14px] text-platinum"
-      >
-        {title}
-        <ChevronDown
-          size={16}
-          className={cn("text-silver transition-transform duration-200", open && "rotate-180")}
-        />
-      </button>
-      {open && <div className="mt-4">{children}</div>}
-    </div>
-  );
-}
-
-function FilterGroups({
-  collections,
-  finishes,
-  movements,
-  straps,
-  availability,
-  onToggle,
-}: {
-  collections: string[];
-  finishes: string[];
-  movements: string[];
-  straps: string[];
-  availability: string[];
-  onToggle: (key: keyof ShopSearch, current: string[], value: string) => void;
-}) {
-  return (
-    <div className="border-t border-hairline">
-      <Group title="Collection">
-        {COLLECTIONS.map((c) => (
-          <Checkbox
-            key={c.slug}
-            label={c.name}
-            count={PRODUCTS.filter((p) => p.collectionSlug === c.slug).length}
-            checked={collections.includes(c.slug)}
-            onChange={() => onToggle("collections", collections, c.slug)}
-          />
-        ))}
-      </Group>
-
-      <Group title="Finish">
-        {FINISHES.map((f) => (
-          <Checkbox
-            key={f}
-            label={f}
-            count={PRODUCTS.filter((p) => p.finish === f).length}
-            checked={finishes.includes(f)}
-            onChange={() => onToggle("finish", finishes, f)}
-          />
-        ))}
-      </Group>
-
-      <Group title="Movement">
-        {MOVEMENTS.map((m) => (
-          <Checkbox
-            key={m}
-            label={m}
-            checked={movements.includes(m)}
-            onChange={() => onToggle("movement", movements, m)}
-          />
-        ))}
-      </Group>
-
-      <Group title="Strap">
-        {STRAPS.map((s) => (
-          <Checkbox
-            key={s}
-            label={s}
-            checked={straps.includes(s)}
-            onChange={() => onToggle("strap", straps, s)}
-          />
-        ))}
-      </Group>
-
-      <Group title="Availability">
-        <Checkbox
-          label="In stock"
-          checked={availability.includes("in-stock")}
-          onChange={() => onToggle("availability", availability, "in-stock")}
-        />
-        <Checkbox
-          label="Limited edition"
-          checked={availability.includes("limited")}
-          onChange={() => onToggle("availability", availability, "limited")}
-        />
-      </Group>
-    </div>
-  );
-}
-
-function FilterSheet({
+  value,
   children,
-  onClose,
-  onClear,
-  count,
 }: {
-  children: React.ReactNode;
-  onClose: () => void;
-  onClear: () => void;
-  count: number;
+  label: string;
+  value: string;
+  children: ReactNode;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    node?.querySelector<HTMLElement>("button, input, a")?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab" || !node) return;
-      const items = Array.from(
-        node.querySelectorAll<HTMLElement>("button, [href], input:not([type=hidden])"),
-      ).filter((el) => !el.hasAttribute("disabled"));
-      if (items.length === 0) return;
-      const first = items[0]!;
-      const last = items[items.length - 1]!;
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
   return (
-    <div className="fixed inset-0 z-[60] lg:hidden">
-      <div className="absolute inset-0 bg-obsidian/80" onClick={onClose} aria-hidden />
-      <div
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Filters"
-        className="absolute inset-x-0 bottom-0 flex h-[90vh] flex-col border-t border-gunmetal bg-graphite"
-      >
-        <div className="flex items-center justify-between px-5 pt-3">
-          <span className="mx-auto h-1 w-10 rounded-[2px] bg-gunmetal" aria-hidden />
-          <button type="button" onClick={onClose} aria-label="Close filters" className="pr-icon-btn">
-            <X size={20} />
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto px-5 pb-6">{children}</div>
-        <div className="flex items-center gap-4 border-t border-hairline bg-graphite p-5">
-          <button
-            type="button"
-            onClick={onClear}
-            className="pr-btn flex-1 text-silver hover:text-platinum"
-          >
-            Clear all
-          </button>
-          <button type="button" onClick={onClose} className="pr-btn pr-btn-primary flex-1">
-            Show {count} results
-          </button>
-        </div>
-      </div>
+    <div role="group" aria-label={label} className="shop-side-group">
+      <p className="sr-label">
+        {label} <strong>{value}</strong>
+      </p>
+      <div className="mt-3 flex flex-col">{children}</div>
     </div>
   );
 }
 
-/* ---------------- Sort ---------------- */
-
-function SortMenu({ value, onChange }: { value: SortKey; onChange: (k: SortKey) => void }) {
-  const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(SORTS.findIndex((s) => s.key === value));
-  const wrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onDown = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, []);
-
-  const label = SORTS.find((s) => s.key === value)?.label ?? "Featured";
-
+/** One filter row: a round dot for pick-one groups, a square tick for multi-select. */
+function SideOption({
+  kind,
+  active,
+  onClick,
+  swatch,
+  children,
+}: {
+  kind: "radio" | "check";
+  active: boolean;
+  onClick: () => void;
+  swatch?: string | undefined;
+  children: ReactNode;
+}) {
   return (
-    <div ref={wrapRef} className="relative">
-      <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 text-[14px] text-silver transition-colors duration-200 hover:text-platinum"
-      >
-        Sort: <span className="text-platinum">{label}</span>
-        <ChevronDown size={16} className={cn("transition-transform duration-200", open && "rotate-180")} />
-      </button>
-
-      {open && (
-        <ul
-          role="listbox"
-          tabIndex={-1}
-          aria-label="Sort by"
-          // eslint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role
-          onKeyDown={(e) => {
-            if (e.key === "ArrowDown") {
-              e.preventDefault();
-              setIndex((i) => (i + 1) % SORTS.length);
-            } else if (e.key === "ArrowUp") {
-              e.preventDefault();
-              setIndex((i) => (i - 1 + SORTS.length) % SORTS.length);
-            } else if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              onChange(SORTS[index]!.key);
-              setOpen(false);
-            } else if (e.key === "Escape") {
-              setOpen(false);
-            }
-          }}
-          ref={(el) => el?.focus()}
-          className="absolute right-0 top-[calc(100%+12px)] z-40 w-60 border border-gunmetal bg-graphite py-2"
-        >
-          {SORTS.map((s, i) => {
-            const selected = s.key === value;
-            return (
-              <li key={s.key} role="option" aria-selected={selected}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onChange(s.key);
-                    setOpen(false);
-                  }}
-                  onMouseEnter={() => setIndex(i)}
-                  className={cn(
-                    "w-full border-l px-4 py-2 text-left text-[14px] transition-colors duration-200",
-                    selected ? "border-electric-purple text-platinum" : "border-transparent text-silver",
-                    i === index && "bg-graphite",
-                  )}
-                >
-                  {s.label}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+    <button
+      type="button"
+      aria-pressed={active}
+      data-active={active ? "true" : undefined}
+      onClick={onClick}
+      className="shop-opt"
+    >
+      <span className={kind === "radio" ? "shop-opt-dot" : "shop-opt-box"} aria-hidden="true">
+        {kind === "check" && active && <Check size={10} strokeWidth={3} />}
+      </span>
+      {swatch && (
+        <span className="shop-opt-swatch" style={{ background: swatch }} aria-hidden="true" />
       )}
-    </div>
+      <span className="min-w-0">{children}</span>
+    </button>
   );
 }
-
-
 
 /* ---------------- Empty ---------------- */
 
 function EmptyState({ onClear }: { onClear: () => void }) {
   return (
-    <div className="flex flex-col items-center py-40 text-center">
-      <div className="flex h-16 w-16 items-center justify-center border border-gunmetal">
-        <SearchX size={32} strokeWidth={1.5} aria-hidden="true" className="text-ash" />
+    <div className="sr-panel mx-auto mt-10 flex max-w-[560px] flex-col items-center px-8 py-20 text-center">
+      <div className="sr-round h-14 w-14">
+        <SearchX size={24} strokeWidth={1.5} aria-hidden="true" />
       </div>
-      <h2 className="pr-heading text-h3 mt-8 text-platinum">{SHOP.empty.heading}</h2>
+      <h2 className="sr-display mt-8 text-[24px]">{SHOP.empty.heading}</h2>
       <p className="text-body mt-3 text-silver">{SHOP.empty.body}</p>
-      <button type="button" onClick={onClear} className="pr-btn pr-btn-primary mt-8">
+      <button type="button" onClick={onClear} className="sr-btn mt-8">
         {SHOP.empty.button}
       </button>
     </div>

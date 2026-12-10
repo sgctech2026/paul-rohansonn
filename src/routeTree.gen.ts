@@ -11,17 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AccountRouteImport } from './routes/account'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HeritageRouteImport } from './routes/heritage'
-import { Route as JournalRouteImport } from './routes/journal'
 import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as WarrantyServiceRouteImport } from './routes/warranty-service'
-import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as CollectionIndexRouteImport } from './routes/collection.index'
 import { Route as CollectionSlugRouteImport } from './routes/collection.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
@@ -34,11 +31,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -61,11 +53,6 @@ const HeritageRoute = HeritageRouteImport.update({
   path: '/heritage',
   getParentRoute: () => rootRouteImport,
 } as any)
-const JournalRoute = JournalRouteImport.update({
-  id: '/journal',
-  path: '/journal',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const OrderConfirmationRoute = OrderConfirmationRouteImport.update({
   id: '/order-confirmation',
   path: '/order-confirmation',
@@ -84,11 +71,6 @@ const ShopRoute = ShopRouteImport.update({
 const WarrantyServiceRoute = WarrantyServiceRouteImport.update({
   id: '/warranty-service',
   path: '/warranty-service',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WishlistRoute = WishlistRouteImport.update({
-  id: '/wishlist',
-  path: '/wishlist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionIndexRoute = CollectionIndexRouteImport.update({
@@ -110,17 +92,14 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/heritage': typeof HeritageRoute
-  '/journal': typeof JournalRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
   '/warranty-service': typeof WarrantyServiceRoute
-  '/wishlist': typeof WishlistRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/collection/': typeof CollectionIndexRoute
@@ -128,17 +107,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/heritage': typeof HeritageRoute
-  '/journal': typeof JournalRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
   '/warranty-service': typeof WarrantyServiceRoute
-  '/wishlist': typeof WishlistRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/collection': typeof CollectionIndexRoute
@@ -147,17 +123,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/heritage': typeof HeritageRoute
-  '/journal': typeof JournalRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
   '/warranty-service': typeof WarrantyServiceRoute
-  '/wishlist': typeof WishlistRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/collection/': typeof CollectionIndexRoute
@@ -167,17 +140,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/account'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/heritage'
-    | '/journal'
     | '/order-confirmation'
     | '/search'
     | '/shop'
     | '/warranty-service'
-    | '/wishlist'
     | '/collection/$slug'
     | '/product/$slug'
     | '/collection/'
@@ -185,17 +155,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/account'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/heritage'
-    | '/journal'
     | '/order-confirmation'
     | '/search'
     | '/shop'
     | '/warranty-service'
-    | '/wishlist'
     | '/collection/$slug'
     | '/product/$slug'
     | '/collection'
@@ -203,17 +170,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/account'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/heritage'
-    | '/journal'
     | '/order-confirmation'
     | '/search'
     | '/shop'
     | '/warranty-service'
-    | '/wishlist'
     | '/collection/$slug'
     | '/product/$slug'
     | '/collection/'
@@ -222,17 +186,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AccountRoute: typeof AccountRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   HeritageRoute: typeof HeritageRoute
-  JournalRoute: typeof JournalRoute
   OrderConfirmationRoute: typeof OrderConfirmationRoute
   SearchRoute: typeof SearchRoute
   ShopRoute: typeof ShopRoute
   WarrantyServiceRoute: typeof WarrantyServiceRoute
-  WishlistRoute: typeof WishlistRoute
   CollectionSlugRoute: typeof CollectionSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   CollectionIndexRoute: typeof CollectionIndexRoute
@@ -252,13 +213,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -289,13 +243,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HeritageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/journal': {
-      id: '/journal'
-      path: '/journal'
-      fullPath: '/journal'
-      preLoaderRoute: typeof JournalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/order-confirmation': {
       id: '/order-confirmation'
       path: '/order-confirmation'
@@ -322,13 +269,6 @@ declare module '@tanstack/react-router' {
       path: '/warranty-service'
       fullPath: '/warranty-service'
       preLoaderRoute: typeof WarrantyServiceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/wishlist': {
-      id: '/wishlist'
-      path: '/wishlist'
-      fullPath: '/wishlist'
-      preLoaderRoute: typeof WishlistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collection/': {
@@ -358,17 +298,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AccountRoute: AccountRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   HeritageRoute: HeritageRoute,
-  JournalRoute: JournalRoute,
   OrderConfirmationRoute: OrderConfirmationRoute,
   SearchRoute: SearchRoute,
   ShopRoute: ShopRoute,
   WarrantyServiceRoute: WarrantyServiceRoute,
-  WishlistRoute: WishlistRoute,
   CollectionSlugRoute: CollectionSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   CollectionIndexRoute: CollectionIndexRoute,

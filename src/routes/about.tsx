@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { WireImage, WireLabel, WireSection } from "@/components/wire";
+import { ChevronRight, Gauge, Sparkles, Wrench, type LucideIcon } from "lucide-react";
 import { ABOUT } from "@/content/about";
-import { landscapeAt } from "@/data/temp-images";
+import { IMG } from "@/data/images";
+import { Eyebrow, LUXE_HEADING, Reveal } from "@/components/luxe";
+import { AboutWordmarkHero } from "@/components/AboutWordmarkHero";
+import { DEFAULT_TINT, tintVars } from "@/data/tints";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -17,144 +21,187 @@ export const Route = createFileRoute("/about")({
   component: Page,
 });
 
-const SWATCH_CLASS: Record<string, string> = {
-  Obsidian: "bg-obsidian",
-  "Rich Black": "bg-rich-black",
-  Graphite: "bg-graphite",
-  Gunmetal: "bg-gunmetal",
-  Silver: "bg-silver",
-  Platinum: "bg-platinum",
-};
+const STAGE_ICONS: LucideIcon[] = [Wrench, Sparkles, Gauge];
+
+/**
+ * The intro copy opens with the brand's three-line motto. It is pulled out and
+ * set large as its own statement; the rest stays as the intro paragraph.
+ */
+const SENTENCES = ABOUT.intro.body.split(/(?<=\.)\s+/);
+const MOTTO = SENTENCES.slice(0, 3);
+const INTRO_BODY = SENTENCES.slice(3).join(" ");
 
 function Page() {
   return (
-    <>
-      <WireSection id="about-intro" label="01 Brand introduction" className="pt-24 lg:pt-[200px]">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-12">
-            <h1 className="text-display-l pr-heading lg:text-display-xl">{ABOUT.intro.heading}</h1>
-          </div>
-          <div className="lg:col-span-9 lg:col-start-4">
-            <p className="text-body-l text-silver">{ABOUT.intro.body}</p>
-          </div>
-        </div>
-      </WireSection>
+    // .pg-rhythm: one content width, one section rhythm and a divider between sections
+    <div className="pg-rhythm">
+      {/* 01 — Intro: the watch in front of a full-width "PAUL ROHANSON" (split hero: AboutSplitHero.tsx) */}
+      <AboutWordmarkHero
+        heading={ABOUT.intro.heading}
+        body={INTRO_BODY}
+        primary={{ label: "Shop watches", to: "/shop" }}
+        secondary={{ label: ABOUT.cta.button, to: "/heritage" }}
+      />
 
-      <section aria-label="02 Full-bleed image" className="w-full">
+      {/* 02 — Motto: three lines, set large */}
+      <section aria-label="Our motto" className="bg-obsidian py-16 lg:py-24">
+        <Reveal className="pr-shell">
+          <div className="pr-container">
+            <Eyebrow label="The motto" />
+            <p className="ab-motto mt-8">
+              {MOTTO.map((line, i) => (
+                <span key={line} data-accent={i === MOTTO.length - 1 ? "true" : undefined}>
+                  {line}
+                </span>
+              ))}
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 03 — Presentation band (real photograph) with the philosophy over it */}
+      <section aria-labelledby="about-philosophy" className="bg-obsidian">
         <div className="pr-shell">
-          <WireLabel className="mb-6">02 Full-bleed image</WireLabel>
+          <Reveal>
+            <div className="ab-band ab-band-tall">
+              <img src={IMG.odaObsidian} alt="ODA Obsidian on dark stone" loading="lazy" />
+              <div className="ab-band-copy">
+                <Eyebrow n="01" label="Philosophy" />
+                <h2
+                  id="about-philosophy"
+                  style={{ fontWeight: 800 }}
+                  className={cn(LUXE_HEADING, "mt-4")}
+                >
+                  {ABOUT.philosophy.heading}
+                </h2>
+                <p className="mt-5 max-w-[46ch] text-[15px] leading-[1.75] text-platinum/85">
+                  {ABOUT.philosophy.body}
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
-        <WireImage ratio="21:9" label={ABOUT.fullBleed.imageLabel} src={undefined} />
       </section>
 
-      <WireSection id="about-philosophy" label="03 Philosophy" className="pr-surface-rich">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="text-h1 pr-heading">{ABOUT.philosophy.heading}</h2>
-            <p className="text-body-l mt-8 text-silver">{ABOUT.philosophy.body}</p>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7 lg:mt-24">
-            <WireImage ratio="4:5" label={ABOUT.philosophy.imageLabel} src={undefined} />
-          </div>
-        </div>
-      </WireSection>
-
-      <WireSection id="about-principles" label="04 Design principles">
-        <h2 className="text-h2 pr-heading mb-12">{ABOUT.principles.heading}</h2>
-        <div className="border-t border-hairline">
-          {ABOUT.principles.items.map((item) => (
-            <div
-              key={item.number}
-              className="grid grid-cols-1 gap-4 border-b border-hairline py-10 lg:grid-cols-12 lg:gap-8"
+      {/* 04 — Principles: ruled columns, no boxes */}
+      <section aria-labelledby="about-principles" className="bg-obsidian py-14 lg:py-28">
+        <div className="pr-shell">
+          <Reveal className="pr-container">
+            <Eyebrow n="02" label="Four rules" />
+            <h2
+              id="about-principles"
+              style={{ fontWeight: 800 }}
+              className={cn(LUXE_HEADING, "mt-4")}
             >
-              <div className="flex items-baseline gap-4 lg:col-span-2 lg:block">
-                <span className="text-h3 !text-ash">{item.number}</span>
-                <h3 className="text-h3 flex-1 lg:hidden">{item.title}</h3>
-              </div>
-              <div className="hidden lg:col-span-3 lg:block">
-                <h3 className="text-h3">{item.title}</h3>
-              </div>
-              <div className="lg:col-span-6 lg:col-start-7">
-                <p className="text-body-l text-silver">{item.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </WireSection>
-
-      <WireSection id="about-craft" label="05 Craftsmanship" className="pr-surface-rich">
-        <h2 className="text-h2 pr-heading">{ABOUT.craft.heading}</h2>
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3">
-          {ABOUT.craft.items.map((item) => (
-            <div key={item.title}>
-              <WireImage
-                ratio="3:2"
-                label={item.imageLabel}
-                src={landscapeAt(ABOUT.craft.items.indexOf(item))}
-              />
-              <h3 className="text-h3 mt-6">{item.title}</h3>
-              <p className="text-body mt-4 text-silver">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </WireSection>
-
-      <WireSection id="about-identity" label="06 Brand identity">
-        <h2 className="text-h2 pr-heading">{ABOUT.identity.heading}</h2>
-
-        <div className="mt-12 grid grid-cols-1 items-start gap-8 sm:grid-cols-3">
-          {ABOUT.identity.logos.map((caption) => (
-            <div key={caption} className="flex flex-col">
-              <WireImage ratio="3:2" label={caption} />
-              <p className="mt-3 text-caption text-ash">{caption}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 border-t border-hairline pt-12 lg:grid-cols-2">
-          <div>
-            <p className="text-h1 pr-heading text-pure-white">Paul Rohanson</p>
-          </div>
-          <div className="space-y-6">
-            {ABOUT.identity.typography.map((row) => (
-              <div key={row.label} className="flex items-center gap-6">
-                <span className="w-24 shrink-0 text-caption text-silver">{row.label}</span>
-                <div className="flex-1">
-                  <p className="text-body text-platinum">{row.specimen}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12 border-t border-hairline pt-12">
-          <div className="flex flex-wrap gap-6">
-            {ABOUT.identity.palette.map((name) => (
-              <div key={name} className="w-16">
-                <div
-                  className={`h-16 w-16 border border-gunmetal ${SWATCH_CLASS[name] ?? ""}`}
-                  aria-label={name}
-                  role="img"
-                />
-                <p className="mt-3 text-caption text-ash">{name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </WireSection>
-
-      <section aria-label="07 CTA" className="pr-surface-wash border-t border-hairline">
-        <div className="pr-shell py-24 lg:py-40">
-          <div className="pr-container flex flex-col items-center text-center">
-            <WireLabel className="mb-6">07 CTA</WireLabel>
-            <h2 className="text-h2 pr-heading">{ABOUT.cta.heading}</h2>
-            <p className="text-body-l mt-6 max-w-[520px] text-silver">{ABOUT.cta.body}</p>
-            <Link to="/heritage" className="pr-btn pr-btn-primary mt-10">
-              {ABOUT.cta.button}
-            </Link>
-          </div>
+              {ABOUT.principles.heading}
+            </h2>
+            <ol className="ab-rules ph-rail mt-10 grid grid-cols-4 gap-x-3 lg:mt-12 lg:gap-x-0">
+              {ABOUT.principles.items.map((item) => (
+                <li key={item.number} className="ab-rule">
+                  <span aria-hidden="true" className="ab-rule-num">
+                    {item.number}
+                  </span>
+                  <h3 className="mt-6 font-display text-[17px] font-700 uppercase tracking-[0.04em] text-pure-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 max-w-[28ch] text-[14px] leading-[1.7] text-silver">
+                    {item.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
       </section>
-    </>
+
+      {/* 05 — Made in stages */}
+      <section
+        aria-labelledby="about-craft"
+        className="relative overflow-hidden bg-obsidian py-16 lg:py-24"
+      >
+        <div aria-hidden="true" className="cr-glow" />
+        <div className="pr-shell relative">
+          <Reveal>
+            <div className="abs-card">
+              {/* left: the heading and the three stages on a curved rail */}
+              <div className="abs-copy">
+                <Eyebrow n="03" label="At the bench" />
+                <h2 id="about-craft" className="abs-title">
+                  Made in <em>stages</em>
+                </h2>
+                <p className="abs-intro">{ABOUT.craft.intro}</p>
+                <ol className="abs-steps">
+                  <svg
+                    aria-hidden="true"
+                    className="abs-rail"
+                    viewBox="0 0 40 200"
+                    preserveAspectRatio="none"
+                  >
+                    <path d="M38 8 C 6 40, 6 160, 38 192" />
+                  </svg>
+                  {ABOUT.craft.items.map((item, i) => {
+                    const Icon = STAGE_ICONS[i] ?? Wrench;
+                    return (
+                      <li key={item.title} className="abs-step">
+                        <span aria-hidden="true" className="abs-node">
+                          <Icon size={18} strokeWidth={1.5} />
+                        </span>
+                        <span>
+                          <span className="abs-n">Stage {String(i + 1).padStart(2, "0")}</span>
+                          <h3 className="abs-name">{item.title}</h3>
+                          <span className="sr-only">{item.body}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+              {/* right: the watch, behind a thin gold arc */}
+              <div className="abs-photo">
+                <span aria-hidden="true" className="abs-arc" />
+                <img src={IMG.echelonDusk} alt="Echelon Dusk" loading="lazy" />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 06 — CTA */}
+      <section aria-labelledby="about-cta" className="bg-obsidian pb-16 lg:pb-24">
+        <div className="pr-shell">
+          <Reveal>
+            <div className="hb-frame abc-frame flex !min-h-[420px] flex-col items-center justify-center text-center">
+              {/* no photograph: a tunnel of light rushing out of the word “Heritage” */}
+              <div aria-hidden="true" className="abc-tunnel">
+                {Array.from({ length: 6 }, (_, i) => (
+                  <span key={i} style={{ ["--i" as string]: i }} />
+                ))}
+              </div>
+              {/* the word the banner leads to, set huge behind the heading */}
+              <div aria-hidden="true" className="abc-word">
+                <span>Heritage</span>
+              </div>
+              <div aria-hidden="true" className="abc-glow" />
+              <p className="pv-ref justify-center" style={tintVars(DEFAULT_TINT)}>
+                <span aria-hidden="true" className="pv-ref-rule" />
+                Heritage
+                <span aria-hidden="true" className="pv-ref-rule" />
+              </p>
+              <h2
+                id="about-cta"
+                className="pv-title mt-5 text-[36px] md:text-[56px]"
+                style={tintVars(DEFAULT_TINT)}
+              >
+                <span data-accent="true">{ABOUT.cta.heading}</span>
+              </h2>
+              <p className="mt-4 max-w-[46ch] text-[15px] text-platinum/80">{ABOUT.cta.body}</p>
+              <Link to="/heritage" className="sr-btn pv-shine mt-8">
+                {ABOUT.cta.button} <ChevronRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </div>
   );
 }

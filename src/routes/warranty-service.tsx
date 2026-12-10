@@ -1,5 +1,21 @@
 import { useState } from "react";
-import { Headset, MapPin, Wrench, type LucideIcon } from "lucide-react";
+import {
+  Check,
+  ChevronRight,
+  Headset,
+  MapPin,
+  PackageCheck,
+  ScanSearch,
+  ShieldCheck,
+  Truck,
+  Wrench,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { Ambient } from "@/components/showroom";
+import { Bezel, Eyebrow, LUXE_HEADING, Reveal } from "@/components/luxe";
+import { DEFAULT_TINT, tintVars } from "@/data/tints";
+import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SUPPORT as SUPPORT_CONTENT } from "@/content/support";
 
@@ -11,9 +27,17 @@ export const Route = createFileRoute("/warranty-service")({
   head: () => ({
     meta: [
       { title: "Warranty & Service — Paul Rohanson" },
-      { name: "description", content: "Five-year warranty coverage, servicing steps, service options and watch registration for Paul Rohanson timepieces." },
+      {
+        name: "description",
+        content:
+          "Two-year warranty coverage, servicing steps, service options and watch registration for Paul Rohanson timepieces.",
+      },
       { property: "og:title", content: "Warranty & Service — Paul Rohanson" },
-      { property: "og:description", content: "Five-year warranty coverage, servicing steps, service options and watch registration for Paul Rohanson timepieces." },
+      {
+        property: "og:description",
+        content:
+          "Two-year warranty coverage, servicing steps, service options and watch registration for Paul Rohanson timepieces.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -46,31 +70,18 @@ const OPTIONS = [
   { tier: "Strap and battery", frequency: "As needed", price: "From ₱350.00" },
 ];
 
-const SUPPORT: { name: string; link: string; to?: string }[] = [
-  { name: "Client care", link: "Contact us", to: "/contact" },
-  { name: "Service centre", link: "Find a centre" },
-  { name: "Authorised retailers", link: "Find a retailer" },
+/** Every support route ends at client care until centres and retailers are listed. */
+const SUPPORT: { name: string; link: string }[] = [
+  { name: "Client care", link: "Contact us" },
+  { name: "Service centre", link: "Ask about a centre" },
+  { name: "Authorised retailers", link: "Ask about a retailer" },
 ];
 
-function Check() {
-  return (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-success">
-      <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function Cross() {
-  return (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-ash">
-      <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
+const STEP_ICONS: LucideIcon[] = [ShieldCheck, Truck, ScanSearch, Wrench, PackageCheck];
 
 function Page() {
   return (
-    <div className="pb-24">
+    <div className="relative isolate overflow-hidden pb-24" style={tintVars(DEFAULT_TINT)}>
       <Intro />
       <Coverage />
       <Process />
@@ -81,156 +92,200 @@ function Page() {
   );
 }
 
+/* ── Hero: promise on the left, the two years set inside a bezel ── */
+
 function Intro() {
+  const years = W.coverage.subheading.split(" ")[0] ?? "Two";
+  const words = W.intro.heading.split(" ");
   return (
-    <section aria-label="Intro" className="pt-24">
-      <div className="pr-shell">
-        <div className="pr-container">
-          <nav aria-label="Breadcrumb" className="mb-10 text-caption text-ash">
-            <Link to="/" className="hover:text-platinum">
-              Home
-            </Link>
-            <span className="px-2">/</span>
-            <span className="text-silver">Warranty and service</span>
-          </nav>
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <h1 className="text-h1 pr-heading w-full md:max-w-[640px]">{W.intro.heading}</h1>
-            <a href="#register" className="text-caption text-silver underline underline-offset-4 hover:text-pure-white">
-              {W.intro.link}
-            </a>
+    <section aria-labelledby="wr-h" className="relative">
+      <Ambient tint={DEFAULT_TINT} className="-z-10" />
+      <div className="pr-shell pb-10 pt-14 lg:pb-16 lg:pt-16">
+        <div className="pr-container grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="pv-copy lg:col-span-7">
+            <nav aria-label="Breadcrumb" className="sr-label">
+              <Link to="/" className="hover:text-platinum">
+                Home
+              </Link>
+              <span className="px-2">/</span>
+              <span className="text-silver">Warranty and service</span>
+            </nav>
+            <h1 id="wr-h" className="pv-title mt-6 text-[46px] md:text-[68px] xl:text-[84px]">
+              <span className="block">{words.slice(0, 1).join(" ")}</span>
+              <span className="block" data-accent="true">
+                {words.slice(1).join(" ")}
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.7] text-silver">
+              {W.intro.body}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#register" className="sr-btn pv-shine">
+                {W.intro.link} <ChevronRight size={14} aria-hidden="true" />
+              </a>
+              <a href="#service" className="sr-btn sr-btn-ghost">
+                {W.process.heading}
+              </a>
+            </div>
           </div>
-          <p className="text-body-l mt-8 max-w-[60ch] text-silver">{W.intro.body}</p>
+
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div className="wr-seal">
+              <div aria-hidden="true" className="pv-stage-glow" />
+              <Bezel label="Paul Rohanson · Certificate of warranty · Worldwide" />
+              <div className="wr-seal-copy">
+                <span className="wr-seal-num">{years === "Two" ? "2" : years}</span>
+                <span className="wr-seal-unit">Year warranty</span>
+                <span className="wr-seal-sub">From the date of purchase</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+/* ── Coverage: two columns, covered and not ──────────────────────── */
 
 function Coverage() {
+  const yes = COVERAGE.filter((r) => r.covered);
+  const no = COVERAGE.filter((r) => !r.covered);
   return (
-    <section aria-label="Coverage" className="pr-surface-rich pr-section">
-      <div className="pr-shell">
-        <div className="pr-container">
-          <h2 className="text-h2 pr-heading">{W.coverage.heading}</h2>
-          <p className="mt-3 text-body-l text-silver">{W.coverage.subheading}</p>
-
-          {/* Desktop / tablet table */}
-          <div className="mt-10 hidden md:block">
-            <div className="grid grid-cols-[1fr_140px_140px] border-b border-hairline py-5">
-              <span className="sr-only">Item</span>
-              <span className="text-caption text-ash">Covered</span>
-              <span className="text-caption text-ash">Not covered</span>
-            </div>
-            {COVERAGE.map((row) => (
-              <div key={row.key} className="grid grid-cols-[1fr_140px_140px] items-center border-b border-hairline py-5">
-                <span className="text-body text-platinum">{row.key}</span>
-                <span>{row.covered ? <Check /> : null}</span>
-                <span>{row.covered ? null : <Cross />}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile stack */}
-          <div className="mt-10 md:hidden">
-            {COVERAGE.map((row) => (
-              <div key={row.key} className="flex items-center justify-between gap-4 border-b border-hairline py-5">
-                <span className="text-body text-platinum">{row.key}</span>
-                <span className={`text-caption ${row.covered ? "text-platinum" : "text-ash"}`}>
-                  {row.covered ? "Covered" : "Not covered"}
-                </span>
-              </div>
-            ))}
-          </div>
+    <section aria-labelledby="cov-h" className="pr-shell py-16 lg:py-24">
+      <Reveal className="pr-container">
+        <Eyebrow n="01" label={W.coverage.subheading} />
+        <h2 id="cov-h" style={{ fontWeight: 800 }} className={cn(LUXE_HEADING, "mt-4")}>
+          {W.coverage.heading}
+        </h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <CoverList title="Covered" items={yes.map((r) => r.key)} positive />
+          <CoverList title="Not covered" items={no.map((r) => r.key)} />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
+
+function CoverList({
+  title,
+  items,
+  positive = false,
+}: {
+  title: string;
+  items: string[];
+  positive?: boolean;
+}) {
+  const Icon = positive ? Check : X;
+  return (
+    <div className="wr-cover" data-positive={positive ? "true" : undefined}>
+      <div className="flex items-baseline justify-between">
+        <h3 className="font-display text-[18px] font-700 uppercase tracking-[0.06em] text-pure-white">
+          {title}
+        </h3>
+        <span className="sr-label">{items.length} items</span>
+      </div>
+      <ul className="mt-5">
+        {items.map((it) => (
+          <li key={it} className="wr-cover-row">
+            <span className="wr-cover-icon" aria-hidden="true">
+              <Icon size={13} strokeWidth={2.5} />
+            </span>
+            {it}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ── Process: five steps on one line ─────────────────────────────── */
 
 function Process() {
   return (
-    <section aria-label="Service process" className="pr-section pt-0">
-      <div className="pr-shell">
-        <div className="pr-container">
-          <h2 className="text-h2 pr-heading">{W.process.heading}</h2>
-
-          {/* Desktop horizontal spine */}
-          <ol className="mt-12 hidden gap-6 md:grid md:grid-cols-5">
-            {STEPS.map((s, i) => (
-              <li key={s.n} className="relative">
-                <div className="relative mb-6 flex h-8 items-center">
-                  {i < STEPS.length - 1 ? (
-                    <span aria-hidden="true" className="absolute left-8 right-0 top-1/2 h-px bg-gunmetal" />
-                  ) : null}
-                  <span
-                    className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border text-caption ${
-                      i === 0
-                        ? "border-electric-purple bg-electric-purple text-pure-white"
-                        : "border-gunmetal text-silver"
-                    }`}
-                  >
-                    {s.n}
+    <section
+      id="service"
+      aria-labelledby="proc-h"
+      className="relative scroll-mt-24 overflow-hidden"
+    >
+      <div aria-hidden="true" className="cl-wash cl-wash-right" />
+      <div className="pr-shell relative py-16 lg:py-24">
+        <Reveal className="pr-container">
+          <Eyebrow n="02" label="Step by step" />
+          <h2 id="proc-h" style={{ fontWeight: 800 }} className={cn(LUXE_HEADING, "mt-4")}>
+            {W.process.heading}
+          </h2>
+          <ol className="wr-steps mt-12">
+            {STEPS.map((s, i) => {
+              const Icon = STEP_ICONS[i] ?? Wrench;
+              return (
+                <li key={s.n} className="wr-step" style={{ ["--i" as string]: i }}>
+                  <span className="pv-journey-node" aria-hidden="true">
+                    <Icon size={17} strokeWidth={1.6} />
                   </span>
-                </div>
-                <p className="text-body text-platinum">{s.label}</p>
-                <p className="text-body mt-4 text-silver">{W.process.bodies[s.label]}</p>
-                <p className="mt-4 text-caption text-ash">{s.duration}</p>
-              </li>
-            ))}
+                  <div className="wr-step-copy">
+                    <p className="sr-ref">Step {String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-1.5 font-display text-[18px] font-700 uppercase tracking-[0.04em] text-pure-white">
+                      {s.label}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[1.65] text-silver">
+                      {W.process.bodies[s.label]}
+                    </p>
+                    <span className="wr-step-time">{s.duration}</span>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
-
-          {/* Mobile vertical spine */}
-          <ol className="mt-10 md:hidden">
-            {STEPS.map((s, i) => (
-              <li key={s.n} className="relative flex gap-4 pb-10">
-                {i < STEPS.length - 1 ? (
-                  <span aria-hidden="true" className="absolute bottom-0 left-4 top-8 w-px bg-gunmetal" />
-                ) : null}
-                <span
-                  className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-caption ${
-                    i === 0 ? "border-electric-purple bg-electric-purple text-pure-white" : "border-gunmetal text-silver"
-                  }`}
-                >
-                  {s.n}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-body text-platinum">{s.label}</p>
-                  <p className="text-body mt-3 text-silver">{W.process.bodies[s.label]}</p>
-                  <p className="mt-3 text-caption text-ash">{s.duration}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
 }
+
+/* ── Service options ─────────────────────────────────────────────── */
 
 function Options() {
   return (
-    <section aria-label="Service options" className="pr-surface-rich pr-section pt-0">
-      <div className="pr-shell">
-        <div className="pr-container">
-          <h2 className="text-h2 pr-heading">{W.options.heading}</h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
-            {OPTIONS.map((o) => (
-              <div key={o.tier} className="border-t border-hairline pt-8">
-                <h3 className="text-h3 text-pure-white">{o.tier}</h3>
-                <p className="mt-2 text-caption text-ash">{o.frequency}</p>
-                <p className="text-body mt-6 text-silver">{W.options.bodies[o.tier]}</p>
-                <p className="mt-6 text-body-l text-platinum">{o.price}</p>
-                <button type="button" className="pr-btn pr-btn-secondary mt-6">
-                  {W.options.button}
-                </button>
-              </div>
-            ))}
-          </div>
+    <section aria-labelledby="opt-h" className="pr-shell py-16 lg:py-24">
+      <Reveal className="pr-container">
+        <Eyebrow n="03" label="Choose a service" />
+        <h2 id="opt-h" style={{ fontWeight: 800 }} className={cn(LUXE_HEADING, "mt-4")}>
+          {W.options.heading}
+        </h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {OPTIONS.map((o, i) => {
+            const [from, ...rest] = o.price.split(" ");
+            return (
+              <article key={o.tier} className="wr-opt">
+                <p className="sr-label">{o.frequency}</p>
+                <h3 className="mt-3 font-display text-[22px] font-700 uppercase tracking-[0.03em] text-pure-white">
+                  {o.tier}
+                </h3>
+                <p className="mt-3 text-[14.5px] leading-[1.7] text-silver">
+                  {W.options.bodies[o.tier]}
+                </p>
+                <p className="wr-opt-price mt-8">
+                  <span>{from}</span>
+                  {rest.join(" ")}
+                </p>
+                <Link
+                  to="/contact"
+                  hash="write"
+                  className="sr-btn sr-btn-ghost mt-6 w-full justify-center"
+                >
+                  {W.options.button} <ChevronRight size={14} aria-hidden="true" />
+                </Link>
+              </article>
+            );
+          })}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
+
+/* ── Register ────────────────────────────────────────────────────── */
 
 function Register() {
   const [values, setValues] = useState({ serial: "", date: "", email: "" });
@@ -243,7 +298,8 @@ function Register() {
     if (!values.serial.trim()) next["serial"] = "Enter the serial number";
     if (!values.date.trim()) next["date"] = "Enter the date of purchase";
     if (!values.email.trim()) next["email"] = "Enter your email address";
-    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) next["email"] = "Enter a valid email address";
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email))
+      next["email"] = "Enter a valid email address";
     setErrors(next);
     if (Object.keys(next).length === 0) setDone(true);
   }
@@ -255,90 +311,111 @@ function Register() {
   ];
 
   return (
-    <section id="register" aria-label="Register your watch" className="pr-surface-wash border-b border-hairline py-24">
-      <div className="pr-shell">
-        <div className="pr-container">
-          <h2 className="text-h2 pr-heading">{W.register.heading}</h2>
-          <p className="text-body-l mt-6 max-w-[60ch] text-silver">{W.register.body}</p>
-
-          {done ? (
-            <p className="mt-10 flex items-center gap-3 text-body text-platinum">
-              <Check />
-              {W.register.success}
+    <section id="register" aria-labelledby="reg-h" className="pr-shell scroll-mt-24 py-8 lg:py-12">
+      <Reveal className="pr-container">
+        <div className="sr-panel pv-glow-card relative grid gap-10 p-6 md:p-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <Eyebrow n="04" label="Registration" />
+            <h2 id="reg-h" style={{ fontWeight: 800 }} className={cn(LUXE_HEADING, "mt-4")}>
+              {W.register.heading}
+            </h2>
+            <p className="mt-4 max-w-[40ch] text-[15px] leading-[1.7] text-silver">
+              {W.register.body}
             </p>
-          ) : (
-            <form noValidate onSubmit={submit} className="mt-10">
-              <div className="grid gap-6 md:grid-cols-3">
+          </div>
+          <div className="lg:col-span-7">
+            {done ? (
+              <div className="ct-sent py-4">
+                <span className="ct-sent-icon" aria-hidden="true">
+                  <Check size={26} />
+                </span>
+                <p style={{ fontWeight: 800 }} className={cn(LUXE_HEADING, "mt-6 !text-[30px]")}>
+                  {W.register.success}
+                </p>
+              </div>
+            ) : (
+              <form noValidate onSubmit={submit} className="flex flex-col gap-7">
                 {fields.map((f) => {
                   const id = `w-${f.name}`;
                   const err = errors[f.name];
                   return (
-                    <div key={f.name}>
-                      <label htmlFor={id} className="block text-caption text-silver">
+                    <div key={f.name} className="ct-field" data-error={err ? "true" : undefined}>
+                      <label htmlFor={id} className="ct-label">
                         {f.label}
                       </label>
-                      <input
-                        id={id}
-                        type={f.type}
-                        value={values[f.name]}
-                        aria-invalid={Boolean(err)}
-                        aria-describedby={err ? `${id}-error` : undefined}
-                        onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
-                        className={`h-12 w-full border-0 border-b bg-transparent text-[14px] text-platinum placeholder:text-ash focus:outline-none ${
-                          err ? "border-error" : "border-gunmetal focus:border-electric-purple"
-                        }`}
-                      />
+                      <span className="ct-box">
+                        <input
+                          id={id}
+                          type={f.type}
+                          value={values[f.name]}
+                          aria-invalid={Boolean(err)}
+                          aria-describedby={err ? `${id}-error` : undefined}
+                          onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
+                          className="ct-input wr-input"
+                        />
+                        <span aria-hidden="true" className="ct-line" />
+                      </span>
                       {err ? (
-                        <p id={`${id}-error`} className="mt-2 text-caption text-error">
+                        <p id={`${id}-error`} className="ct-error">
                           {err}
                         </p>
                       ) : null}
                     </div>
                   );
                 })}
-              </div>
-              <button type="submit" className="pr-btn pr-btn-primary mt-8">
-                {W.register.button}
-              </button>
-            </form>
-          )}
+                <div>
+                  <button type="submit" className="sr-btn pv-shine h-12 px-9">
+                    {W.register.button} <ChevronRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
 
+/* ── Support ─────────────────────────────────────────────────────── */
+
 function Support() {
   return (
-    <section aria-label="Support" className="pr-section">
-      <div className="pr-shell">
-        <div className="pr-container">
-          <h2 className="text-h2 pr-heading">{W.support.heading}</h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
-            {SUPPORT.map((s, i) => (
-              <div key={s.name}>
-                <div aria-hidden="true" className="flex h-10 w-10 items-center justify-center text-silver">
-                  {(() => {
-                    const Icon = SUPPORT_ICONS[i] ?? Headset;
-                    return <Icon size={40} strokeWidth={1.5} aria-hidden="true" />;
-                  })()}
-                </div>
-                <p className="mt-6 text-body text-platinum">{s.name}</p>
-                <p className="text-body mt-4 text-silver">{W.support.bodies[s.name]}</p>
-                {s.to ? (
-                  <Link to="/contact" className="mt-6 inline-block text-caption text-silver underline underline-offset-4 hover:text-pure-white">
+    <section aria-labelledby="sup-h" className="pr-shell py-16 lg:py-24">
+      <Reveal className="pr-container">
+        <Eyebrow n="05" label="Still need help" />
+        <h2 id="sup-h" style={{ fontWeight: 800 }} className={cn(LUXE_HEADING, "mt-4")}>
+          {W.support.heading}
+        </h2>
+        <ul className="mt-10 border-t border-white/[0.08]">
+          {SUPPORT.map((s, i) => {
+            const Icon = SUPPORT_ICONS[i] ?? Headset;
+            return (
+              <li key={s.name}>
+                <Link to="/contact" hash="write" className="wr-sup">
+                  <span className="ct-boutique-pin !h-11 !w-11" aria-hidden="true">
+                    <Icon size={18} strokeWidth={1.6} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-[18px] font-700 uppercase tracking-[0.04em] text-pure-white">
+                      {s.name}
+                    </span>
+                    <span className="mt-1 block text-[14px] text-silver">
+                      {W.support.bodies[s.name]}
+                    </span>
+                  </span>
+                  <span className="hidden text-[11px] uppercase tracking-[0.14em] text-platinum sm:inline">
                     {s.link}
-                  </Link>
-                ) : (
-                  <button type="button" className="mt-6 text-caption text-silver underline underline-offset-4 hover:text-pure-white">
-                    {s.link}
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+                  </span>
+                  <span className="sr-round shrink-0" aria-hidden="true">
+                    <ChevronRight size={16} />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Reveal>
     </section>
   );
 }

@@ -8,7 +8,11 @@ export type AboutContent = {
   fullBleed: { imageLabel: string };
   philosophy: { heading: string; body: string; imageLabel: string };
   principles: { heading: string; items: { number: string; title: string; body: string }[] };
-  craft: { heading: string; items: { title: string; body: string; imageLabel: string }[] };
+  craft: {
+    heading: string;
+    intro: string;
+    items: { title: string; body: string; imageLabel: string }[];
+  };
   identity: {
     heading: string;
     logos: string[];
@@ -58,6 +62,7 @@ export const ABOUT: AboutContent = {
   },
   craft: {
     heading: "Made in stages",
+    intro: "Precision is built step by step, from assembly to regulation.",
     items: [
       {
         title: "Assembly",

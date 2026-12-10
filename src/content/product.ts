@@ -4,7 +4,14 @@
  */
 
 export type ProductContent = {
-  description: { shared: string };
+  description: {
+    shared: string;
+    /**
+     * The same promise as `shared`, broken into its three steps for the strip
+     * under the product hero. Keep the two in sync — add nothing `shared` does not say.
+     */
+    steps: { title: string; body: string }[];
+  };
   variants: { sizeHelperPrefix: string; sizeHelperLink: string };
   assurance: string[];
   movement: { heading: string; body: string; imageLabel: string };
@@ -28,6 +35,11 @@ export const PRODUCT: ProductContent = {
   description: {
     shared:
       "Assembled and regulated before dispatch, then delivered in a protective case with its warranty card.",
+    steps: [
+      { title: "Assembled", body: "Put together before it is dispatched." },
+      { title: "Regulated", body: "Timed and adjusted before it leaves." },
+      { title: "Delivered", body: "In a protective case, with its warranty card." },
+    ],
   },
   variants: {
     sizeHelperPrefix: "Not sure of your size? See the ",

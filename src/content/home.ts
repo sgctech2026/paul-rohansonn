@@ -44,7 +44,11 @@ export type HomeContent = {
   faq: {
     heading: string;
     body: string;
-    items: { question: string; answer: string }[];
+    /**
+     * `short` is the at-a-glance answer shown beside a collapsed question.
+     * It must only restate what `answer` already says — keep the two in sync.
+     */
+    items: { question: string; answer: string; short?: string }[];
   };
   finalCta: { heading: string; body: string; cta: string };
 };
@@ -63,7 +67,10 @@ export const HOME: HomeContent = {
     productLabel:
       "Hero product — tonneau case, three-quarter angle tilted 15\u00b0 left, exposed skeleton movement with violet bridges, brushed steel case, black rubber strap curving away, hard key light from upper left, soft fill from the right, cut out on transparent ground with a grounded shadow beneath",
     features: [
-      { title: "PRECISION ENGINEERED", body: "Built with uncompromising accuracy and performance." },
+      {
+        title: "PRECISION ENGINEERED",
+        body: "Built with uncompromising accuracy and performance.",
+      },
       { title: "BOLD & DISTINCTIVE", body: "Striking design inspired by performance and power." },
       { title: "PREMIUM QUALITY", body: "The finest materials crafted for lasting excellence." },
       { title: "BUILT TO ENDURE", body: "Engineered to perform, designed to last generations." },
@@ -83,6 +90,10 @@ export const HOME: HomeContent = {
       {
         heading: "Designed for Performance",
         body: "Built to be worn daily. Sealed, tested, and sized to sit flat under a cuff.",
+      },
+      {
+        heading: "Timeless Elegance",
+        body: "A refined design that transcends trends, made to last for generations.",
       },
     ],
   },
@@ -222,20 +233,24 @@ export const HOME: HomeContent = {
     items: [
       {
         question: "How long does delivery take?",
+        short: "3–5 business days",
         answer:
           "Orders are dispatched within two business days and delivered in three to five business days nationwide.",
       },
       {
         question: "Is cash on delivery available?",
+        short: "Yes · ₱100 fee",
         answer: "Yes, nationwide. A ₱100 handling fee applies at checkout.",
       },
       {
         question: "What does the warranty cover?",
+        short: "2 years",
         answer:
           "Mechanical defects and factory assembly faults for two years from the date of purchase.",
       },
       {
         question: "Can I return a watch?",
+        short: "Within 14 days",
         answer:
           "Yes, within fourteen days of delivery, provided it is unworn and in its original packaging.",
       },

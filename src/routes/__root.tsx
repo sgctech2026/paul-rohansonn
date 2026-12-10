@@ -12,11 +12,16 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
+import { ChronoLoader } from "@/components/ChronoLoader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ScrollMotion } from "@/components/ScrollMotion";
+import { Interactive3D } from "@/components/Interactive3D";
+import { LuxCursor, ScrollProgress } from "@/components/LuxCursor";
+import { NewsletterPopup } from "@/components/NewsletterPopup";
+import { BackToTop } from "@/components/BackToTop";
 import { CartProvider } from "@/context/cart";
-import { WishlistProvider } from "@/context/wishlist";
 import { MISC } from "@/content/misc";
-
+import { SITE_THEME } from "@/data/theme";
 
 function NotFoundComponent() {
   return (
@@ -34,7 +39,6 @@ function NotFoundComponent() {
           </Link>
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-6 text-caption text-silver">
-
           <Link to="/shop" className="hover:text-platinum">
             Shop
           </Link>
@@ -51,7 +55,6 @@ function NotFoundComponent() {
       </div>
     </div>
   );
-
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
@@ -112,7 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400;500&family=Archivo:wght@800&display=swap",
       },
       {
         rel: "stylesheet",
@@ -129,7 +132,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme={SITE_THEME}>
       <head>
         <HeadContent />
       </head>
@@ -147,16 +150,22 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
-        <WishlistProvider>
         <div className="flex min-h-screen flex-col bg-obsidian">
+          <ChronoLoader />
           <SiteHeader />
-          <main className="flex-1">
+          {/* pg-rhythm: every page shares one content width, section spacing and dividers */}
+          <main className="pg-rhythm flex-1">
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
           </main>
           <SiteFooter />
+          <ScrollMotion />
+          <Interactive3D />
+          <ScrollProgress />
+          <LuxCursor />
+          <NewsletterPopup />
+          <BackToTop />
         </div>
-        </WishlistProvider>
       </CartProvider>
     </QueryClientProvider>
   );

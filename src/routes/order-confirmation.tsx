@@ -1,9 +1,12 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
+import { Check, ChevronRight } from "lucide-react";
 import { CheckoutProgress } from "@/components/CheckoutProgress";
-import { WireImage } from "@/components/wire";
-import { PRODUCT_PHOTO } from "@/data/images";
+import { OrderThumb } from "@/components/OrderThumb";
+import { Ambient } from "@/components/showroom";
+import { Eyebrow } from "@/components/luxe";
 import { formatPHP, type CartItem } from "@/context/cart";
 import { CHECKOUT_FLOW } from "@/content/checkout";
+import { DEFAULT_TINT, tintVars } from "@/data/tints";
 
 const CONFIRMATION = CHECKOUT_FLOW.confirmation;
 
@@ -40,155 +43,168 @@ const PAYMENT_LABEL: Record<Order["payment"], string> = {
   bank: "Bank transfer",
 };
 
+/** Same windows the checkout offers for each delivery option. */
+const DELIVERY: Record<Order["delivery"], { label: string; window: string }> = {
+  standard: { label: "Standard delivery", window: "3–5 business days" },
+  express: { label: "Express delivery", window: "1–2 business days" },
+};
+
 const STATUS = ["Placed", "Packed", "Shipped", "Delivered"];
 
-function Check({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M5 12.5 10 17.5 19 7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function Page() {
-  const state = useRouterState({ select: (s) => s.location.state as { order?: Order } | undefined });
+  const state = useRouterState({
+    select: (s) => s.location.state as { order?: Order } | undefined,
+  });
   const order = state?.order;
 
   const items = order?.items ?? [];
-  const subtotal = order?.subtotal ?? 0;
-  const shipping = order?.shipping ?? 0;
-  const total = order?.total ?? 0;
-  const deliveryLabel = order?.delivery === "express" ? "Express delivery" : "Standard delivery";
+  const delivery = DELIVERY[order?.delivery ?? "standard"];
   const paymentLabel = PAYMENT_LABEL[order?.payment ?? "cod"];
 
   return (
-    <>
+    <div style={tintVars(DEFAULT_TINT)}>
       <CheckoutProgress current="confirmation" />
-      <div className="pr-surface-wash pr-shell">
-        <div className="flex flex-col items-center pt-24 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full ring-2 ring-success">
-            <Check className="h-7 w-7 text-success" />
-          </span>
-          <h1 className="mt-8 text-[32px] leading-10 text-pure-white pr-heading">{CONFIRMATION.heading}</h1>
-          <p className="mt-3 text-[16px] leading-6 text-platinum">Order #PR-000000</p>
-          <div className="mt-4 flex items-center gap-3">
-            <span className="text-[14px] leading-6 text-silver">{CONFIRMATION.body}</span>
-          </div>
-        </div>
 
-      </div>
-      <div className="pr-surface-rich pr-shell mt-16">
-        <div className="grid grid-cols-1 gap-12 border-t border-hairline pt-12 lg:grid-cols-2">
-          <div>
-            <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.items}</h2>
+      {/* 01 — the moment */}
+      <section className="relative isolate overflow-hidden">
+        <Ambient tint={DEFAULT_TINT} className="-z-10" />
+        <div className="pr-shell flex flex-col items-center py-16 text-center lg:py-24">
+          <span className="oc-seal" aria-hidden="true">
+            <Check size={30} strokeWidth={2.5} />
+          </span>
+          <p className="pv-ref mt-8 justify-center">
+            <span aria-hidden="true" className="pv-ref-rule" />
+            Thank you
+            <span aria-hidden="true" className="pv-ref-rule" />
+          </p>
+          <h1 className="pv-title mt-4 text-[44px] md:text-[68px]">
+            <span data-accent="true">{CONFIRMATION.heading}</span>
+          </h1>
+          <p className="mt-4 max-w-[46ch] text-[15.5px] leading-[1.7] text-silver">
+            {CONFIRMATION.body}
+            {order?.email ? (
+              <>
+                {" "}
+                <span className="text-platinum">{order.email}</span>
+              </>
+            ) : null}
+          </p>
+
+          {/* where the order is now */}
+          <ol className="oc-status mt-12" aria-label="Order status">
+            {STATUS.map((label, i) => (
+              <li key={label} data-done={i === 0 ? "true" : undefined}>
+                <span className="oc-status-dot" aria-hidden="true">
+                  {i === 0 ? <Check size={11} strokeWidth={3} /> : null}
+                </span>
+                <span className="oc-status-label">{label}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-[13px] text-ash">{CONFIRMATION.statusHelper}</p>
+        </div>
+      </section>
+
+      {/* 02 — details */}
+      <section className="pr-shell pb-16 lg:pb-24">
+        <div className="pr-container grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="sr-panel p-6 md:p-8 lg:col-span-7">
+            <Eyebrow n="01" label={CONFIRMATION.sections.items} />
             <ul className="mt-6 space-y-4">
               {items.length === 0 ? (
-                <li className="text-[14px] leading-6 text-silver">{CONFIRMATION.itemsFallback}</li>
+                <li className="text-[14px] text-silver">{CONFIRMATION.itemsFallback}</li>
               ) : (
                 items.map((item) => (
-                  <li key={item.id} className="flex items-start gap-4">
-                    <div className="w-16 shrink-0">
-                      <WireImage ratio="1:1" fill label={item.name} src={PRODUCT_PHOTO[item.id]} />
-                    </div>
+                  <li key={item.id} className="flex items-center gap-4">
+                    <span className="relative">
+                      <OrderThumb item={item} size={64} />
+                      <span className="co-qty">{item.qty}</span>
+                    </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[14px] leading-6 text-platinum">{item.name}</p>
-                      <p className="text-[13px] leading-5 text-ash">{item.variant}</p>
-                      <p className="text-[13px] leading-5 text-silver">×{item.qty}</p>
+                      <p className="font-display text-[15px] uppercase tracking-[0.03em] text-pure-white">
+                        {item.name}
+                      </p>
+                      <p className="mt-0.5 text-[12.5px] text-silver">{item.variant}</p>
                     </div>
-                    <p className="text-[14px] leading-6 text-platinum">{formatPHP(item.price === null ? null : item.price * item.qty)}</p>
+                    <p className="text-[14px] text-platinum">
+                      {formatPHP(item.price === null ? null : item.price * item.qty)}
+                    </p>
                   </li>
                 ))
               )}
             </ul>
-            <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
+            <dl className="mt-6 space-y-3 border-t border-white/[0.08] pt-6 text-[14px]">
               <div className="flex justify-between">
                 <dt className="text-silver">Subtotal</dt>
-                <dd className="text-platinum">{formatPHP(subtotal)}</dd>
+                <dd className="text-platinum">{formatPHP(order?.subtotal ?? 0)}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-silver">Shipping</dt>
-                <dd className="text-platinum">{shipping === 0 ? "Free" : formatPHP(shipping)}</dd>
+                <dd className="text-platinum">
+                  {(order?.shipping ?? 0) === 0 ? "Free" : formatPHP(order?.shipping ?? 0)}
+                </dd>
               </div>
-              <div className="flex justify-between border-t border-hairline pt-4">
-                <dt className="text-[16px] text-pure-white">Total</dt>
-                <dd className="text-[16px] text-pure-white">{formatPHP(total)}</dd>
+              {(order?.codFee ?? 0) > 0 && (
+                <div className="flex justify-between">
+                  <dt className="text-silver">Cash on delivery fee</dt>
+                  <dd className="text-platinum">{formatPHP(order?.codFee ?? 0)}</dd>
+                </div>
+              )}
+              <div className="flex items-baseline justify-between border-t border-white/[0.08] pt-4">
+                <dt className="text-[12px] uppercase tracking-[0.16em] text-platinum">Total</dt>
+                <dd className="font-display text-[24px] text-pure-white">
+                  {formatPHP(order?.total ?? 0)}
+                </dd>
               </div>
             </dl>
           </div>
 
-          <div>
-            <h2 className="text-[18px] leading-7 text-pure-white pr-heading">{CONFIRMATION.sections.shipping}</h2>
-            <div className="mt-6 space-y-1 text-[14px] leading-6">
+          <div className="sr-panel p-6 md:p-8 lg:col-span-5">
+            <Eyebrow n="02" label={CONFIRMATION.sections.shipping} />
+            <div className="mt-6 space-y-1 text-[14.5px]">
               {order?.address ? (
                 <>
-                  <p className="text-platinum">{order.address.name}</p>
+                  <p className="text-pure-white">{order.address.name}</p>
                   <p className="text-silver">{order.address.street}</p>
                   <p className="text-silver">{order.address.city}</p>
                   <p className="text-silver">{order.address.province}</p>
-                  {order.email ? <p className="text-silver">{order.email}</p> : null}
                 </>
               ) : (
                 <p className="text-silver">{CONFIRMATION.addressFallback}</p>
               )}
             </div>
-            <dl className="mt-6 space-y-3 border-t border-hairline pt-6 text-[14px] leading-6">
-              <div className="flex justify-between">
+            <dl className="mt-6 space-y-3 border-t border-white/[0.08] pt-6 text-[14px]">
+              <div className="flex justify-between gap-6">
                 <dt className="text-silver">Method</dt>
-                <dd className="text-platinum">{deliveryLabel}</dd>
+                <dd className="text-right text-platinum">{delivery.label}</dd>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-6">
                 <dt className="text-silver">Payment</dt>
-                <dd className="text-platinum">{paymentLabel}</dd>
+                <dd className="text-right text-platinum">{paymentLabel}</dd>
+              </div>
+              <div className="flex justify-between gap-6">
+                <dt className="text-silver">{CONFIRMATION.sections.estimatedDelivery}</dt>
+                <dd className="text-right text-platinum">{delivery.window}</dd>
               </div>
             </dl>
-            <h3 className="mt-8 text-[16px] leading-6 text-pure-white pr-heading">{CONFIRMATION.sections.estimatedDelivery}</h3>
-            <p className="mt-2 text-[14px] leading-6 text-silver">12 – 16 September</p>
           </div>
         </div>
 
-      </div>
-      <div className="pr-shell pb-16">
-        <div className="mt-16 border-t border-hairline pt-12">
-          <ol className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            {STATUS.map((label, i) => (
-              <li key={label} className="flex items-center gap-3 sm:flex-1">
-                {i > 0 ? (
-                  <span
-                    aria-hidden="true"
-                    className={`hidden h-px flex-1 sm:block ${i === 1 ? "bg-electric-purple" : "bg-gunmetal"}`}
-                  />
-                ) : null}
-                <span
-                  className={
-                    i === 0
-                      ? "flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-deep-purple text-pure-white"
-                      : "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gunmetal"
-                  }
-                >
-                  {i === 0 ? <Check className="h-3 w-3" /> : null}
-                </span>
-                <span className={`text-[14px] leading-6 ${i === 0 ? "text-platinum" : "text-ash"}`}>{label}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-[13px] leading-5 text-silver">{CONFIRMATION.statusHelper}</p>
-        </div>
-
-        <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <button type="button" className="pr-btn pr-btn-primary">
-            {CONFIRMATION.trackOrder}
-          </button>
-          <Link to="/shop" className="pr-btn pr-btn-secondary">
-            {CONFIRMATION.continueShopping}
+        <div className="mt-12 flex flex-col items-center gap-4">
+          <Link to="/shop" className="sr-btn pv-shine h-12 px-8">
+            {CONFIRMATION.continueShopping} <ChevronRight size={14} aria-hidden="true" />
           </Link>
+          <p className="text-[13px] text-ash">
+            {CONFIRMATION.support.before}
+            <Link
+              to="/contact"
+              className="text-platinum underline underline-offset-4 hover:text-[rgb(var(--lx))]"
+            >
+              {CONFIRMATION.support.link}
+            </Link>
+          </p>
         </div>
-        <p className="mt-6 text-center text-[13px] leading-5 text-ash">
-          {CONFIRMATION.support.before}
-          <Link to="/contact" className="text-platinum underline underline-offset-4">
-            {CONFIRMATION.support.link}
-          </Link>
-        </p>
-      </div>
-    </>
+      </section>
+    </div>
   );
 }

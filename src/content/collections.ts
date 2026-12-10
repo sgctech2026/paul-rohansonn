@@ -24,7 +24,7 @@ export type CollectionsContent = {
     story: { heading: string };
     details: { heading: string };
     related: { heading: string };
-    cta: { heading: string; button: string };
+    cta: { heading: string; lead: string; button: string; shopOne: string };
     notFound: { heading: string; body: string; button: string };
     bySlug: Record<string, CollectionDetailCopy>;
   };
@@ -63,7 +63,13 @@ export const COLLECTIONS_CONTENT: CollectionsContent = {
     story: { heading: "The idea" },
     details: { heading: "Design details" },
     related: { heading: "Other collections" },
-    cta: { heading: "Find your timepiece", button: "Shop all watches" },
+    cta: {
+      heading: "Find your timepiece",
+      /** Closer heading reads "<lead> <collection>", e.g. "Find your Echelon". */
+      lead: "Find your",
+      button: "All watches",
+      shopOne: "Shop",
+    },
     notFound: {
       heading: "Collection not found",
       body: "This collection is no longer listed or the link is incorrect.",
@@ -72,10 +78,12 @@ export const COLLECTIONS_CONTENT: CollectionsContent = {
     bySlug: {
       oda: {
         heroBody: "Three references shaped by the warrior's path.",
-        heroImageLabel: "ODA — hero, wide crop, watch small in frame, negative space left of centre",
+        heroImageLabel:
+          "ODA — hero, wide crop, watch small in frame, negative space left of centre",
         storyBody:
           "ODA is built on samurai discipline. Every part is held to the same standard: precision in the making, resilience in the wearing, mastery as the point of the whole exercise.",
-        storyImageLabel: "ODA — story, environmental shot, watch on a work surface, tools out of focus",
+        storyImageLabel:
+          "ODA — story, environmental shot, watch on a work surface, tools out of focus",
         details: [
           {
             title: "Dial",
@@ -96,10 +104,12 @@ export const COLLECTIONS_CONTENT: CollectionsContent = {
       },
       echelon: {
         heroBody: "Built for visionaries.",
-        heroImageLabel: "Echelon — hero, wide crop, watch small in frame, negative space left of centre",
+        heroImageLabel:
+          "Echelon — hero, wide crop, watch small in frame, negative space left of centre",
         storyBody:
-          "Echelon is made for people who are not finished yet. Every tick is a reminder to push further.",
-        storyImageLabel: "Echelon — story, environmental shot, watch on a work surface, tools out of focus",
+          "Echelon is made for those who are not finished yet — for whom every summit is a vantage point, never a destination. On the wrist, every tick is a quiet reminder to go further.",
+        storyImageLabel:
+          "Echelon — story, environmental shot, watch on a work surface, tools out of focus",
         details: [
           {
             title: "Dial",
@@ -120,10 +130,12 @@ export const COLLECTIONS_CONTENT: CollectionsContent = {
       },
       cresc: {
         heroBody: "Precision, purpose and determination.",
-        heroImageLabel: "Cresc — hero, wide crop, watch small in frame, negative space left of centre",
+        heroImageLabel:
+          "Cresc — hero, wide crop, watch small in frame, negative space left of centre",
         storyBody:
           "Cresc is drawn around three ideas held together: precision in how it is made, purpose in how it is worn, determination in why it exists. Hyde, Liszt and Ross each take that in their own direction.",
-        storyImageLabel: "Cresc — story, environmental shot, watch on a work surface, tools out of focus",
+        storyImageLabel:
+          "Cresc — story, environmental shot, watch on a work surface, tools out of focus",
         details: [
           {
             title: "Dial",
