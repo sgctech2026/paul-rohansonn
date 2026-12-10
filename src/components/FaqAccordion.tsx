@@ -41,7 +41,7 @@ export function FaqAccordionItem({
   return (
     <div
       className={`border-b border-hairline ${
-        highlighted ? "border-l border-l-electric-purple pl-4" : ""
+        highlighted ? "border-l border-l-gold pl-4" : ""
       }`}
     >
       <HeadingTag>

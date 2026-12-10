@@ -1,0 +1,8 @@
+- [x] Neutralize dark palette and brighten gold throughout the site.
+- [x] Increase small text and heading sizes without altering page structure.
+- [x] Check legibility, contrast, and layout on desktop and mobile pages.
+- [x] Pair the three hero photos with collection-specific copy, timing, controls, and accessible announcements.
+- [x] Verify three full cycles and stable hero height at 1440 and 390.
+- [x] Resize the home WHY section and verify cards at 1440, 1280, 1024, 768 and 390.
+- [x] Trace stray text colours and resolve the six WHY-section defects across five widths.
+- [x] Replace split Collection preview with three centred image links and View all to /shop; verify pointer, keyboard, touch and five widths.
